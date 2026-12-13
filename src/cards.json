@@ -1,0 +1,2342 @@
+[
+  {
+    "id": "C001",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard distance of the swim leg in an Olympic-distance triathlon?",
+    "answer": "1.5 km",
+    "points": 1
+  },
+  {
+    "id": "C002",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard bike distance in an Olympic-distance triathlon?",
+    "answer": "40 km",
+    "points": 1
+  },
+  {
+    "id": "C003",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard run distance in an Olympic-distance triathlon?",
+    "answer": "10 km",
+    "points": 1
+  },
+  {
+    "id": "C004",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "How long is the swim in a full-distance triathlon?",
+    "answer": "3.8 km",
+    "points": 2
+  },
+  {
+    "id": "C005",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "How long is the bike leg in a full-distance triathlon?",
+    "answer": "180 km",
+    "points": 2
+  },
+  {
+    "id": "C006",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "How long is the run leg in a full-distance triathlon?",
+    "answer": "42.2 km (a marathon)",
+    "points": 2
+  },
+  {
+    "id": "C007",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does T1 refer to?",
+    "answer": "The transition from swim to bike",
+    "points": 1
+  },
+  {
+    "id": "C008",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does T2 refer to?",
+    "answer": "The transition from bike to run",
+    "points": 1
+  },
+  {
+    "id": "C009",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a negative split?",
+    "answer": "Completing the second half faster than the first",
+    "points": 2
+  },
+  {
+    "id": "C010",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is cadence on the bike?",
+    "answer": "Pedal revolutions per minute",
+    "points": 1
+  },
+  {
+    "id": "C011",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does FTP stand for in cycling?",
+    "answer": "Functional Threshold Power",
+    "points": 2
+  },
+  {
+    "id": "C012",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does CSS commonly stand for in swim training?",
+    "answer": "Critical Swim Speed",
+    "points": 2
+  },
+  {
+    "id": "C013",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which stroke is generally used in triathlon swims?",
+    "answer": "Freestyle / front crawl",
+    "points": 1
+  },
+  {
+    "id": "C014",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a brick workout?",
+    "answer": "Two disciplines performed back-to-back, commonly bike then run",
+    "points": 1
+  },
+  {
+    "id": "C015",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is drafting?",
+    "answer": "Using another athlete's slipstream to reduce effort",
+    "points": 1
+  },
+  {
+    "id": "C016",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is an aero position designed to reduce?",
+    "answer": "Aerodynamic drag",
+    "points": 2
+  },
+  {
+    "id": "C017",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does RPE stand for?",
+    "answer": "Rate of Perceived Exertion",
+    "points": 1
+  },
+  {
+    "id": "C018",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the purpose of a taper?",
+    "answer": "To reduce training load before an event while retaining fitness",
+    "points": 2
+  },
+  {
+    "id": "C019",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is lactate threshold?",
+    "answer": "An exercise intensity where blood lactate begins accumulating faster",
+    "points": 3
+  },
+  {
+    "id": "C020",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does VO2 max estimate?",
+    "answer": "The maximum rate of oxygen uptake during intense exercise",
+    "points": 2
+  },
+  {
+    "id": "C021",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which energy system supplies most energy during a short all-out sprint?",
+    "answer": "The phosphagen / ATP-PC system",
+    "points": 3
+  },
+  {
+    "id": "C022",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the main role of electrolytes during endurance exercise?",
+    "answer": "Support fluid balance, nerve signalling and muscle function",
+    "points": 2
+  },
+  {
+    "id": "C023",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is bonking in endurance sport?",
+    "answer": "A severe drop in performance associated with depleted carbohydrate availability",
+    "points": 1
+  },
+  {
+    "id": "C024",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Why do endurance athletes practise race nutrition?",
+    "answer": "To train gut tolerance and refine fuelling strategy",
+    "points": 2
+  },
+  {
+    "id": "C025",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a negative buoyancy wetsuit feature intended to help?",
+    "answer": "Improve body position by supporting the lower body",
+    "points": 3
+  },
+  {
+    "id": "C026",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is open-water sighting?",
+    "answer": "Briefly looking forward to navigate toward a course marker",
+    "points": 1
+  },
+  {
+    "id": "C027",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the usual purpose of a pull buoy?",
+    "answer": "To support the legs so swimmers can focus on upper-body technique",
+    "points": 1
+  },
+  {
+    "id": "C028",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does bilateral breathing mean in swimming?",
+    "answer": "Breathing to both sides",
+    "points": 1
+  },
+  {
+    "id": "C029",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a warm-up?",
+    "answer": "Gradually prepare cardiovascular, muscular and nervous systems for exercise",
+    "points": 1
+  },
+  {
+    "id": "C030",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a recovery ride?",
+    "answer": "A low-intensity ride intended to promote recovery rather than build high fitness",
+    "points": 1
+  },
+  {
+    "id": "C031",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the difference between pace and speed?",
+    "answer": "Pace is time per distance; speed is distance per time",
+    "points": 1
+  },
+  {
+    "id": "C032",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a heart-rate zone attempt to represent?",
+    "answer": "An intensity range based on heart rate",
+    "points": 1
+  },
+  {
+    "id": "C033",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Why can wrist-based heart-rate readings lag during intervals?",
+    "answer": "Optical sensors can take time to track rapid changes in blood flow",
+    "points": 3
+  },
+  {
+    "id": "C034",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a cadence lock?",
+    "answer": "When a heart-rate monitor mistakenly tracks movement cadence",
+    "points": 3
+  },
+  {
+    "id": "C035",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a common sign of overreaching?",
+    "answer": "Persistent fatigue or declining performance after accumulated training stress",
+    "points": 2
+  },
+  {
+    "id": "C036",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is periodisation?",
+    "answer": "Planned variation in training over time",
+    "points": 2
+  },
+  {
+    "id": "C037",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a course cut-off mean?",
+    "answer": "The latest permitted time to reach a checkpoint or finish",
+    "points": 1
+  },
+  {
+    "id": "C038",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a rolling start?",
+    "answer": "Athletes enter the water in small groups or individually over time",
+    "points": 1
+  },
+  {
+    "id": "C039",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a race marshal do?",
+    "answer": "Helps enforce rules and manage athlete safety / course operations",
+    "points": 1
+  },
+  {
+    "id": "C040",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a transition bag used for?",
+    "answer": "To organise equipment for a race transition",
+    "points": 1
+  },
+  {
+    "id": "C041",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a race belt?",
+    "answer": "To attach a race number without pinning it to clothing",
+    "points": 1
+  },
+  {
+    "id": "C042",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which muscle group is heavily involved in the push phase of freestyle swimming?",
+    "answer": "Pectoralis major, latissimus dorsi and triceps contribute",
+    "points": 3
+  },
+  {
+    "id": "C043",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does a high elbow catch aim to improve?",
+    "answer": "Effective propulsion and forearm engagement",
+    "points": 2
+  },
+  {
+    "id": "C044",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Why do swimmers use a kickboard?",
+    "answer": "To isolate and practise kicking technique",
+    "points": 1
+  },
+  {
+    "id": "C045",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the purpose of a swim CSS test?",
+    "answer": "To estimate sustainable swim pace",
+    "points": 2
+  },
+  {
+    "id": "C046",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a cadence drill on the bike?",
+    "answer": "A drill focused on controlling pedal revolutions per minute",
+    "points": 1
+  },
+  {
+    "id": "C047",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is torque in cycling?",
+    "answer": "Rotational force applied to the crank",
+    "points": 2
+  },
+  {
+    "id": "C048",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the main benefit of a power meter?",
+    "answer": "It measures mechanical power output directly",
+    "points": 2
+  },
+  {
+    "id": "C049",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is an endurance ride generally characterised by?",
+    "answer": "Sustained low-to-moderate intensity",
+    "points": 1
+  },
+  {
+    "id": "C050",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'over-geared' mean?",
+    "answer": "Using a gear that is too hard for the desired cadence or effort",
+    "points": 2
+  },
+  {
+    "id": "C051",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Why do cyclists practise cornering?",
+    "answer": "To maintain control, speed and safety through turns",
+    "points": 1
+  },
+  {
+    "id": "C052",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a run stride rate?",
+    "answer": "The number of steps taken per minute",
+    "points": 1
+  },
+  {
+    "id": "C053",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a cadence drill in running?",
+    "answer": "A drill to practise a particular step rate",
+    "points": 1
+  },
+  {
+    "id": "C054",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does threshold pace describe?",
+    "answer": "A hard, sustainable running pace near lactate threshold",
+    "points": 2
+  },
+  {
+    "id": "C055",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a progression run?",
+    "answer": "A run that gradually gets faster",
+    "points": 1
+  },
+  {
+    "id": "C056",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a fartlek session?",
+    "answer": "A run with varied bursts of faster and easier running",
+    "points": 1
+  },
+  {
+    "id": "C057",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a long run mainly intended to develop?",
+    "answer": "Aerobic endurance and durability",
+    "points": 1
+  },
+  {
+    "id": "C058",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Why might a triathlete run slower immediately after cycling?",
+    "answer": "Prior bike fatigue and neuromuscular changes affect running mechanics",
+    "points": 2
+  },
+  {
+    "id": "C059",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is neuromuscular fatigue?",
+    "answer": "Reduced ability of the nervous system and muscles to produce force",
+    "points": 3
+  },
+  {
+    "id": "C060",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is glycogen stored as?",
+    "answer": "A storage form of glucose, mainly in liver and muscle",
+    "points": 2
+  },
+  {
+    "id": "C061",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is the purpose of carbohydrate periodisation?",
+    "answer": "Matching carbohydrate availability to training demands",
+    "points": 3
+  },
+  {
+    "id": "C062",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does sweat rate estimate?",
+    "answer": "Fluid lost through sweating per unit time",
+    "points": 2
+  },
+  {
+    "id": "C063",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Why is sodium often included in endurance fuelling plans?",
+    "answer": "To replace some sodium losses and support fluid balance",
+    "points": 2
+  },
+  {
+    "id": "C064",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is exercise-associated hyponatremia?",
+    "answer": "Abnormally low blood sodium during or after prolonged exercise",
+    "points": 3
+  },
+  {
+    "id": "C065",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Why is drinking far beyond thirst potentially risky in long races?",
+    "answer": "It can contribute to dilution of blood sodium",
+    "points": 3
+  },
+  {
+    "id": "C066",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the primary role of mitochondria in endurance metabolism?",
+    "answer": "They produce ATP through aerobic energy metabolism",
+    "points": 2
+  },
+  {
+    "id": "C067",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does aerobic mean?",
+    "answer": "Using oxygen-dependent metabolic pathways",
+    "points": 1
+  },
+  {
+    "id": "C068",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is an anaerobic effort?",
+    "answer": "An effort relying substantially on energy pathways that do not require oxygen directly",
+    "points": 2
+  },
+  {
+    "id": "C069",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a deload week?",
+    "answer": "A planned reduction in training load to aid recovery",
+    "points": 1
+  },
+  {
+    "id": "C070",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is training monotony?",
+    "answer": "A measure of how similar daily training loads are across a period",
+    "points": 3
+  },
+  {
+    "id": "C071",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is an acute:chronic workload ratio intended to compare?",
+    "answer": "Recent training load with longer-term training load",
+    "points": 3
+  },
+  {
+    "id": "C072",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a personal best?",
+    "answer": "An athlete's fastest or strongest recorded performance in an event",
+    "points": 1
+  },
+  {
+    "id": "C073",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a DNF mean in race results?",
+    "answer": "Did Not Finish",
+    "points": 1
+  },
+  {
+    "id": "C074",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does DNS mean?",
+    "answer": "Did Not Start",
+    "points": 1
+  },
+  {
+    "id": "C075",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does DSQ mean?",
+    "answer": "Disqualified",
+    "points": 1
+  },
+  {
+    "id": "C076",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a penalty box in triathlon?",
+    "answer": "A designated area where an athlete serves a time penalty",
+    "points": 1
+  },
+  {
+    "id": "C077",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a no-drafting race?",
+    "answer": "A race where athletes must maintain a specified gap rather than ride in a draft",
+    "points": 1
+  },
+  {
+    "id": "C078",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a swim wave?",
+    "answer": "A group of athletes starting the swim at the same scheduled time",
+    "points": 1
+  },
+  {
+    "id": "C079",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Why are transition layouts rehearsed?",
+    "answer": "To reduce confusion and wasted time during transitions",
+    "points": 1
+  },
+  {
+    "id": "C080",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a course reconnaissance?",
+    "answer": "Inspecting a course before race day",
+    "points": 1
+  },
+  {
+    "id": "C081",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a race-day contingency plan?",
+    "answer": "A plan for responding to likely disruptions such as weather or equipment issues",
+    "points": 2
+  },
+  {
+    "id": "C082",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Mime your worst-ever transition while the group commentates like an Olympic broadcast.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C083",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a 20-second motivational speech to a pair of trainers as if they're about to race Kona.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C084",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Demonstrate your most convincing post-bike shuffle. No actual running required.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C085",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Name five things you would absolutely not want to discover in your race bag.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C086",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Do a dramatic slow-motion finish-line celebration.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C087",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain your fuelling strategy using only food-related sound effects.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C088",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Give another player a new triathlon nickname and justify it.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C089",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Hold an imaginary aero position while delivering a weather forecast.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C090",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Act out a puncture repair using only gestures.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C091",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Describe a swim start as if it were a nature documentary.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C092",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Invent a warm-up routine for someone whose only event is walking to the fridge.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C093",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Do your best impression of a triathlete checking their watch every 12 seconds.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C094",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Give a one-minute pep talk to someone about to enter a very cold lake.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C095",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Name six items that belong in a transition area in ten seconds.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C096",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Perform a podium interview after winning the most average race of all time.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C097",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Create a three-step recovery routine for a desk-bound elite athlete.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C098",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Act out the feeling of realising your goggles have leaked.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C099",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain why your imaginary bike deserves its own sponsorship deal.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C100",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Do a silent reenactment of the final kilometre of a marathon.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C101",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Invent a new triathlon discipline and pitch it to the group.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C102",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a weather report for a race where every condition is somehow headwind.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C103",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Describe a gel flavour as if reviewing a fine wine.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C104",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Demonstrate three different ways to celebrate a personal best.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C105",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Convince the group that walking up a hill is actually a highly advanced training method.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C106",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Name four excuses for missing a training session, then rank them by plausibility.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C107",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a race briefing for an event held entirely in a supermarket.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C108",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Act out a coach explaining that today's session is 'easy' before revealing the workout.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C109",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Create a 15-second advert for the world's least aerodynamic tri-suit.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C110",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain the rules of triathlon to an alien who has never seen a bicycle.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C111",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Do your best impression of someone trying to remove a wetsuit with tired legs.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C112",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Invent a new pre-race superstition and demonstrate it.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C113",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a serious technical analysis of a banana.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C114",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Describe a 5 km run using only three words, then defend your choices.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C115",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Name five things that are more stressful than a mechanical issue at kilometre 170.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C116",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Recreate the sound of a crowded transition area.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C117",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a TED Talk titled 'Why I Definitely Needed That Extra Gel'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C118",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Pitch a training camp in the least suitable location you can imagine.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C119",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Make up a motivational slogan that is technically true but deeply unhelpful.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C120",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain your race strategy as if you are negotiating a peace treaty.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C121",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Do a 10-second victory dance without moving your feet.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C122",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Choose a player to be your coach. They have 15 seconds to invent a workout; you must sell it to the group.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C123",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Ask another player to narrate your imaginary bike fitting in a very serious voice.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C124",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Describe your ideal race breakfast without using the words 'toast', 'banana' or 'coffee'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C125",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a 20-second acceptance speech for winning 'Most Likely to Forget Their Goggles'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C126",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Invent a transition hack that is completely impractical but sounds convincing.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C127",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Make up a four-line chant for your imaginary triathlon club.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C128",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Convince another player to buy your imaginary carbon-fibre spoon.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C129",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a dramatic reading of a nutrition label.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C130",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Act out a triathlete trying to look relaxed while secretly panicking.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C131",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Name three things you would put in a support crew's emergency kit.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C132",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Create a new rule for triathlon and explain the chaos it would cause.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C133",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Deliver a sponsor pitch for a product that should never sponsor endurance sport.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C134",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Describe your last training session as a film trailer.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C135",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a 15-second tutorial on how to look busy during a recovery day.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C136",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Invent a new medal category and award it to someone in the room.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C137",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain the difference between 'easy pace' and 'easy pace according to your coach'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C138",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Perform a dramatic reading of a race registration confirmation email.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C139",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Name five possible uses for a race number after the event.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C140",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Give a motivational speech to a single sock that has lost its partner.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C141",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Make a convincing case for replacing the run leg with a nap.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C142",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Ask the group to vote on your most believable race-day superpower.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C143",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Describe a bike computer as if it were a difficult colleague.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C144",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Re-enact the moment someone says 'it's just a short brick session'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C145",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a 20-second review of an imaginary energy gel with a terrible flavour.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C146",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Invent a new triathlon event for people who hate swimming.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C147",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Explain why a transition bag is basically a portable personality test.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C148",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Name three signs that a training plan has become your entire identity.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C149",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a post-race interview after finishing last but looking fantastic.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C150",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Describe your ideal recovery day as a luxury travel advert.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C151",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Demonstrate the face you make when someone says 'quick spin'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C152",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Invent a team mascot and give it a backstory.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C153",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give a weather forecast for a race where the only condition is 'mildly inconvenient'.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C154",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Explain how to prepare for a race using only office stationery.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C155",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Give another player a fake sponsorship and write their slogan.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C156",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Act out a GPS watch trying to convince you that the route was accurate.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C157",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Deliver a dramatic apology to your neglected foam roller.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C158",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Pitch a new sports drink that contains absolutely no useful ingredients.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C159",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Describe a training session using only corporate buzzwords.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C160",
+    "category": "CHALLENGE",
+    "difficulty": "easy",
+    "type": "challenge",
+    "prompt": "Give a one-minute presentation on the strategic importance of socks.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C161",
+    "category": "CHALLENGE",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Make up a triathlon-themed law that should be passed immediately.",
+    "answer": "",
+    "points": 2
+  },
+  {
+    "id": "C162",
+    "category": "OFFICE / BREW",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What does EBITDA stand for?",
+    "answer": "Earnings Before Interest, Taxes, Depreciation and Amortisation",
+    "points": 2
+  },
+  {
+    "id": "C163",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "In a workplace, what is a KPI?",
+    "answer": "Key Performance Indicator",
+    "points": 2
+  },
+  {
+    "id": "C164",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does 'on tap' mean in a beverage context?",
+    "answer": "Available to be dispensed from a tap",
+    "points": 2
+  },
+  {
+    "id": "C165",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a lager typically fermented with?",
+    "answer": "Bottom-fermenting yeast",
+    "points": 2
+  },
+  {
+    "id": "C166",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the main difference between ale and lager yeast fermentation?",
+    "answer": "Ales generally use top-fermenting yeast; lagers use bottom-fermenting yeast",
+    "points": 2
+  },
+  {
+    "id": "C167",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does ABV measure?",
+    "answer": "Alcohol by volume",
+    "points": 2
+  },
+  {
+    "id": "C168",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a supply chain describe?",
+    "answer": "The network involved in sourcing, producing and delivering a product",
+    "points": 2
+  },
+  {
+    "id": "C169",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a brand positioning statement for?",
+    "answer": "Defining how a brand should be perceived relative to alternatives",
+    "points": 2
+  },
+  {
+    "id": "C170",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does 'market share' measure?",
+    "answer": "A company's share of total sales in a market",
+    "points": 2
+  },
+  {
+    "id": "C171",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a product launch?",
+    "answer": "The introduction of a new product to the market",
+    "points": 2
+  },
+  {
+    "id": "C172",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a sales forecast?",
+    "answer": "An estimate of future sales over a period",
+    "points": 2
+  },
+  {
+    "id": "C173",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a SKU?",
+    "answer": "Stock Keeping Unit",
+    "points": 2
+  },
+  {
+    "id": "C174",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does B2B stand for?",
+    "answer": "Business-to-business",
+    "points": 2
+  },
+  {
+    "id": "C175",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does B2C stand for?",
+    "answer": "Business-to-consumer",
+    "points": 2
+  },
+  {
+    "id": "C176",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a stakeholder?",
+    "answer": "A person or group affected by or able to affect an organisation",
+    "points": 2
+  },
+  {
+    "id": "C177",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a brand activation?",
+    "answer": "A campaign or experience designed to engage consumers with a brand",
+    "points": 2
+  },
+  {
+    "id": "C178",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a sustainability target aim to do?",
+    "answer": "Set a measurable environmental or social goal",
+    "points": 2
+  },
+  {
+    "id": "C179",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a circular economy?",
+    "answer": "An approach that keeps materials in use and reduces waste",
+    "points": 2
+  },
+  {
+    "id": "C180",
+    "category": "OFFICE / BREW",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What does 'gross margin' broadly represent?",
+    "answer": "Revenue minus cost of goods sold, expressed as a percentage of revenue",
+    "points": 2
+  },
+  {
+    "id": "C181",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a purchase order?",
+    "answer": "A document authorising a purchase from a supplier",
+    "points": 2
+  },
+  {
+    "id": "C182",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'route to market' mean?",
+    "answer": "The channels and processes used to get a product to customers",
+    "points": 2
+  },
+  {
+    "id": "C183",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a portfolio in a beverage company?",
+    "answer": "The collection of brands and products it sells",
+    "points": 2
+  },
+  {
+    "id": "C184",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'responsible marketing' aim to avoid?",
+    "answer": "Misleading, unsafe or inappropriate promotion",
+    "points": 2
+  },
+  {
+    "id": "C185",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a blind taste test?",
+    "answer": "A tasting where brand or identity information is hidden",
+    "points": 2
+  },
+  {
+    "id": "C186",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is carbonation?",
+    "answer": "Dissolved carbon dioxide gas in a liquid",
+    "points": 2
+  },
+  {
+    "id": "C187",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does pasteurisation do?",
+    "answer": "Uses heat to reduce harmful microorganisms and spoilage organisms",
+    "points": 2
+  },
+  {
+    "id": "C188",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is fermentation?",
+    "answer": "Microorganisms convert sugars into other compounds such as alcohol and carbon dioxide",
+    "points": 2
+  },
+  {
+    "id": "C189",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a malted grain?",
+    "answer": "Grain that has been germinated and dried to develop enzymes and flavour",
+    "points": 2
+  },
+  {
+    "id": "C190",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is hops' common role in beer?",
+    "answer": "They contribute bitterness, aroma and flavour",
+    "points": 2
+  },
+  {
+    "id": "C191",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a keg?",
+    "answer": "A container used to store and dispense beverages",
+    "points": 2
+  },
+  {
+    "id": "C192",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a draught system do?",
+    "answer": "Dispenses beverage from a keg or tank through a tap",
+    "points": 2
+  },
+  {
+    "id": "C193",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a tasting note?",
+    "answer": "A description of sensory characteristics such as aroma, flavour and mouthfeel",
+    "points": 2
+  },
+  {
+    "id": "C194",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'on-premise' mean in beverage sales?",
+    "answer": "Consumption at venues such as bars and restaurants",
+    "points": 2
+  },
+  {
+    "id": "C195",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'off-premise' mean?",
+    "answer": "Retail sales for consumption elsewhere",
+    "points": 2
+  },
+  {
+    "id": "C196",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a promotional activation?",
+    "answer": "A marketing activity designed to encourage engagement or trial",
+    "points": 2
+  },
+  {
+    "id": "C197",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a consumer insight?",
+    "answer": "An evidence-based understanding of consumer motivations or behaviour",
+    "points": 2
+  },
+  {
+    "id": "C198",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a dashboard used for in business?",
+    "answer": "To display key metrics in a concise, accessible format",
+    "points": 2
+  },
+  {
+    "id": "C199",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does 'forecast accuracy' assess?",
+    "answer": "How closely forecasts match actual outcomes",
+    "points": 2
+  },
+  {
+    "id": "C200",
+    "category": "OFFICE / BREW",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a trade customer?",
+    "answer": "A business customer such as a retailer, bar or distributor",
+    "points": 2
+  },
+  {
+    "id": "C201",
+    "category": "OFFICE / BREW",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a brand extension?",
+    "answer": "Using an existing brand name to launch into a new product or category",
+    "points": 2
+  },
+  {
+    "id": "C202",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "DOUBLE DOWN",
+    "answer": "If you answer the next trivia question correctly, earn double points.",
+    "points": 2
+  },
+  {
+    "id": "C203",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "THE HEADWIND",
+    "answer": "Lose one point, but choose who answers the next trivia question first.",
+    "points": 2
+  },
+  {
+    "id": "C204",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "GOLDEN GEL",
+    "answer": "Bank a bonus point immediately. Nutrition is important.",
+    "points": 2
+  },
+  {
+    "id": "C205",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "MECHANICAL",
+    "answer": "Skip your next challenge turn, but lose one point for the privilege.",
+    "points": 2
+  },
+  {
+    "id": "C206",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "TEAM CAR",
+    "answer": "Choose another player. You both earn one point if the next answer is correct.",
+    "points": 2
+  },
+  {
+    "id": "C207",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "PHOTO FINISH",
+    "answer": "If you are tied for first place at the end, you win the tie-break.",
+    "points": 2
+  },
+  {
+    "id": "C208",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "BONK",
+    "answer": "You cannot earn bonus points on your next turn. Hydrate and regroup.",
+    "points": 2
+  },
+  {
+    "id": "C209",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "AERO ADVANTAGE",
+    "answer": "Choose a player to lose their next bonus point opportunity.",
+    "points": 2
+  },
+  {
+    "id": "C210",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "FREE WHEEL",
+    "answer": "Take an extra turn after the next player has completed theirs.",
+    "points": 2
+  },
+  {
+    "id": "C211",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "PENALTY BOX",
+    "answer": "The group chooses a harmless 10-second challenge for you.",
+    "points": 2
+  },
+  {
+    "id": "C212",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "DRAFTING PARTNER",
+    "answer": "Pick a player. If they score on their next turn, you score one point too.",
+    "points": 2
+  },
+  {
+    "id": "C213",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "NEGATIVE SPLIT",
+    "answer": "If you score on your next two turns, gain an extra two points.",
+    "points": 2
+  },
+  {
+    "id": "C214",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "RACE DIRECTOR",
+    "answer": "Choose whether the next challenge is worth one or three points.",
+    "points": 2
+  },
+  {
+    "id": "C215",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "GEAR GRIND",
+    "answer": "Your next answer must be given in five seconds or less.",
+    "points": 2
+  },
+  {
+    "id": "C216",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "WET WEATHER",
+    "answer": "Everyone except you must answer the next trivia question.",
+    "points": 2
+  },
+  {
+    "id": "C217",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "PERSONAL BEST",
+    "answer": "Add one point to your current score.",
+    "points": 2
+  },
+  {
+    "id": "C218",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "DNS",
+    "answer": "Sit out the next round, but keep your existing points.",
+    "points": 2
+  },
+  {
+    "id": "C219",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "DNF",
+    "answer": "Choose another player to take your next challenge instead.",
+    "points": 2
+  },
+  {
+    "id": "C220",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "SUPPORT CREW",
+    "answer": "Give one point to the player currently in last place.",
+    "points": 2
+  },
+  {
+    "id": "C221",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "AID STATION",
+    "answer": "Choose a player to receive a one-point boost.",
+    "points": 2
+  },
+  {
+    "id": "C222",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "NO DRAFTING",
+    "answer": "The player currently in first place cannot receive help on the next question.",
+    "points": 2
+  },
+  {
+    "id": "C223",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "TAPER WEEK",
+    "answer": "Your next challenge is worth half points, rounded up, but you get a bonus point for attempting it.",
+    "points": 2
+  },
+  {
+    "id": "C224",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "TRANSITION MAGIC",
+    "answer": "Swap scores with the player immediately below you. If you are last, gain one point.",
+    "points": 2
+  },
+  {
+    "id": "C225",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "COURSE CUT-OFF",
+    "answer": "The player in last place has 10 seconds to answer a bonus question for two points.",
+    "points": 2
+  },
+  {
+    "id": "C226",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "FULL GAS",
+    "answer": "Take a bonus trivia question immediately for up to three points.",
+    "points": 2
+  },
+  {
+    "id": "C227",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "RECOVERY DAY",
+    "answer": "Cancel one penalty currently affecting you.",
+    "points": 2
+  },
+  {
+    "id": "C228",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "MYSTERY SPONSOR",
+    "answer": "Invent a sponsor slogan. The group votes; majority earns you a point.",
+    "points": 2
+  },
+  {
+    "id": "C229",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "WHEEL CHANGE",
+    "answer": "Choose a category for the next card.",
+    "points": 2
+  },
+  {
+    "id": "C230",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "AERO HELMET",
+    "answer": "You may ask the group for one hint on your next trivia question.",
+    "points": 2
+  },
+  {
+    "id": "C231",
+    "category": "WILDCARD",
+    "difficulty": "medium",
+    "type": "wildcard",
+    "prompt": "FINISH CHUTE",
+    "answer": "Everyone gets one final chance to earn a point. Highest score wins.",
+    "points": 2
+  },
+  {
+    "id": "C232",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You arrive at transition and realise your bike shoes are missing. What is your least disastrous plan?",
+    "answer": "Group vote: most practical answer earns 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C233",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A teammate says they are doing an 'easy 90 minutes' and returns four hours later. Explain what happened.",
+    "answer": "Best explanation wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C234",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "Your watch says you've run 10 km, but the course marshal says 9 km. Who do you trust and why?",
+    "answer": "Most convincing argument wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C235",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "You have one hour before race start and the forecast changes to heavy rain. What do you prioritise?",
+    "answer": "Best practical plan wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C236",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your nutrition plan is going perfectly until your favourite gel is discontinued. What is the backup plan?",
+    "answer": "Most sensible answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C237",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A colleague schedules a meeting directly over your key training session. Negotiate your way out.",
+    "answer": "Best negotiation wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C238",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "You have a puncture with no spare tube and a race cutoff approaching. What do you do?",
+    "answer": "Safest realistic answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C239",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "Your training partner insists that every session should be a personal best. How do you explain easy days?",
+    "answer": "Best explanation wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C240",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You are offered unlimited free sports nutrition, but only one flavour forever. Which do you choose and defend it?",
+    "answer": "Group vote awards 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C241",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "Your bike computer dies halfway through a long ride. How do you manage effort?",
+    "answer": "Best practical answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C242",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A teammate is nervous about their first open-water swim. What advice do you give?",
+    "answer": "Most supportive and useful answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C243",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your boss asks you to describe your weekend race in one sentence for a presentation. What do you say?",
+    "answer": "Funniest professional answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C244",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "You have to choose between a perfect training plan and a perfect night's sleep. Explain your choice.",
+    "answer": "Most persuasive argument wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C245",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You are responsible for a team away-day that must include a triathlon element but no one can swim. What do you plan?",
+    "answer": "Best inclusive idea wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C246",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your race bag has one item too many for the airline weight limit. What do you leave behind?",
+    "answer": "Most defensible answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C247",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "A rival athlete asks for your pacing strategy. Do you tell them?",
+    "answer": "Best argument wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C248",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You finish a race and your friend asks if you enjoyed it while you are visibly destroyed. Respond.",
+    "answer": "Best answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C249",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You have to explain a brick session to someone who thinks it involves construction. Go.",
+    "answer": "Best explanation wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C250",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your group chat is full of people posting training stats. What is your response?",
+    "answer": "Most entertaining response wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C251",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You have 20 minutes to pack for a race. What are your five non-negotiables?",
+    "answer": "Most complete list wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C252",
+    "category": "SCENARIO",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "A new sports drink claims to improve performance by 300%. What questions do you ask?",
+    "answer": "Best critical questions win 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C253",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "You are asked to organise a product launch at a triathlon expo. What is the one activation people will remember?",
+    "answer": "Most original idea wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C254",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "Your race has a steep hill, a headwind and a confusing route marker. Which problem do you tackle first?",
+    "answer": "Best reasoning wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C255",
+    "category": "SCENARIO",
+    "difficulty": "medium",
+    "type": "scenario",
+    "prompt": "You are halfway through a long ride when your friend suggests adding another hour. How do you decide?",
+    "answer": "Best training judgement wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C256",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A teammate has had a disappointing race. What do you say in the finish area?",
+    "answer": "Most empathetic answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C257",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You must design a triathlon for office workers that fits into a lunch break. What are the three legs?",
+    "answer": "Best event concept wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C258",
+    "category": "SCENARIO",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "A brand wants a campaign that connects endurance sport and responsible enjoyment. Pitch a safe, inclusive concept.",
+    "answer": "Best responsible idea wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C259",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You are asked to present quarterly results immediately after a race. How do you stay coherent?",
+    "answer": "Funniest plausible answer wins 2 points.",
+    "points": 2
+  },
+  {
+    "id": "C260",
+    "category": "SCENARIO",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can ban one phrase from endurance sport forever. What is it and why?",
+    "answer": "Group vote awards 2 points.",
+    "points": 2
+  }
+]
