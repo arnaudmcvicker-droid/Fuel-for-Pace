@@ -2,7 +2,7 @@
 Vite + React + Supabase multiplayer party-game starter.
 
 ## Included
-- 260 cards in `src/cards.json`
+- 1,000 cards in `src/cards.json`
 - 2–8 player rooms with room codes
 - Live room/player/answer updates
 - Simultaneous trivia submissions
@@ -27,3 +27,12 @@ Run `npm install`, copy `.env.example` to `.env`, fill in the two values, then r
 The included SQL policies are deliberately permissive to make a private, no-login party-game prototype straightforward to test. Anyone with access to the public site can interact with database rows. Do not store sensitive information. Before a wider public launch, replace these policies with server-validated RPC/Edge Functions and add proper host/player authorization.
 
 Trivia is submitted independently by all players; the host reveals answers and awards points after review. Free-text answers are not automatically graded.
+
+
+## Latest update
+- Expanded to 1,000 cards across trivia, bluffing, social voting, challenges, beer and cider, secret missions, race-day scenarios and wildcards.
+- Added a live illustrated triathlon course with swimmers, cyclists and runners.
+- Restored room-status screen transitions and added polling as a fallback to realtime updates.
+- Shared answer reveals are stored in the room settings so every player sees the same reveal.
+
+Each match draws a 30-card race from the 1,000-card library, arranged into Warm-up, The Race Begins, Mid-game Chaos, The Pub Stop and Final Sprint. Cards are not repeated within a match.
