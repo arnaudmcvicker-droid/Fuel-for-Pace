@@ -47,3 +47,6 @@ This version contains a curated deck of more than 300 cards, with expanded beer/
 - Avatar selection is saved to each player's `game_players.avatar_id` field and shown in the lobby, live scoreboard, answer reveal and podium.
 - If you already created the Supabase tables, run `supabase-avatar-migration.sql` once in Supabase → SQL Editor before deploying this update. The full `supabase-schema.sql` also includes this migration for fresh setups.
 - Athlete and brand names are used as themed fan-game avatar choices. The game is unofficial and does not use official athlete portraits or brand logos.
+
+### Illustrated avatars
+The avatar picker uses custom inline vector illustrations rather than emoji. Athlete characters are stylised sporting caricatures with individual hair, kit, skin-tone and equipment details; AB InBev selections are illustrated bottles, a can, a pint glass or a goblet with the relevant brand name. These are original fan-style game illustrations, not official athlete portraits or licensed brand artwork.
