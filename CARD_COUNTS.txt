@@ -1,4 +1,14 @@
-Total cards: 1,000
-Original cards: 260
-New cards: 740
-New categories include Pub Quiz Panic, Most / Least Likely To, Bluff & Bullshit, Challenges, Beer & Cider, Secret Missions, Wildcards & Random Events, and Race Day.
+TOTAL CARDS: 378
+
+BEER & CIDER: 96
+TRIATHLON TRIVIA: 84
+GENERAL KNOWLEDGE: 33
+MOST / LEAST LIKELY TO: 45
+BLUFF & BULLSHIT: 25
+RACE DAY: 20
+SECRET MISSIONS: 15
+WILDCARDS & RANDOM EVENTS: 25
+PUB QUIZ PANIC: 15
+LAST ORDERS: 20
+
+Player answers are written in the answer field. Multiple-choice answers are entered as letters. Voting is also submitted in writing. Host controls provide quick +1, +2, +3 and -1 scoring buttons.

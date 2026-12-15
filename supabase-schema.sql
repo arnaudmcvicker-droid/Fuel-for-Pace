@@ -10,7 +10,7 @@ create table if not exists public.game_rooms (
 create table if not exists public.game_players (
  id uuid primary key default gen_random_uuid(), room_id uuid not null references public.game_rooms(id) on delete cascade,
  display_name text not null check(char_length(display_name) between 1 and 24),
- score integer not null default 0, player_order integer not null, is_host boolean not null default false,
+ score integer not null default 0, player_order integer not null, avatar_id text not null default 'al-brownlee', is_host boolean not null default false,
  connected boolean not null default true, created_at timestamptz not null default now(),
  unique(room_id,player_order)
 );
@@ -24,6 +24,7 @@ create table if not exists public.game_used_cards (
  id uuid primary key default gen_random_uuid(), room_id uuid not null references public.game_rooms(id) on delete cascade,
  card_id text not null, used_at timestamptz not null default now(), unique(room_id,card_id)
 );
+alter table public.game_players add column if not exists avatar_id text not null default 'al-brownlee';
 alter table public.game_rooms enable row level security;
 alter table public.game_players enable row level security;
 alter table public.game_answers enable row level security;

@@ -1,0 +1,3404 @@
+[
+  {
+    "id": "N001",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which four ingredients are traditionally used in beer?",
+    "answer": "Water, malted grain, hops and yeast",
+    "points": 1
+  },
+  {
+    "id": "N002",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does yeast produce when it ferments sugars?",
+    "answer": "Alcohol and carbon dioxide",
+    "points": 1
+  },
+  {
+    "id": "N003",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which ingredient contributes much of beer’s bitterness?",
+    "answer": "Hops",
+    "points": 1
+  },
+  {
+    "id": "N004",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is wort?",
+    "answer": "The sugary liquid extracted from the mash before fermentation",
+    "points": 2
+  },
+  {
+    "id": "N005",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is the purpose of malting barley?",
+    "answer": "To start germination and develop enzymes that make starches accessible for brewing",
+    "points": 3
+  },
+  {
+    "id": "N006",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which broad beer family is generally fermented with bottom-fermenting yeast?",
+    "answer": "Lager",
+    "points": 1
+  },
+  {
+    "id": "N007",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which broad beer family is generally associated with top-fermenting yeast?",
+    "answer": "Ale",
+    "points": 1
+  },
+  {
+    "id": "N008",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does ABV stand for?",
+    "answer": "Alcohol by volume",
+    "points": 1
+  },
+  {
+    "id": "N009",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does IBU measure?",
+    "answer": "International Bitterness Units; a measure related to beer bitterness",
+    "points": 2
+  },
+  {
+    "id": "N010",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which country is most closely associated with the origin of pilsner?",
+    "answer": "Czechia (the Czech Republic), specifically Plzeň",
+    "points": 2
+  },
+  {
+    "id": "N011",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Pilsner Urquell was first brewed in which year?",
+    "answer": "1842",
+    "points": 3
+  },
+  {
+    "id": "N012",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which city gives its name to Kölsch?",
+    "answer": "Cologne (Köln), Germany",
+    "points": 2
+  },
+  {
+    "id": "N013",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "A traditional weissbier is brewed with a significant proportion of which grain?",
+    "answer": "Wheat",
+    "points": 1
+  },
+  {
+    "id": "N014",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What flavour is commonly associated with the yeast in a hefeweizen?",
+    "answer": "Banana and clove notes",
+    "points": 2
+  },
+  {
+    "id": "N015",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is the main difference between porter and stout in modern brewing?",
+    "answer": "There is no single strict universal dividing line; the styles overlap, with stout historically developing from stronger porter",
+    "points": 3
+  },
+  {
+    "id": "N016",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which country is strongly associated with the dry stout style Guinness helped popularise?",
+    "answer": "Ireland",
+    "points": 1
+  },
+  {
+    "id": "N017",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What gives many stouts their dark colour and coffee-like or roasted flavours?",
+    "answer": "Dark roasted malts or grains",
+    "points": 1
+  },
+  {
+    "id": "N018",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a session beer designed to be?",
+    "answer": "Relatively lower in alcohol and suitable for drinking over a longer session",
+    "points": 2
+  },
+  {
+    "id": "N019",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “dry-hopped” mean?",
+    "answer": "Hops are added after the boil, commonly during or after fermentation, to boost aroma",
+    "points": 2
+  },
+  {
+    "id": "N020",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which part of the hop plant is used in brewing?",
+    "answer": "The female flower cones",
+    "points": 3
+  },
+  {
+    "id": "N021",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “hazy” or “juicy” IPA usually describe?",
+    "answer": "An IPA with a cloudy appearance and often pronounced fruity hop aromas",
+    "points": 2
+  },
+  {
+    "id": "N022",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does IPA stand for?",
+    "answer": "India Pale Ale",
+    "points": 1
+  },
+  {
+    "id": "N023",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which beer style is traditionally associated with a strong roasted, sometimes coffee-like profile and Irish origins?",
+    "answer": "Dry stout",
+    "points": 2
+  },
+  {
+    "id": "N024",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a lambic traditionally fermented with?",
+    "answer": "A mixed community of wild yeasts and bacteria, through spontaneous fermentation",
+    "points": 3
+  },
+  {
+    "id": "N025",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which Belgian beer style is often brewed with coriander and orange peel?",
+    "answer": "Witbier",
+    "points": 2
+  },
+  {
+    "id": "N026",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a gueuze traditionally made by blending?",
+    "answer": "Young and older lambic beers",
+    "points": 3
+  },
+  {
+    "id": "N027",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a saison traditionally associated with?",
+    "answer": "Farmhouse brewing in Belgium and seasonal brewing for farm workers",
+    "points": 2
+  },
+  {
+    "id": "N028",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What does “tripel” usually indicate in Belgian beer naming?",
+    "answer": "A strong, pale Belgian ale; it is a style name, not a literal count of ingredients",
+    "points": 3
+  },
+  {
+    "id": "N029",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “quadrupel” generally suggest compared with a Belgian dubbel?",
+    "answer": "A stronger, richer beer style",
+    "points": 2
+  },
+  {
+    "id": "N030",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the purpose of the mash in brewing?",
+    "answer": "Enzymes convert grain starches into fermentable sugars",
+    "points": 2
+  },
+  {
+    "id": "N031",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "At which stage are hops commonly boiled with wort to extract bitterness?",
+    "answer": "The boil",
+    "points": 1
+  },
+  {
+    "id": "N032",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the name for the sugary liquid run off from the mash?",
+    "answer": "Wort",
+    "points": 2
+  },
+  {
+    "id": "N033",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is lagering?",
+    "answer": "Cold conditioning or storage of beer",
+    "points": 2
+  },
+  {
+    "id": "N034",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a “craft beer” legally defined as worldwide?",
+    "answer": "There is no single universal legal definition; definitions vary by country and organisation",
+    "points": 3
+  },
+  {
+    "id": "N035",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which country is associated with the Reinheitsgebot beer purity law of 1516?",
+    "answer": "Bavaria, in what is now Germany",
+    "points": 3
+  },
+  {
+    "id": "N036",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the Reinheitsgebot commonly called in English?",
+    "answer": "The German Beer Purity Law",
+    "points": 2
+  },
+  {
+    "id": "N037",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which beer style is traditionally served with a nitrogen-rich gas mix to create a creamy texture?",
+    "answer": "Stout, especially Irish dry stout",
+    "points": 2
+  },
+  {
+    "id": "N038",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the name for the foam sitting on top of a poured beer?",
+    "answer": "The head",
+    "points": 1
+  },
+  {
+    "id": "N039",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What does “cask-conditioned” beer undergo in the cask?",
+    "answer": "A secondary fermentation and maturation in the cask before serving",
+    "points": 3
+  },
+  {
+    "id": "N040",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is real ale, in CAMRA’s traditional definition, served from?",
+    "answer": "A cask or bottle after fermentation in which it matures naturally, without added gas to dispense it",
+    "points": 3
+  },
+  {
+    "id": "N041",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which British organisation campaigns for real ale and pub culture?",
+    "answer": "CAMRA (Campaign for Real Ale)",
+    "points": 1
+  },
+  {
+    "id": "N042",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “on cask” generally mean in a British pub?",
+    "answer": "The beer is served from a cask, traditionally by gravity or handpump",
+    "points": 2
+  },
+  {
+    "id": "N043",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a beer’s “body”?",
+    "answer": "How full, light, thin or rich it feels in the mouth",
+    "points": 1
+  },
+  {
+    "id": "N044",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “mouthfeel” describe?",
+    "answer": "The physical sensation and texture of a drink in the mouth",
+    "points": 1
+  },
+  {
+    "id": "N045",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which flavour is commonly associated with roasted barley in stout?",
+    "answer": "Coffee-like or roasted flavours",
+    "points": 1
+  },
+  {
+    "id": "N046",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a barleywine?",
+    "answer": "A strong beer style, usually ale, with a rich malt character",
+    "points": 2
+  },
+  {
+    "id": "N047",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “session IPA” usually aim to combine?",
+    "answer": "IPA-like hop character with a lower alcohol strength",
+    "points": 2
+  },
+  {
+    "id": "N048",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which beer style is traditionally brewed with smoked malt and associated with Bamberg, Germany?",
+    "answer": "Rauchbier",
+    "points": 3
+  },
+  {
+    "id": "N049",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “bock” refer to?",
+    "answer": "A strong lager style originating in Germany",
+    "points": 2
+  },
+  {
+    "id": "N050",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which beer style is often golden, crisp and strongly associated with Czech brewing?",
+    "answer": "Pilsner",
+    "points": 1
+  },
+  {
+    "id": "N051",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the difference between a pale ale and a dark stout in broad terms?",
+    "answer": "They use different malt bills and have markedly different colour and flavour profiles",
+    "points": 1
+  },
+  {
+    "id": "N052",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which ingredient provides most of the fermentable sugars in a traditional barley beer?",
+    "answer": "Malted barley",
+    "points": 1
+  },
+  {
+    "id": "N053",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of yeast in brewing?",
+    "answer": "It ferments sugars, producing alcohol, carbon dioxide and flavour compounds",
+    "points": 1
+  },
+  {
+    "id": "N054",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “unfiltered” mean on a beer label?",
+    "answer": "The beer has not been passed through a filtration step to remove suspended particles",
+    "points": 2
+  },
+  {
+    "id": "N055",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “pasteurised” mean for beer?",
+    "answer": "It has been heat-treated to reduce microorganisms and improve stability",
+    "points": 2
+  },
+  {
+    "id": "N056",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a sour beer designed to have?",
+    "answer": "A deliberately tart or acidic flavour profile",
+    "points": 1
+  },
+  {
+    "id": "N057",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which bacteria are often involved in traditional sour beer fermentation?",
+    "answer": "Lactic acid bacteria, such as Lactobacillus-related bacteria",
+    "points": 3
+  },
+  {
+    "id": "N058",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a “flight” in a taproom?",
+    "answer": "A small tasting selection of several drinks served together",
+    "points": 1
+  },
+  {
+    "id": "N059",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “ABV” tell you that “IBU” does not?",
+    "answer": "The alcohol concentration, rather than a bitterness measure",
+    "points": 2
+  },
+  {
+    "id": "N060",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which is generally more bitter: a 70 IBU beer or a 25 IBU beer, all else equal?",
+    "answer": "The 70 IBU beer",
+    "points": 1
+  },
+  {
+    "id": "N061",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which style is usually more malt-forward: a traditional English bitter or a very hop-forward West Coast IPA?",
+    "answer": "Traditional English bitter",
+    "points": 2
+  },
+  {
+    "id": "N062",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is cider primarily made by fermenting?",
+    "answer": "Apple juice",
+    "points": 1
+  },
+  {
+    "id": "N063",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is perry made from?",
+    "answer": "Pears",
+    "points": 1
+  },
+  {
+    "id": "N064",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the name for the naturally occurring yeast on fruit skins that can help fermentation begin?",
+    "answer": "Wild or indigenous yeast",
+    "points": 2
+  },
+  {
+    "id": "N065",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is “keeving” in traditional cider-making?",
+    "answer": "A process used to reduce nutrients in the juice, helping produce a naturally sweet cider",
+    "points": 3
+  },
+  {
+    "id": "N066",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which English counties are particularly associated with traditional cider production?",
+    "answer": "Somerset, Herefordshire and Worcestershire are well-known examples",
+    "points": 2
+  },
+  {
+    "id": "N067",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the difference between cider and perry?",
+    "answer": "Cider is made from apples; perry is made from pears",
+    "points": 1
+  },
+  {
+    "id": "N068",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “scrumpy” traditionally refer to?",
+    "answer": "A traditional, often rustic West Country cider",
+    "points": 2
+  },
+  {
+    "id": "N069",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is tannin contributing to cider?",
+    "answer": "A drying, astringent mouthfeel and structure",
+    "points": 2
+  },
+  {
+    "id": "N070",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “still cider” mean?",
+    "answer": "Cider without noticeable carbonation",
+    "points": 1
+  },
+  {
+    "id": "N071",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the main fruit used for traditional cider?",
+    "answer": "Apples",
+    "points": 1
+  },
+  {
+    "id": "N072",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which of these is usually fermented: apple juice or distilled apple spirit?",
+    "answer": "Apple juice",
+    "points": 1
+  },
+  {
+    "id": "N073",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “dry” mean when describing cider?",
+    "answer": "It has relatively little residual sugar and tastes less sweet",
+    "points": 1
+  },
+  {
+    "id": "N074",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “medium” usually indicate on a cider sweetness scale?",
+    "answer": "A level of sweetness between dry and sweet; exact thresholds vary by producer",
+    "points": 2
+  },
+  {
+    "id": "N075",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is a cider apple variety such as Dabinett valued for?",
+    "answer": "Its suitability for cider, including its tannin and acidity balance",
+    "points": 3
+  },
+  {
+    "id": "N076",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the key difference between cider fermentation and beer brewing?",
+    "answer": "Cider ferments fruit juice; beer is brewed from malted grains and typically includes hops",
+    "points": 2
+  },
+  {
+    "id": "N077",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which country is particularly famous for sparkling apple cider from Asturias and the Basque Country?",
+    "answer": "Spain",
+    "points": 2
+  },
+  {
+    "id": "N078",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is “ice cider” made by concentrating?",
+    "answer": "Apple juice, commonly by freezing and removing some of the water before fermentation",
+    "points": 3
+  },
+  {
+    "id": "N079",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which fruit is used to make cyser?",
+    "answer": "Apples fermented with honey (a cider-mead hybrid)",
+    "points": 3
+  },
+  {
+    "id": "N080",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a “radler” traditionally?",
+    "answer": "A beer mixed with a citrus soft drink or lemonade",
+    "points": 2
+  },
+  {
+    "id": "N081",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a shandy?",
+    "answer": "A beer mixed with a non-alcoholic drink, commonly lemonade or ginger beer",
+    "points": 1
+  },
+  {
+    "id": "N082",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which beer style is traditionally associated with Oktoberfest in Munich?",
+    "answer": "Märzen or the modern Oktoberfestbier style",
+    "points": 2
+  },
+  {
+    "id": "N083",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the common name for a German wheat beer?",
+    "answer": "Weissbier or Weizenbier",
+    "points": 1
+  },
+  {
+    "id": "N084",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which beer style is often brewed with roasted malt and has a dry finish?",
+    "answer": "Dry stout",
+    "points": 2
+  },
+  {
+    "id": "N085",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “double IPA” generally mean?",
+    "answer": "A stronger, more intensely hopped IPA than a standard IPA",
+    "points": 1
+  },
+  {
+    "id": "N086",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “sessionable” mean in beer descriptions?",
+    "answer": "Relatively easy to drink over a longer period, often because of lower strength and balance",
+    "points": 1
+  },
+  {
+    "id": "N087",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What are the three disciplines in a triathlon, in race order?",
+    "answer": "Swim, bike, run",
+    "points": 1
+  },
+  {
+    "id": "N088",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard/Olympic triathlon swim distance?",
+    "answer": "1.5 km",
+    "points": 1
+  },
+  {
+    "id": "N089",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard/Olympic triathlon bike distance?",
+    "answer": "40 km",
+    "points": 1
+  },
+  {
+    "id": "N090",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the standard/Olympic triathlon run distance?",
+    "answer": "10 km",
+    "points": 1
+  },
+  {
+    "id": "N091",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What are the usual sprint triathlon distances?",
+    "answer": "750 m swim, 20 km bike, 5 km run",
+    "points": 2
+  },
+  {
+    "id": "N092",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What are the traditional full-distance triathlon distances?",
+    "answer": "3.8 km swim, 180 km bike, 42.2 km run",
+    "points": 2
+  },
+  {
+    "id": "N093",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does T1 mean?",
+    "answer": "The transition from swim to bike",
+    "points": 1
+  },
+  {
+    "id": "N094",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does T2 mean?",
+    "answer": "The transition from bike to run",
+    "points": 1
+  },
+  {
+    "id": "N095",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Does official race time usually include time spent in transition?",
+    "answer": "Yes",
+    "points": 2
+  },
+  {
+    "id": "N096",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does DNF stand for?",
+    "answer": "Did Not Finish",
+    "points": 1
+  },
+  {
+    "id": "N097",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does DNS stand for?",
+    "answer": "Did Not Start",
+    "points": 1
+  },
+  {
+    "id": "N098",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does DSQ or DQ mean in race results?",
+    "answer": "Disqualified",
+    "points": 1
+  },
+  {
+    "id": "N099",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a negative split in running?",
+    "answer": "Running the second half faster than the first half",
+    "points": 2
+  },
+  {
+    "id": "N100",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is cadence in cycling?",
+    "answer": "Pedal revolutions per minute",
+    "points": 1
+  },
+  {
+    "id": "N101",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does FTP stand for in cycling?",
+    "answer": "Functional Threshold Power",
+    "points": 2
+  },
+  {
+    "id": "N102",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a typical use of a power meter on a bike?",
+    "answer": "Measuring cycling power output in watts",
+    "points": 1
+  },
+  {
+    "id": "N103",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “watts per kilogram” help compare?",
+    "answer": "Power output relative to body mass",
+    "points": 2
+  },
+  {
+    "id": "N104",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is drafting in cycling?",
+    "answer": "Riding close behind another rider to reduce aerodynamic drag",
+    "points": 1
+  },
+  {
+    "id": "N105",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a draft-legal race?",
+    "answer": "A race where riders are permitted to draft behind other cyclists, subject to rules",
+    "points": 2
+  },
+  {
+    "id": "N106",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a non-drafting race?",
+    "answer": "A race where athletes must maintain the required separation and cannot ride in another athlete’s slipstream",
+    "points": 2
+  },
+  {
+    "id": "N107",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a “bonk” in endurance sport?",
+    "answer": "A severe drop in energy, commonly linked to depleted carbohydrate stores",
+    "points": 1
+  },
+  {
+    "id": "N108",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is glycogen?",
+    "answer": "The stored form of glucose in muscles and the liver",
+    "points": 2
+  },
+  {
+    "id": "N109",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does RPE stand for in training?",
+    "answer": "Rate of Perceived Exertion",
+    "points": 1
+  },
+  {
+    "id": "N110",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does VO₂ max measure?",
+    "answer": "The maximum rate at which the body can take up and use oxygen during intense exercise",
+    "points": 2
+  },
+  {
+    "id": "N111",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does HRV stand for?",
+    "answer": "Heart Rate Variability",
+    "points": 1
+  },
+  {
+    "id": "N112",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the main purpose of a taper before a race?",
+    "answer": "Reduce training load to arrive rested while maintaining fitness",
+    "points": 2
+  },
+  {
+    "id": "N113",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is brick training?",
+    "answer": "Training two disciplines back-to-back, commonly bike followed by run",
+    "points": 1
+  },
+  {
+    "id": "N114",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Why can the first part of a triathlon run feel unusually difficult?",
+    "answer": "The legs are adapting from cycling to running after the bike leg",
+    "points": 2
+  },
+  {
+    "id": "N115",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is an aero position designed to reduce?",
+    "answer": "Aerodynamic drag",
+    "points": 1
+  },
+  {
+    "id": "N116",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does a time-trial bike helmet generally prioritise?",
+    "answer": "Aerodynamic efficiency",
+    "points": 1
+  },
+  {
+    "id": "N117",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “open-water swim” mean?",
+    "answer": "Swimming in a natural or large outdoor body of water rather than a pool",
+    "points": 1
+  },
+  {
+    "id": "N118",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is sighting during an open-water swim?",
+    "answer": "Briefly looking ahead to navigate and stay on course",
+    "points": 2
+  },
+  {
+    "id": "N119",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a swim “draft” in open water?",
+    "answer": "Swimming behind or beside another swimmer to reduce resistance",
+    "points": 2
+  },
+  {
+    "id": "N120",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a wetsuit’s main performance benefit in cold open water?",
+    "answer": "Insulation and buoyancy",
+    "points": 1
+  },
+  {
+    "id": "N121",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a transition area?",
+    "answer": "A designated area where athletes change equipment between race disciplines",
+    "points": 1
+  },
+  {
+    "id": "N122",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a mount line?",
+    "answer": "The marked point beyond which an athlete may mount the bike",
+    "points": 2
+  },
+  {
+    "id": "N123",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a dismount line?",
+    "answer": "The marked point before which an athlete must get off the bike",
+    "points": 2
+  },
+  {
+    "id": "N124",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a cadence of 90 rpm referring to?",
+    "answer": "90 pedal revolutions per minute",
+    "points": 1
+  },
+  {
+    "id": "N125",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does a cycling gear ratio affect?",
+    "answer": "How far the bike travels per pedal revolution, relative to the chosen gears",
+    "points": 2
+  },
+  {
+    "id": "N126",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a triathlon’s aid station?",
+    "answer": "To provide supplies such as water or sports nutrition during the race",
+    "points": 1
+  },
+  {
+    "id": "N127",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What does “negative gearing” mean in a race context?",
+    "answer": "It is not a standard triathlon term; likely a mix-up with negative splitting or gear selection",
+    "points": 3
+  },
+  {
+    "id": "N128",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "In which year did triathlon make its Olympic debut?",
+    "answer": "2000, at the Sydney Olympic Games",
+    "points": 2
+  },
+  {
+    "id": "N129",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which city hosted triathlon’s Olympic debut?",
+    "answer": "Sydney, Australia",
+    "points": 1
+  },
+  {
+    "id": "N130",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a mixed relay triathlon?",
+    "answer": "A team event in which athletes complete short triathlon legs in relay format",
+    "points": 2
+  },
+  {
+    "id": "N131",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "In a standard triathlon, which discipline comes immediately before the run?",
+    "answer": "Cycling",
+    "points": 1
+  },
+  {
+    "id": "N132",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “course PB” usually mean?",
+    "answer": "Personal best on that particular course",
+    "points": 1
+  },
+  {
+    "id": "N133",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a personal best (PB)?",
+    "answer": "An athlete’s fastest or best recorded performance",
+    "points": 1
+  },
+  {
+    "id": "N134",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “DNF” do to a finisher’s time?",
+    "answer": "There is no finishing time because the athlete did not finish",
+    "points": 1
+  },
+  {
+    "id": "N135",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a race number bib?",
+    "answer": "To identify the athlete during the event",
+    "points": 1
+  },
+  {
+    "id": "N136",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a rolling start in an open-water triathlon?",
+    "answer": "Athletes enter the water and start in small groups or individually over a period",
+    "points": 2
+  },
+  {
+    "id": "N137",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “sighting every few strokes” help prevent?",
+    "answer": "Swimming off course",
+    "points": 1
+  },
+  {
+    "id": "N138",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is a common reason triathletes practise transitions?",
+    "answer": "To make equipment changes quicker, smoother and less error-prone",
+    "points": 1
+  },
+  {
+    "id": "N139",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a “long ride” in triathlon training mainly intended to develop?",
+    "answer": "Aerobic endurance and durability on the bike",
+    "points": 2
+  },
+  {
+    "id": "N140",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the purpose of interval training?",
+    "answer": "Alternating work and recovery periods to target specific fitness adaptations",
+    "points": 2
+  },
+  {
+    "id": "N141",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What does “zone 2” generally refer to in endurance training?",
+    "answer": "A low-to-moderate aerobic intensity zone; exact heart-rate boundaries vary by model",
+    "points": 2
+  },
+  {
+    "id": "N142",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "What is lactate threshold broadly associated with?",
+    "answer": "An exercise intensity above which blood lactate begins to accumulate more rapidly",
+    "points": 3
+  },
+  {
+    "id": "N143",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the function of electrolytes in endurance exercise?",
+    "answer": "They help regulate fluid balance, nerve signalling and muscle function",
+    "points": 2
+  },
+  {
+    "id": "N144",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which mineral is especially associated with sweat losses and fluid balance?",
+    "answer": "Sodium",
+    "points": 1
+  },
+  {
+    "id": "N145",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the main purpose of carbohydrate fuelling during long endurance events?",
+    "answer": "To provide readily available energy and help maintain blood glucose and glycogen availability",
+    "points": 2
+  },
+  {
+    "id": "N146",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a “sag wagon” at an endurance event?",
+    "answer": "A support vehicle that can pick up athletes who cannot continue",
+    "points": 2
+  },
+  {
+    "id": "N147",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “cut-off time” mean in a race?",
+    "answer": "The deadline by which an athlete must complete a section or the event",
+    "points": 1
+  },
+  {
+    "id": "N148",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is a triathlon “course marshal” responsible for?",
+    "answer": "Helping manage the course, safety and rule compliance",
+    "points": 2
+  },
+  {
+    "id": "N149",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “aero drag” refer to?",
+    "answer": "Air resistance opposing forward movement",
+    "points": 1
+  },
+  {
+    "id": "N150",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the purpose of a bike fit?",
+    "answer": "To adjust the bike to the rider for comfort, efficiency and control",
+    "points": 1
+  },
+  {
+    "id": "N151",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the main difference between a triathlon and a duathlon?",
+    "answer": "A triathlon includes swimming; a duathlon is typically run-bike-run",
+    "points": 1
+  },
+  {
+    "id": "N152",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is an aquathlon?",
+    "answer": "A multisport event combining swimming and running",
+    "points": 1
+  },
+  {
+    "id": "N153",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is an aquabike event?",
+    "answer": "A multisport race combining swimming and cycling, without a run",
+    "points": 2
+  },
+  {
+    "id": "N154",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the run distance in a standard-distance triathlon?",
+    "answer": "10 km",
+    "points": 1
+  },
+  {
+    "id": "N155",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the bike distance in a sprint triathlon?",
+    "answer": "20 km",
+    "points": 1
+  },
+  {
+    "id": "N156",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the swim distance in a sprint triathlon?",
+    "answer": "750 m",
+    "points": 1
+  },
+  {
+    "id": "N157",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the typical run distance in a full-distance triathlon?",
+    "answer": "42.2 km, a marathon",
+    "points": 2
+  },
+  {
+    "id": "N158",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the typical bike distance in a full-distance triathlon?",
+    "answer": "180 km",
+    "points": 2
+  },
+  {
+    "id": "N159",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the typical swim distance in a full-distance triathlon?",
+    "answer": "3.8 km",
+    "points": 2
+  },
+  {
+    "id": "N160",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the name for the period of reduced training before a target race?",
+    "answer": "Taper",
+    "points": 1
+  },
+  {
+    "id": "N161",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What does “brick” refer to in triathlon training?",
+    "answer": "A back-to-back workout involving two disciplines",
+    "points": 1
+  },
+  {
+    "id": "N162",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which planet is the largest in our Solar System?",
+    "answer": "Jupiter",
+    "points": 3
+  },
+  {
+    "id": "N163",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the capital of Portugal?",
+    "answer": "Lisbon",
+    "points": 1
+  },
+  {
+    "id": "N164",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "How many sides does a dodecagon have?",
+    "answer": "12",
+    "points": 2
+  },
+  {
+    "id": "N165",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the chemical symbol for gold?",
+    "answer": "Au",
+    "points": 1
+  },
+  {
+    "id": "N166",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which ocean is the largest?",
+    "answer": "The Pacific Ocean",
+    "points": 1
+  },
+  {
+    "id": "N167",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the smallest prime number?",
+    "answer": "2",
+    "points": 1
+  },
+  {
+    "id": "N168",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which country gifted the Statue of Liberty to the United States?",
+    "answer": "France",
+    "points": 1
+  },
+  {
+    "id": "N169",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the only mammal capable of true sustained flight?",
+    "answer": "Bats",
+    "points": 2
+  },
+  {
+    "id": "N170",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the currency of Japan?",
+    "answer": "Yen",
+    "points": 1
+  },
+  {
+    "id": "N171",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which element has the chemical symbol Fe?",
+    "answer": "Iron",
+    "points": 1
+  },
+  {
+    "id": "N172",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "How many players are on the pitch for one football team at kick-off?",
+    "answer": "11",
+    "points": 1
+  },
+  {
+    "id": "N173",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which artist painted The Starry Night?",
+    "answer": "Vincent van Gogh",
+    "points": 1
+  },
+  {
+    "id": "N174",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the largest internal organ in the human body?",
+    "answer": "The liver",
+    "points": 2
+  },
+  {
+    "id": "N175",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which language has the most native speakers worldwide?",
+    "answer": "Mandarin Chinese",
+    "points": 2
+  },
+  {
+    "id": "N176",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the capital of Canada?",
+    "answer": "Ottawa",
+    "points": 1
+  },
+  {
+    "id": "N177",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "How many rings are on the Olympic flag?",
+    "answer": "Five",
+    "points": 1
+  },
+  {
+    "id": "N178",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which animal is known as the largest living bird?",
+    "answer": "The ostrich",
+    "points": 1
+  },
+  {
+    "id": "N179",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the name of the process by which plants make sugars using light?",
+    "answer": "Photosynthesis",
+    "points": 1
+  },
+  {
+    "id": "N180",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which blood type is known as the universal red-cell donor?",
+    "answer": "O negative",
+    "points": 2
+  },
+  {
+    "id": "N181",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the hardest naturally occurring mineral on the Mohs scale?",
+    "answer": "Diamond",
+    "points": 1
+  },
+  {
+    "id": "N182",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "hard",
+    "type": "trivia",
+    "prompt": "Which country has the most time zones when including overseas territories?",
+    "answer": "France",
+    "points": 3
+  },
+  {
+    "id": "N183",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the capital of Iceland?",
+    "answer": "Reykjavík",
+    "points": 1
+  },
+  {
+    "id": "N184",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which instrument has keys, pedals and strings?",
+    "answer": "A piano",
+    "points": 1
+  },
+  {
+    "id": "N185",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "What is the largest desert on Earth?",
+    "answer": "Antarctica",
+    "points": 2
+  },
+  {
+    "id": "N186",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "Which famous ship sank on its maiden voyage in 1912?",
+    "answer": "The Titanic",
+    "points": 1
+  },
+  {
+    "id": "N187",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "How many bones are typically in an adult human body?",
+    "answer": "206",
+    "points": 2
+  },
+  {
+    "id": "N188",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the name of the imaginary line at 0° latitude?",
+    "answer": "The Equator",
+    "points": 1
+  },
+  {
+    "id": "N189",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "medium",
+    "type": "trivia",
+    "prompt": "Which gas makes up most of Earth’s atmosphere?",
+    "answer": "Nitrogen",
+    "points": 2
+  },
+  {
+    "id": "N190",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "What is the capital of New Zealand?",
+    "answer": "Wellington",
+    "points": 1
+  },
+  {
+    "id": "N191",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "trivia",
+    "prompt": "In chess, which piece moves in an L shape?",
+    "answer": "The knight",
+    "points": 1
+  },
+  {
+    "id": "N192",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which ingredient is primarily responsible for beer’s bitterness?\nA) Yeast\nB) Hops\nC) Barley\nD) Water",
+    "answer": "B) Hops",
+    "points": 1
+  },
+  {
+    "id": "N193",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which drink is made from fermented pear juice?\nA) Perry\nB) Cyser\nC) Shandy\nD) Radler",
+    "answer": "A) Perry",
+    "points": 1
+  },
+  {
+    "id": "N194",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "What is the sugary liquid before fermentation called?\nA) Mash\nB) Wort\nC) Lees\nD) Must",
+    "answer": "B) Wort",
+    "points": 2
+  },
+  {
+    "id": "N195",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which is a lager style?\nA) Pilsner\nB) Saison\nC) Porter\nD) Hefeweizen",
+    "answer": "A) Pilsner",
+    "points": 1
+  },
+  {
+    "id": "N196",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "A traditional Belgian witbier often includes coriander and…\nA) Coffee\nB) Orange peel\nC) Vanilla\nD) Juniper",
+    "answer": "B) Orange peel",
+    "points": 2
+  },
+  {
+    "id": "N197",
+    "category": "BEER & CIDER",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "What does IBU relate to?\nA) Alcohol strength\nB) Bitterness\nC) Colour\nD) Carbonation",
+    "answer": "B) Bitterness",
+    "points": 1
+  },
+  {
+    "id": "N198",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "Which process converts grain starch into fermentable sugars?\nA) Mashing\nB) Dry-hopping\nC) Lagering\nD) Filtering",
+    "answer": "A) Mashing",
+    "points": 2
+  },
+  {
+    "id": "N199",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "prompt": "Which is a spontaneously fermented beer family?\nA) Lambic\nB) Pilsner\nC) Helles\nD) Bock",
+    "answer": "A) Lambic",
+    "points": 3
+  },
+  {
+    "id": "N200",
+    "category": "BEER & CIDER",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "prompt": "Which fruit is used for cyser?\nA) Pear\nB) Apple with honey\nC) Grape\nD) Plum",
+    "answer": "B) Apple with honey",
+    "points": 3
+  },
+  {
+    "id": "N201",
+    "category": "BEER & CIDER",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "Which flavour pair is commonly associated with hefeweizen yeast?\nA) Banana and clove\nB) Pine and grapefruit\nC) Coffee and smoke\nD) Vanilla and coconut",
+    "answer": "A) Banana and clove",
+    "points": 2
+  },
+  {
+    "id": "N202",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "What is the standard triathlon race order?\nA) Bike-swim-run\nB) Swim-bike-run\nC) Run-bike-swim\nD) Swim-run-bike",
+    "answer": "B) Swim-bike-run",
+    "points": 1
+  },
+  {
+    "id": "N203",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "What does T2 refer to?\nA) Swim-to-bike\nB) Bike-to-run\nC) First aid station\nD) Finish chute",
+    "answer": "B) Bike-to-run",
+    "points": 1
+  },
+  {
+    "id": "N204",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which distance is the Olympic triathlon swim?\nA) 750 m\nB) 1 km\nC) 1.5 km\nD) 3.8 km",
+    "answer": "C) 1.5 km",
+    "points": 1
+  },
+  {
+    "id": "N205",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "What does FTP stand for?\nA) Fast Training Pace\nB) Functional Threshold Power\nC) Full Triathlon Performance\nD) Final Tempo Point",
+    "answer": "B) Functional Threshold Power",
+    "points": 2
+  },
+  {
+    "id": "N206",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "What does DNF mean?\nA) Did Not Finish\nB) Distance Not Finalised\nC) Drafting Not Fair\nD) Do Not Fuel",
+    "answer": "A) Did Not Finish",
+    "points": 1
+  },
+  {
+    "id": "N207",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "What does sighting help an open-water swimmer do?\nA) Swim faster underwater\nB) Stay on course\nC) Reduce leg cramps\nD) Improve breathing capacity",
+    "answer": "B) Stay on course",
+    "points": 1
+  },
+  {
+    "id": "N208",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which is a brick workout?\nA) Two swims in a day\nB) Bike followed by run\nC) Run followed by strength training only\nD) A rest day",
+    "answer": "B) Bike followed by run",
+    "points": 1
+  },
+  {
+    "id": "N209",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "What is drafting intended to reduce?\nA) Rolling resistance\nB) Aerodynamic drag\nC) Heart rate variability\nD) Cadence",
+    "answer": "B) Aerodynamic drag",
+    "points": 2
+  },
+  {
+    "id": "N210",
+    "category": "TRIATHLON TRIVIA",
+    "difficulty": "medium",
+    "type": "multiple_choice",
+    "prompt": "In which year did triathlon debut at the Olympics?\nA) 1988\nB) 1996\nC) 2000\nD) 2004",
+    "answer": "C) 2000",
+    "points": 2
+  },
+  {
+    "id": "N211",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which is the largest ocean?\nA) Atlantic\nB) Indian\nC) Arctic\nD) Pacific",
+    "answer": "D) Pacific",
+    "points": 1
+  },
+  {
+    "id": "N212",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which metal has the chemical symbol Au?\nA) Silver\nB) Gold\nC) Copper\nD) Aluminium",
+    "answer": "B) Gold",
+    "points": 1
+  },
+  {
+    "id": "N213",
+    "category": "GENERAL KNOWLEDGE",
+    "difficulty": "easy",
+    "type": "multiple_choice",
+    "prompt": "Which city is the capital of Australia?\nA) Sydney\nB) Melbourne\nC) Canberra\nD) Perth",
+    "answer": "C) Canberra",
+    "points": 1
+  },
+  {
+    "id": "N214",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to confidently give terrible directions and insist they are right? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N215",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become friends with a stranger in a queue? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N216",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to accidentally book a holiday for the wrong weekend? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N217",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to survive longest on a reality TV show? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N218",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to get banned from a pub for an extremely stupid reason? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N219",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to turn a small purchase into a major research project? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N220",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to have 47 unread messages but reply instantly to a meme? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N221",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become weirdly competitive at a children’s game? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N222",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to get lost while following Google Maps? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N223",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to make a new friend on the way to the toilet? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N224",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to accidentally start a rumour by repeating something they misunderstood? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N225",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to own a completely inexplicable kitchen gadget? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N226",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to be recognised by a taxi driver from a previous chaotic night? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N227",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to turn up overdressed to a casual event? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N228",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to have a secret talent nobody in the group knows about? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N229",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to spend an hour choosing a film and then fall asleep? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N230",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to win an argument using a fact they made up? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N231",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to have a spreadsheet for something that absolutely does not need one? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N232",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become a local legend in a town they visited once? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N233",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to accidentally send a screenshot to the person in the screenshot? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N234",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to say “I know a shortcut” and make the journey twice as long? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N235",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become a minor internet celebrity? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N236",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to leave a party with someone else’s coat? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N237",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to get emotionally invested in a TV show competition? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N238",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to win a pub quiz through one unbelievably niche answer? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N239",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to start a side hustle and abandon it within a fortnight? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N240",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to bring snacks for a journey that lasts 20 minutes? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N241",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to accidentally join the wrong group chat? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N242",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become a surprisingly strict manager? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N243",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to negotiate a discount in a situation where nobody asked? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N244",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to befriend the family pet before the host? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N245",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to forget why they walked into a room, then blame the room? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N246",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to spend more on accessories than the actual thing? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N247",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to have a dramatic airport story? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N248",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to get competitive about who is least competitive? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N249",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become obsessed with a hobby after watching one video? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N250",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to accidentally reveal the ending of a film? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N251",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to make a terrible pun and laugh hardest at it? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N252",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to befriend a bouncer, bartender or receptionist within five minutes? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N253",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to insist they are “five minutes away” while still at home? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N254",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to have the most chaotic camera roll? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N255",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to win an auction for something they do not need? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N256",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to become a politician for the sole purpose of banning something petty? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N257",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to turn a minor inconvenience into a heroic origin story? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N258",
+    "category": "MOST / LEAST LIKELY TO",
+    "difficulty": "easy",
+    "type": "social",
+    "prompt": "Vote simultaneously: Who is most likely to order the same thing every time and still study the menu? Write one name; a short reason is optional.",
+    "answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+    "points": 1
+  },
+  {
+    "id": "N259",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a convincing fake explanation for why the word “pilsner” sounds like a surname. The host reads all answers; vote for the most believable.",
+    "answer": "Most votes wins; funniest bluff gets a bonus point.",
+    "points": 2
+  },
+  {
+    "id": "N260",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a completely fake triathlon penalty that sounds official. Everyone writes one; vote for the most plausible.",
+    "answer": "Most plausible bluff wins.",
+    "points": 2
+  },
+  {
+    "id": "N261",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake fact about a famous beer style. Make it sound like something from a documentary.",
+    "answer": "Group votes for the most convincing bluff; reveal the real fact if known.",
+    "points": 2
+  },
+  {
+    "id": "N262",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a new Olympic sport that would be absolutely disastrous to televise. Give it a name and one rule.",
+    "answer": "Best written invention wins by group vote.",
+    "points": 2
+  },
+  {
+    "id": "N263",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake but plausible excuse for arriving late to a race briefing.",
+    "answer": "Group votes for the most believable excuse.",
+    "points": 2
+  },
+  {
+    "id": "N264",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a premium-sounding name for the cheapest possible pub snack.",
+    "answer": "Funniest name wins.",
+    "points": 2
+  },
+  {
+    "id": "N265",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake product description for a £900 water bottle. Make it sound genuinely desirable.",
+    "answer": "Best sales pitch wins by vote.",
+    "points": 2
+  },
+  {
+    "id": "N266",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Make up a new cycling metric that sounds scientific. Include what it measures.",
+    "answer": "Most convincing invention wins.",
+    "points": 2
+  },
+  {
+    "id": "N267",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake historical origin story for why runners pin numbers to their tops.",
+    "answer": "Most plausible story wins.",
+    "points": 2
+  },
+  {
+    "id": "N268",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a beer style named after someone in this group. Describe its flavour in one sentence.",
+    "answer": "Group votes for the best description.",
+    "points": 2
+  },
+  {
+    "id": "N269",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake warning label for a triathlete’s training diary.",
+    "answer": "Funniest warning wins.",
+    "points": 2
+  },
+  {
+    "id": "N270",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a new rule for pub quizzes that would cause immediate outrage.",
+    "answer": "Best rule wins by vote.",
+    "points": 2
+  },
+  {
+    "id": "N271",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake review of a hotel that is clearly just a transition area with beds.",
+    "answer": "Best review wins.",
+    "points": 2
+  },
+  {
+    "id": "N272",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Create a fake technical term for the feeling of seeing a hill halfway through a run.",
+    "answer": "Best term wins.",
+    "points": 2
+  },
+  {
+    "id": "N273",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake headline about a disastrous amateur triathlon. Keep it just believable enough.",
+    "answer": "Group votes for the best headline.",
+    "points": 2
+  },
+  {
+    "id": "N274",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a completely unnecessary feature for a high-end road bike. Explain why it costs £2,000 extra.",
+    "answer": "Most convincing nonsense wins.",
+    "points": 2
+  },
+  {
+    "id": "N275",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake tasting note for a drink that is obviously just tap water.",
+    "answer": "Best tasting note wins.",
+    "points": 2
+  },
+  {
+    "id": "N276",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Make up a new word for someone who gives unsolicited training advice.",
+    "answer": "Best word and definition wins.",
+    "points": 2
+  },
+  {
+    "id": "N277",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a fake statistic about how much time people spend discussing their Garmin data.",
+    "answer": "Most believable statistic wins.",
+    "points": 2
+  },
+  {
+    "id": "N278",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake reason why a pub has put a bike rack inside the actual bar.",
+    "answer": "Best explanation wins.",
+    "points": 2
+  },
+  {
+    "id": "N279",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Create a fake name for a luxury recovery treatment involving only a cold spoon.",
+    "answer": "Best name wins.",
+    "points": 2
+  },
+  {
+    "id": "N280",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a fake beer festival competition category. What are the judges scoring?",
+    "answer": "Most plausible category wins.",
+    "points": 2
+  },
+  {
+    "id": "N281",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a one-line fake biography for the world’s least successful endurance coach.",
+    "answer": "Funniest bio wins.",
+    "points": 2
+  },
+  {
+    "id": "N282",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Invent a fake warning that should appear on the back of a race medal.",
+    "answer": "Best warning wins.",
+    "points": 2
+  },
+  {
+    "id": "N283",
+    "category": "BLUFF & BULLSHIT",
+    "difficulty": "medium",
+    "type": "bluff",
+    "prompt": "Write a fake reason why someone has 14 identical pairs of socks.",
+    "answer": "Most convincing reason wins.",
+    "points": 2
+  },
+  {
+    "id": "N284",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can remove one thing from the world of amateur endurance sport: compulsory gels, matching kit photos, or people discussing FTP. Which goes, and why?",
+    "answer": "Write one choice and defend it in one sentence.",
+    "points": 1
+  },
+  {
+    "id": "N285",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A pub introduces surge pricing: pints cost more when the football is on. What is the most chaotic consequence?",
+    "answer": "Best written prediction wins by vote.",
+    "points": 1
+  },
+  {
+    "id": "N286",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You must choose one: a free bike that is slightly too small, unlimited race entries but no training time, or perfect fitness but terrible luck.",
+    "answer": "Write your choice; majority wins.",
+    "points": 1
+  },
+  {
+    "id": "N287",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your group is stranded at an airport for 12 hours. Who becomes the unofficial leader, and who causes the first problem?",
+    "answer": "Write two names; group compares answers.",
+    "points": 1
+  },
+  {
+    "id": "N288",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A new law requires every pub quiz team to have a team mascot. What object does your team choose?",
+    "answer": "Write the object; best answer wins.",
+    "points": 1
+  },
+  {
+    "id": "N289",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can have a personal assistant for one task only: packing, cooking, admin, or training plans. Which do you outsource?",
+    "answer": "Write one option and reason.",
+    "points": 1
+  },
+  {
+    "id": "N290",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "The group has to open a restaurant together. What is it called, and what is the one dish on the menu?",
+    "answer": "Write a name and dish; vote for the best.",
+    "points": 1
+  },
+  {
+    "id": "N291",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You are offered a lifetime supply of one: bananas, electrolyte tablets, or pub crisps. Which do you choose?",
+    "answer": "Write one choice; majority wins.",
+    "points": 1
+  },
+  {
+    "id": "N292",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A mysterious benefactor pays for everyone’s next holiday, but the group must travel together. Where are you going?",
+    "answer": "Write a destination; best consensus wins.",
+    "points": 1
+  },
+  {
+    "id": "N293",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your phone battery is at 1% and you can save only one app: maps, messages, camera or music. Which survives?",
+    "answer": "Write one choice.",
+    "points": 1
+  },
+  {
+    "id": "N294",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A race organiser replaces the finish-line medal with a random household item. What would be the funniest item to receive?",
+    "answer": "Write one item; vote for the best.",
+    "points": 1
+  },
+  {
+    "id": "N295",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You must swap jobs with one person in the group for a week. Who do you pick, and what goes wrong first?",
+    "answer": "Write a name and prediction.",
+    "points": 1
+  },
+  {
+    "id": "N296",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can delete one minor inconvenience forever: slow walkers, tangled headphones, printer problems or group-chat polls. Which disappears?",
+    "answer": "Write one choice.",
+    "points": 1
+  },
+  {
+    "id": "N297",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "Your group is making a documentary. What is the title, and who gets the least flattering edit?",
+    "answer": "Write a title and a name.",
+    "points": 1
+  },
+  {
+    "id": "N298",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A new pub rule bans one phrase forever. Which phrase would improve everyone’s life if it disappeared?",
+    "answer": "Write the phrase; funniest answer wins.",
+    "points": 1
+  },
+  {
+    "id": "N299",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can instantly master one skill: perfect parallel parking, speaking a new language, cooking restaurant-quality food or fixing bikes. Which?",
+    "answer": "Write one choice.",
+    "points": 1
+  },
+  {
+    "id": "N300",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You are given a free billboard for one day. What message do you put on it?",
+    "answer": "Write the exact message; group votes.",
+    "points": 1
+  },
+  {
+    "id": "N301",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "The group must choose one person to negotiate with aliens. Who is sent, and what is their opening line?",
+    "answer": "Write a name and opening line.",
+    "points": 1
+  },
+  {
+    "id": "N302",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "You can add one extra day to every weekend, but it must be Monday, Wednesday or Friday. Which day do you choose?",
+    "answer": "Write one day.",
+    "points": 1
+  },
+  {
+    "id": "N303",
+    "category": "RACE DAY",
+    "difficulty": "easy",
+    "type": "scenario",
+    "prompt": "A restaurant offers a mystery meal at half price. What ingredient would make you refuse to eat it?",
+    "answer": "Write one ingredient.",
+    "points": 1
+  },
+  {
+    "id": "N304",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Secretly make another player write the word “banana” in an answer before the end of the next three rounds.",
+    "answer": "Mission succeeds if the word appears naturally in their written answer.",
+    "points": 2
+  },
+  {
+    "id": "N305",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Get someone to choose the same multiple-choice answer as you without telling them which one you picked.",
+    "answer": "Mission succeeds if at least one player matches your answer.",
+    "points": 2
+  },
+  {
+    "id": "N306",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Secretly get the group to vote for a specific person in a Most Likely To card.",
+    "answer": "Mission succeeds if that person receives the most votes.",
+    "points": 2
+  },
+  {
+    "id": "N307",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Make a player change their answer before the reveal, without directly asking them to.",
+    "answer": "Mission succeeds if they submit an edited answer.",
+    "points": 2
+  },
+  {
+    "id": "N308",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Finish a round with the exact same answer as another player.",
+    "answer": "Mission succeeds if your answers match.",
+    "points": 2
+  },
+  {
+    "id": "N309",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Get another player to use the word “obviously” in a written answer.",
+    "answer": "Mission succeeds when it appears.",
+    "points": 2
+  },
+  {
+    "id": "N310",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Secretly help the player currently in last place win a round.",
+    "answer": "Mission succeeds if they score points and you do not reveal the assistance.",
+    "points": 2
+  },
+  {
+    "id": "N311",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Convince the group in writing that a completely ordinary object should be an Olympic sport.",
+    "answer": "Mission succeeds if at least two players agree.",
+    "points": 2
+  },
+  {
+    "id": "N312",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Make a player choose option C on a multiple-choice card.",
+    "answer": "Mission succeeds if they write C.",
+    "points": 2
+  },
+  {
+    "id": "N313",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Get someone to accuse you of bluffing when you are actually telling the truth.",
+    "answer": "Mission succeeds if another player calls your true answer a bluff.",
+    "points": 2
+  },
+  {
+    "id": "N314",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Secretly arrange for two players to write the same answer on a social card.",
+    "answer": "Mission succeeds if the answers match.",
+    "points": 2
+  },
+  {
+    "id": "N315",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Get another player to write a number higher than 100 in an answer.",
+    "answer": "Mission succeeds if it appears.",
+    "points": 2
+  },
+  {
+    "id": "N316",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Win a round without being the first person to submit.",
+    "answer": "Mission succeeds if you score and at least one other player submitted first.",
+    "points": 2
+  },
+  {
+    "id": "N317",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Make a player choose the least popular option on a choice card.",
+    "answer": "Mission succeeds if their answer is the minority choice.",
+    "points": 2
+  },
+  {
+    "id": "N318",
+    "category": "SECRET MISSIONS",
+    "difficulty": "medium",
+    "type": "mission",
+    "prompt": "Secretly predict who will win the next round and write their name before answers are revealed.",
+    "answer": "Mission succeeds if your prediction is correct.",
+    "points": 2
+  },
+  {
+    "id": "N319",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "PHOTO FINISH: Double the points you earn on your next trivia question.",
+    "answer": "Power-up: apply x2 to your next trivia score; expires after that card.",
+    "points": 3
+  },
+  {
+    "id": "N320",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "POINT HEIST: Choose a player. If you beat them on the next card, take 2 points from them.",
+    "answer": "Power-up: host checks the next result; transfer 2 points if successful.",
+    "points": 3
+  },
+  {
+    "id": "N321",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "YELLOW CARD: Pick a player. They must answer the next question without using the letter “E”.",
+    "answer": "Host checks the written answer; if they break the rule, they lose 1 point.",
+    "points": 3
+  },
+  {
+    "id": "N322",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "DRAFTING: Copy another player’s answer on the next trivia card. If they are correct, you score half their points.",
+    "answer": "Power-up: choose a player before the next trivia answer is revealed.",
+    "points": 3
+  },
+  {
+    "id": "N323",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "DOUBLE OR NOTHING: Wager up to 3 of your points on the next trivia answer.",
+    "answer": "Correct: gain the wager. Incorrect: lose it.",
+    "points": 3
+  },
+  {
+    "id": "N324",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "PIT STOP: Cancel one point penalty that would affect you during the next two rounds.",
+    "answer": "Keep this card until used or two rounds pass.",
+    "points": 3
+  },
+  {
+    "id": "N325",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "SABOTAGE: Pick a player. Their next correct answer is worth one point less, minimum zero.",
+    "answer": "Host applies the effect to the next card only.",
+    "points": 3
+  },
+  {
+    "id": "N326",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "TAILWIND: If you are last on the scoreboard, gain 2 bonus points now. Otherwise save this card until you are last.",
+    "answer": "Host checks the live standings.",
+    "points": 3
+  },
+  {
+    "id": "N327",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "HAPPY HOUR: The next Beer & Cider trivia card is worth double points for everyone.",
+    "answer": "Host applies x2 to all correct answers on the next beer/cider card.",
+    "points": 3
+  },
+  {
+    "id": "N328",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "MECHANICAL FAILURE: The current leader loses 1 point.",
+    "answer": "Host applies immediately; if tied, all tied leaders lose 1.",
+    "points": 3
+  },
+  {
+    "id": "N329",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "ALL IN: Before the next card, write a wager from 1 to 3 points. Correct answer wins that many extra points; wrong answer loses them.",
+    "answer": "Host applies the written wager after reveal.",
+    "points": 3
+  },
+  {
+    "id": "N330",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "MUTINY: Everyone except the current leader gets to vote whether the leader loses 1 point or gains 1 point.",
+    "answer": "Host runs a simultaneous written vote; majority decides.",
+    "points": 3
+  },
+  {
+    "id": "N331",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "UNDERDOG: The player in last place gets to choose the category of the next card.",
+    "answer": "Host checks last place and lets them choose from available categories.",
+    "points": 3
+  },
+  {
+    "id": "N332",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "REVERSE RACE: For the next round only, the lowest-scoring correct answer gets the most points.",
+    "answer": "Host awards 3 to the lowest correct answer, 2 to the next, 1 to the highest.",
+    "points": 3
+  },
+  {
+    "id": "N333",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "THE MOLE: Secretly choose a player. If they finish the next round with zero points, gain 2 points.",
+    "answer": "Write the target name before the next card.",
+    "points": 3
+  },
+  {
+    "id": "N334",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "COMEBACK CLAUSE: If you are more than 3 points behind the leader, your next correct answer earns +2 bonus points.",
+    "answer": "Host checks the scoreboard before scoring.",
+    "points": 3
+  },
+  {
+    "id": "N335",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "NO TRUST: Choose one player. They must submit their answer before seeing the question options on the next multiple-choice card.",
+    "answer": "Host sends/reads the options after their answer is locked.",
+    "points": 3
+  },
+  {
+    "id": "N336",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "DOUBLE TROUBLE: The next player to submit an answer gets a bonus point if it is correct.",
+    "answer": "Host tracks who submits first.",
+    "points": 3
+  },
+  {
+    "id": "N337",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "LAST ORDERS: Everyone has only 15 seconds to write the next answer.",
+    "answer": "Host starts a 15-second timer.",
+    "points": 3
+  },
+  {
+    "id": "N338",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "FALSE START: Force the next player to answer a bonus tie-breaker before their main answer counts.",
+    "answer": "Host gives them a closest-number question; miss it and they lose 1 point.",
+    "points": 3
+  },
+  {
+    "id": "N339",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "THE HOUSE WINS: Take 1 point from the player with the highest score.",
+    "answer": "Host applies immediately; if tied, choose one of the leaders.",
+    "points": 3
+  },
+  {
+    "id": "N340",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "SAFE BET: Your next wrong answer costs you nothing, but a correct answer earns no bonus points.",
+    "answer": "Host applies to your next trivia card.",
+    "points": 3
+  },
+  {
+    "id": "N341",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "CATEGORY SWAP: Replace the next card category with Beer & Cider or Triathlon Trivia. You choose.",
+    "answer": "Host selects the next card from that category.",
+    "points": 3
+  },
+  {
+    "id": "N342",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "BUNCH SPRINT: Every player within 2 points of the leader gets +1 point.",
+    "answer": "Host checks standings and applies immediately.",
+    "points": 3
+  },
+  {
+    "id": "N343",
+    "category": "WILDCARDS & RANDOM EVENTS",
+    "difficulty": "hard",
+    "type": "wildcard",
+    "prompt": "PHOTO REVIEW: Challenge one scoring decision from the previous round. The group votes whether to overturn it.",
+    "answer": "Host holds a written vote; majority decides.",
+    "points": 3
+  },
+  {
+    "id": "N344",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many total kilometres are covered in a standard/Olympic triathlon?",
+    "answer": "51.5 km (1.5 + 40 + 10).",
+    "points": 2
+  },
+  {
+    "id": "N345",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many litres of blood does the average adult have?",
+    "answer": "Roughly 5 litres; accept 4–6 litres.",
+    "points": 2
+  },
+  {
+    "id": "N346",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many countries are there in the world, using the common UN member + observer-state count?",
+    "answer": "195.",
+    "points": 2
+  },
+  {
+    "id": "N347",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: in what year was the first modern Olympic Games held?",
+    "answer": "1896.",
+    "points": 2
+  },
+  {
+    "id": "N348",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many minutes are in a week?",
+    "answer": "10,080.",
+    "points": 2
+  },
+  {
+    "id": "N349",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many bones are typically in an adult human body?",
+    "answer": "206.",
+    "points": 2
+  },
+  {
+    "id": "N350",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Write down the combined standard triathlon distance in metres. Closest answer wins.",
+    "answer": "51,500 metres.",
+    "points": 2
+  },
+  {
+    "id": "N351",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Everyone writes a guess: what percentage of a beer is typically water? Closest answer wins.",
+    "answer": "Usually around 90–95%; accept a sensible range, as it varies.",
+    "points": 2
+  },
+  {
+    "id": "N352",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many grams of sugar are in a typical 330 ml can of regular cola?",
+    "answer": "About 35 g; accept 33–36 g.",
+    "points": 2
+  },
+  {
+    "id": "N353",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many kilometres is a marathon?",
+    "answer": "42.195 km.",
+    "points": 2
+  },
+  {
+    "id": "N354",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Everyone writes a number: how many seconds are in one day? Closest answer wins.",
+    "answer": "86,400.",
+    "points": 2
+  },
+  {
+    "id": "N355",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many players are on court for one volleyball team?",
+    "answer": "Six.",
+    "points": 2
+  },
+  {
+    "id": "N356",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many events are in a standard decathlon?",
+    "answer": "Ten.",
+    "points": 2
+  },
+  {
+    "id": "N357",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many pints are in a UK gallon?",
+    "answer": "Eight imperial pints.",
+    "points": 2
+  },
+  {
+    "id": "N358",
+    "category": "PUB QUIZ PANIC",
+    "difficulty": "medium",
+    "type": "challenge",
+    "prompt": "Closest answer wins: how many teeth does a typical adult have, including wisdom teeth?",
+    "answer": "32.",
+    "points": 2
+  },
+  {
+    "id": "N359",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "FINAL WAGER: Write a number from 0 to 5 before seeing the next trivia question. Correct answer earns that many bonus points; wrong answer loses them.",
+    "answer": "Host records wagers before revealing the question.",
+    "points": 3
+  },
+  {
+    "id": "N360",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "STEAL THE LEAD: Write the name of the player you think will finish first. If they do, take 3 points from second place.",
+    "answer": "Host checks final standings.",
+    "points": 3
+  },
+  {
+    "id": "N361",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE BIG CALL: Everyone writes who they think will finish last. Correct prediction earns 2 points.",
+    "answer": "Reveal all predictions at the podium.",
+    "points": 3
+  },
+  {
+    "id": "N362",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "SUDDEN DEATH: Closest answer to the next numerical question wins 3 points. No points for second place.",
+    "answer": "Host applies after reveal.",
+    "points": 3
+  },
+  {
+    "id": "N363",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "DOUBLE DOWN: Choose one category and write it down. Your next correct answer in that category is worth double.",
+    "answer": "Host tracks the category choice.",
+    "points": 3
+  },
+  {
+    "id": "N364",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "FINAL SPRINT: Everyone writes an answer to the next question at the same time. First correct answer submitted earns 3 points; other correct answers earn 1.",
+    "answer": "Host checks answer order.",
+    "points": 3
+  },
+  {
+    "id": "N365",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE UNDERDOG BET: If you are not in first place, wager up to 2 points on your next answer.",
+    "answer": "Correct: gain wager; wrong: lose wager.",
+    "points": 3
+  },
+  {
+    "id": "N366",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "PODIUM PREDICTION: Write the top three in finishing order. One point for each name in the correct position.",
+    "answer": "Score after final standings.",
+    "points": 3
+  },
+  {
+    "id": "N367",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "ONE LAST BLUFF: Write a fake answer to the final trivia question. If another player believes it, gain 2 points.",
+    "answer": "Host reveals correct answer and checks who was fooled.",
+    "points": 3
+  },
+  {
+    "id": "N368",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "POINTS AUCTION: Everyone secretly writes how many points they are willing to risk for the right to answer first. Highest bid pays the bid and gets first answer.",
+    "answer": "Host reveals bids simultaneously; tie goes to lower score.",
+    "points": 3
+  },
+  {
+    "id": "N369",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE CLEAN SWEEP: If you answer the next two questions correctly, gain 3 bonus points.",
+    "answer": "Host tracks both answers.",
+    "points": 3
+  },
+  {
+    "id": "N370",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "LAST CALL: Everyone writes one answer to a beer or triathlon question chosen by the host. Correct answers are worth 2; closest wrong answer gets 1.",
+    "answer": "Host chooses a factual question and reveals the answer.",
+    "points": 3
+  },
+  {
+    "id": "N371",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE SPOILER: Write who you think has the highest number of correct trivia answers. If right, gain 2 points.",
+    "answer": "Host checks the round history if available; otherwise use group judgement.",
+    "points": 3
+  },
+  {
+    "id": "N372",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "FINAL SABOTAGE: Choose one player and write their name. If they miss the next question, you gain 2 points.",
+    "answer": "Host checks the named player’s answer.",
+    "points": 3
+  },
+  {
+    "id": "N373",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "ALL OR NOTHING: Write “ALL IN” or “SAFE”. All In earns +3 for a correct answer and -2 for a wrong one; Safe earns +1 for a correct answer and 0 otherwise.",
+    "answer": "Host applies after reveal.",
+    "points": 3
+  },
+  {
+    "id": "N374",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE LAST WORD: Everyone writes one word that sums up this game. The group votes for the best word; winner gets 2 points.",
+    "answer": "No speaking required; vote by writing the chosen player’s name.",
+    "points": 3
+  },
+  {
+    "id": "N375",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "PHOTO FINISH: The player in second place can challenge the leader to a closest-answer tie-breaker for 3 points.",
+    "answer": "Host asks one numerical question; closest wins.",
+    "points": 3
+  },
+  {
+    "id": "N376",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "PODIUM THEFT: Write the name of a player above you on the scoreboard. If you beat them on the next question, take 2 points.",
+    "answer": "Host applies if your answer scores higher.",
+    "points": 3
+  },
+  {
+    "id": "N377",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "FINAL TRIVIA: The host chooses a beer, cider or triathlon question. Everyone answers; correct answers earn 2 points.",
+    "answer": "Standard simultaneous answer.",
+    "points": 3
+  },
+  {
+    "id": "N378",
+    "category": "LAST ORDERS",
+    "difficulty": "hard",
+    "type": "scenario",
+    "prompt": "THE LAST SIP: Write the exact score you think the winner will finish on. Closest prediction earns 2 points.",
+    "answer": "Reveal at the podium.",
+    "points": 3
+  }
+]
