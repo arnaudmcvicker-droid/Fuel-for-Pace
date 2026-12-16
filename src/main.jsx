@@ -79,7 +79,7 @@ function App(){
  const need=p=>mode==='best'?(ans.some(a=>a.player_id!==p.id)?1:0):ans.filter(a=>a.player_id!==p.id).length;
  const allVoted=players.length>0&&players.every(p=>rv.filter(v=>v.voter_id===p.id).length>=need(p));
  const mine=tid=>rv.find(v=>v.voter_id===me?.id&&(mode==='best'||v.target_id===tid));
- async function vote(tid,verdict){const ex=mode==='best'?rv.find(v=>v.voter_id===me.id):mine(tid);const {error}=ex?await db.from('game_votes').update({target_id:tid,verdict}).eq('id',ex.id):await db.from('game_votes').insert({room_id:room.id,round_number:rn,voter_id:me.id,target_id:tid,verdict});if(error)return Q(error.message);await load(room.id)}
+ async function vote(tid,verdict){const ex=mode==='best'?rv.find(v=>v.voter_id===me.id):mine(tid);const q=ex?db.from('game_votes').update({target_id:tid,verdict}).eq('id',ex.id):db.from('game_votes').insert({room_id:room.id,round_number:rn,voter_id:me.id,target_id:tid,verdict});const {data,error}=await q.select().single();if(error)return Q(/game_votes|schema cache|does not exist/i.test(error.message)?'Voting table missing. Run supabase-voting-migration.sql in the Supabase SQL Editor, then try again.':'Vote failed: '+error.message);setVotes(vs=>[...vs.filter(x=>x.id!==data.id),data])}
  function tally(){const pts={},add=(id,x)=>{pts[id]=(pts[id]||0)+x},cnt={};
   if(mode==='mc')ans.forEach(a=>{if(a.answer_text.trim().toUpperCase().charAt(0)===card.answer.charAt(0))add(a.player_id,2)});
   else if(mode==='pick'){ans.forEach(a=>{cnt[a.answer_text]=(cnt[a.answer_text]||0)+1});const top=Math.max(0,...Object.values(cnt));sorted.forEach(p=>{if(top&&cnt[p.display_name]===top)add(p.id,1)})}
