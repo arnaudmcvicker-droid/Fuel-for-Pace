@@ -17,3 +17,5 @@
 @media(max-width:600px){.avatar-art{width:46px;height:46px}.avatar-art.brand-art{width:46px;height:46px}}
 
 .card select{background:#fff;color:#111;border-color:#b9b0a2}.vote{display:flex;gap:8px;margin:6px 0 0}.vote button{margin:0;padding:9px 12px;flex:1}.vote .alt{background:#d8d0c4;color:#171311;border-color:#b9b0a2}
+
+aside{position:sticky;top:8px;z-index:50;box-shadow:0 6px 20px #000a}
