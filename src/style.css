@@ -19,3 +19,5 @@
 .card select{background:#fff;color:#111;border-color:#b9b0a2}.vote{display:flex;gap:8px;margin:6px 0 0}.vote button{margin:0;padding:9px 12px;flex:1}.vote .alt{background:#d8d0c4;color:#171311;border-color:#b9b0a2}
 
 aside{position:sticky;top:8px;z-index:50;box-shadow:0 6px 20px #000a}
+
+.avatar-grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}.avatar-art,.avatar-art.brand-art{width:76px;height:76px;border-radius:16px;box-shadow:0 4px 12px #0006}.avatar-option{min-height:132px}.avatar-badge.large{width:56px;height:56px}@media(max-width:600px){.avatar-art,.avatar-art.brand-art{width:62px;height:62px}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.avatar-option{min-height:112px}}
