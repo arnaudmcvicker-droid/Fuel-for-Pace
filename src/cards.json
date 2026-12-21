@@ -3949,7 +3949,7 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "Mount Kilimanjaro is 5,895 m. Is it higher or lower than Mont Blanc (4,806 m)?\nA) Higher\nB) Lower",
+"prompt": "Mont Blanc is 4,806 m high. Is Mount Kilimanjaro higher or lower?\nA) Higher\nB) Lower",
 "answer": "A) Higher",
 "points": 2,
 "level": 1
@@ -3959,8 +3959,8 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "An Ironman bike leg is 180 km. Is that longer or shorter than a marathon (42.2 km)?\nA) Shorter\nB) Longer",
-"answer": "B) Longer",
+"prompt": "The Olympic-distance bike leg is 40 km. Is the bike leg of a 70.3 longer or shorter?\nA) Longer\nB) Shorter",
+"answer": "A) Longer",
 "points": 2,
 "level": 1
 },
@@ -3969,8 +3969,8 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "Lake Baikal is 1,642 m deep. Is Lake Superior (about 406 m) deeper or shallower?\nA) Deeper\nB) Shallower",
-"answer": "B) Shallower",
+"prompt": "Lake Superior’s deepest point is about 406 m. Is Lake Baikal deeper or shallower?\nA) Deeper\nB) Shallower",
+"answer": "A) Deeper",
 "points": 2,
 "level": 1
 },
@@ -3979,8 +3979,8 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "Is a UK pint (568 ml) bigger or smaller than a US pint (473 ml)?\nA) Bigger\nB) Smaller",
-"answer": "A) Bigger",
+"prompt": "A US pint is 473 ml. Is a UK pint bigger or smaller?\nA) Smaller\nB) Bigger",
+"answer": "B) Bigger",
 "points": 2,
 "level": 1
 },
@@ -3989,8 +3989,8 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "The Danube is about 2,850 km long. Is the Rhine (about 1,230 km) longer or shorter?\nA) Shorter\nB) Longer",
-"answer": "A) Shorter",
+"prompt": "The Rhine is about 1,230 km long. Is the Danube longer or shorter?\nA) Shorter\nB) Longer",
+"answer": "B) Longer",
 "points": 2,
 "level": 1
 },
@@ -3999,7 +3999,7 @@
 "category": "HIGHER OR LOWER",
 "difficulty": "easy",
 "type": "multiple_choice",
-"prompt": "Everest is 8,849 m. Is Aconcagua (6,961 m) higher or lower?\nA) Lower\nB) Higher",
+"prompt": "Mount Everest is 8,849 m high. Is K2 higher or lower?\nA) Lower\nB) Higher",
 "answer": "A) Lower",
 "points": 2,
 "level": 1
