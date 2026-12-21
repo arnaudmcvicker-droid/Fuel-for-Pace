@@ -1,163 +1,4237 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
-import{createRoot}from'react-dom/client';
-import{createClient}from'@supabase/supabase-js';
-import cards from './cards.json';
-import './style.css';
-const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const db=url&&key?createClient(url,key):null;
-const codegen=()=>Math.random().toString(36).slice(2,8).toUpperCase();
-const shuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-const buildRaceDeck=(source,difficulty,rounds=30)=>{const eligible=source.filter(c=>difficulty==='mixed'||(difficulty==='easy'?c.difficulty!=='hard':c.difficulty!=='easy'));const plans=[['WARM-UP',3,['GENERAL KNOWLEDGE','GEOGRAPHY','HIGHER OR LOWER','MOST / LEAST LIKELY TO','PUB QUIZ PANIC','TRIATHLON TRIVIA']],['THE RACE BEGINS',9,['PUB QUIZ PANIC','BEER & CIDER','TRIATHLON TRIVIA','BLUFF & BULLSHIT','MOST / LEAST LIKELY TO','RACE DAY','WILDCARDS & RANDOM EVENTS','GEOGRAPHY','ATHLETES','TWO TRUTHS']],['MID-GAME CHAOS',6,['WILDCARDS & RANDOM EVENTS','SECRET MISSIONS','BLUFF & BULLSHIT','MOST / LEAST LIKELY TO','RACE DAY']],['THE PUB STOP',5,['BEER & CIDER','PUB QUIZ PANIC','BLUFF & BULLSHIT','AB INBEV NUMBERS','HIGHER OR LOWER']],['FINAL SPRINT',7,['PUB QUIZ PANIC','TRIATHLON TRIVIA','BEER & CIDER','MOST / LEAST LIKELY TO','LAST ORDERS','ATHLETES','AB INBEV NUMBERS','GEOGRAPHY']]];const sc=plans.map(p=>Math.max(1,Math.round(p[1]*rounds/30)));sc[4]+=rounds-sc.reduce((a,b)=>a+b,0);const used=new Set(),deck=[];for(const [pi,[phase,,categories]] of plans.entries()){const count=sc[pi];const pool=shuffle(eligible.filter(c=>categories.includes(c.category)&&!used.has(c.id)));for(const c of pool.slice(0,count)){used.add(c.id);deck.push({...c,phase})}}if(deck.length<rounds){for(const c of shuffle(eligible.filter(c=>!used.has(c.id))).slice(0,rounds-deck.length))deck.push({...c,phase:'FINAL SPRINT'})}return deck.slice(0,rounds)};
-const remember=(r,p)=>{try{localStorage.setItem('fppd',JSON.stringify({r:r.id,p:p.id}))}catch(e){}};
-const palette=['#ff813d','#53c5ed','#b99aff','#8ed6a2','#ffcf5c','#ff83aa','#8de0d0','#d6a46e'];
-const AVATARS=[
- {id:'al-brownlee',name:'Alistair Brownlee',group:'TRIATHLETES',tag:'TRI',tone:'#247ba0',skin:'#c98f68',hair:'#3a2924',kit:'#172c38',style:'short',gear:'goggles'},
- {id:'lucy-charles-barclay',name:'Lucy Charles-Barclay',group:'TRIATHLETES',tag:'TRI',tone:'#247ba0',skin:'#e2b18e',hair:'#b97843',kit:'#e94f38',style:'ponytail',gear:'goggles'},
- {id:'jan-frodeno',name:'Jan Frodeno',group:'TRIATHLETES',tag:'TRI',tone:'#247ba0',skin:'#d7a17e',hair:'#72533e',kit:'#dce5e8',style:'short',gear:'visor'},
- {id:'kristian-blummenfelt',name:'Kristian Blummenfelt',group:'TRIATHLETES',tag:'TRI',tone:'#247ba0',skin:'#e2b28e',hair:'#392b26',kit:'#e34835',style:'short',gear:'visor',beard:true},
- {id:'tadej-pogacar',name:'Tadej Pogačar',group:'CYCLISTS',tag:'CYC',tone:'#38845b',skin:'#e0b18d',hair:'#684b38',kit:'#f3cf25',style:'helmet',gear:'sunglasses'},
- {id:'mark-cavendish',name:'Mark Cavendish',group:'CYCLISTS',tag:'CYC',tone:'#38845b',skin:'#dfaa85',hair:'#6e4b35',kit:'#e5e9df',style:'helmet',gear:'sunglasses'},
- {id:'marianne-vos',name:'Marianne Vos',group:'CYCLISTS',tag:'CYC',tone:'#38845b',skin:'#e5b99b',hair:'#9b6745',kit:'#e53e46',style:'helmet',gear:'sunglasses'},
- {id:'chris-froome',name:'Chris Froome',group:'CYCLISTS',tag:'CYC',tone:'#38845b',skin:'#c99573',hair:'#4c3b31',kit:'#20252a',style:'helmet',gear:'sunglasses'},
- {id:'katie-ledecky',name:'Katie Ledecky',group:'SWIMMERS',tag:'SWM',tone:'#237ca5',skin:'#e5b99c',hair:'#9a6747',kit:'#1c4161',style:'bun',gear:'goggles'},
- {id:'adam-peaty',name:'Adam Peaty',group:'SWIMMERS',tag:'SWM',tone:'#237ca5',skin:'#dfb18f',hair:'#704a32',kit:'#202b38',style:'short',gear:'goggles',beard:true},
- {id:'michael-phelps',name:'Michael Phelps',group:'SWIMMERS',tag:'SWM',tone:'#237ca5',skin:'#d6a17d',hair:'#4b3528',kit:'#193b5c',style:'short',gear:'goggles',beard:true},
- {id:'summer-mcintosh',name:'Summer McIntosh',group:'SWIMMERS',tag:'SWM',tone:'#237ca5',skin:'#e8c2a5',hair:'#9c704f',kit:'#194d79',style:'ponytail',gear:'goggles'},
- {id:'eliud-kipchoge',name:'Eliud Kipchoge',group:'RUNNERS',tag:'RUN',tone:'#a85c3f',skin:'#7e4b34',hair:'#171514',kit:'#e7e7e2',style:'close',gear:'none'},
- {id:'faith-kipyegon',name:'Faith Kipyegon',group:'RUNNERS',tag:'RUN',tone:'#a85c3f',skin:'#8b553d',hair:'#171514',kit:'#e6e6e2',style:'braids',gear:'none'},
- {id:'mo-farah',name:'Mo Farah',group:'RUNNERS',tag:'RUN',tone:'#a85c3f',skin:'#9a6044',hair:'#211a18',kit:'#e9e9e5',style:'close',gear:'none'},
- {id:'jakob-ingebrigtsen',name:'Jakob Ingebrigtsen',group:'RUNNERS',tag:'RUN',tone:'#a85c3f',skin:'#e6b995',hair:'#b77a42',kit:'#dce4e7',style:'short',gear:'none'},
- {id:'budweiser',name:'Budweiser',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#b21f32',vessel:'bottle',glass:'#a8202b',label:'BUDWEISER',neck:'#c8a34a'},
- {id:'stella-artois',name:'Stella Artois',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#c5a65a',vessel:'bottle',glass:'#d7c9a0',label:'STELLA\nARTOIS',neck:'#c8a34a'},
- {id:'corona',name:'Corona',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#d7b84c',vessel:'bottle',glass:'#d6b34b',label:'CORONA',neck:'#e9d7a2'},
- {id:'michelob-ultra',name:'Michelob ULTRA',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#d5d9dc',vessel:'bottle',glass:'#d9e1e5',label:'MICHELOB\nULTRA',neck:'#b8c6cf'},
- {id:'hoegaarden',name:'Hoegaarden',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#d8b56c',vessel:'pint',glass:'#e8b842',label:'HOEGAARDEN'},
- {id:'leffe',name:'Leffe',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#a77a37',vessel:'goblet',glass:'#d99a26',label:'LEFFE'},
- {id:'becks',name:"Beck's",group:'AB INBEV BRANDS',tag:'BRAND',tone:'#2d9b63',vessel:'bottle',glass:'#27764a',label:"BECK'S",neck:'#c8d0c0'},
- {id:'bud-light',name:'Bud Light',group:'AB INBEV BRANDS',tag:'BRAND',tone:'#5c9fd2',vessel:'can',glass:'#1266a5',label:'BUD LIGHT'}
-];
-const avatarFor=id=>AVATARS.find(a=>a.id===id)||AVATARS[0];
-const TR={'al-brownlee':{hs:'sidepart',br:3.2,mo:'smirk',ex:'stubble',kt:'hoops',ac:'#e5483f'},'lucy-charles-barclay':{hs:'long',fw:21.5,br:2,mo:'grin',ex:'freckles',kt:'vsplit',ac:'#f3c63e'},'jan-frodeno':{hs:'quiff',fw:24,br:3.4,mo:'grin',ex:'stubble',kt:'sash',ac:'#fff'},'kristian-blummenfelt':{hs:'buzz',fw:25,fh:28,br:3.6,mo:'neutral',kt:'stripes',ac:'#e5483f',nose:1.3},'tadej-pogacar':{hs:'short',fw:22,br:2.4,mo:'grin',ex:'earring',kt:'vsplit',ac:'#fff',eye:'wide'},'mark-cavendish':{hs:'short',fw:23,br:2.2,mo:'smirk',ex:'stubble',kt:'sash',ac:'#e53e46',ear:5.5},'marianne-vos':{hs:'ponytail',fw:21.5,br:2,mo:'grin',ex:'freckles',kt:'hoops',ac:'#f3c63e'},'chris-froome':{hs:'short',fw:21,fh:29,br:3,mo:'neutral',ex:'stubble',kt:'stripes',ac:'#f3c63e',nose:1.4,eye:'narrow'},'katie-ledecky':{fw:22,br:2.2,mo:'grin',kt:'stripes',ac:'#fff',eye:'wide'},'adam-peaty':{fw:25,fh:28,br:3.6,mo:'grin',ex:'stubble',kt:'hoops',ac:'#e5483f'},'michael-phelps':{fw:23,br:3,mo:'grin',kt:'sash',ac:'#fff',ear:7,nose:1.2},'summer-mcintosh':{fw:21.5,br:2,mo:'smirk',ex:'freckles',kt:'vsplit',ac:'#fff'},'eliud-kipchoge':{hs:'buzz',fw:19.5,fh:29,br:2.2,mo:'grin',kt:'stripes',ac:'#2c8f4e',cap:1,capc:'#f4f4f0',eye:'narrow',nose:.9},'faith-kipyegon':{hs:'braids',fw:21.5,br:2,mo:'grin',ex:'headband',ac:'#f3c63e',kt:'hoops'},'mo-farah':{hs:'close',fw:25.5,fh:26,br:3.4,mo:'grin',beard:1,kt:'sash',ac:'#e53e46',nose:1.3,ear:5.5,eye:'wide'},'jakob-ingebrigtsen':{hs:'sidepart',fw:22,br:2.2,mo:'smirk',ex:'freckles',kt:'vsplit',ac:'#2f8fd1',eye:'narrow'}};
-const BT={budweiser:{sh:'std',cap:'#d4262c',lb:'rect',lc:'#c8212e',tc:'#fff',bow:1},'stella-artois':{sh:'stubby',cap:'#d9b84a',lb:'oval',lc:'#f6efdc',tc:'#7a1f24',star:1},corona:{sh:'tall',lb:'print',tc:'#1f4e8c',lime:1},'michelob-ultra':{sh:'slim',cap:'#c3ccd3',lb:'band',lc:'#e8eef2',tc:'#1b3a68'},becks:{sh:'std',cap:'#9aa79a',lb:'shield',lc:'#1f7a48',tc:'#fff'}};
-const BP={std:['M42 14h16v10l5 9v49q0 8-8 8H45q-8 0-8-8V33l5-9z',14,16,50,[38,44,24,28]],stubby:['M40 22h20v9l9 10v41q0 8-8 8H39q-8 0-8-8V41l9-10z',22,20,50,[33,48,34,28]],tall:['M43 8h14v20l5 8v46q0 8-8 8H46q-8 0-8-8V36l5-8z',8,14,50,[39,46,22,26]],slim:['M44 10h12v18l4 7v47q0 8-7 8H47q-7 0-7-8V35l4-7z',10,12,50,[41,48,18,24]]};
-function AvatarArt({avatar}){const a=avatar||AVATARS[0],id=a.id;
- const defs=<defs><linearGradient id={`g-${id}`} x1="0" x2="1"><stop stopColor="#fff" stopOpacity=".75"/><stop offset=".35" stopColor={a.glass||'#fff'}/><stop offset="1" stopColor="#000" stopOpacity=".35"/></linearGradient><radialGradient id={`f-${id}`} cx=".4" cy=".35" r=".8"><stop stopColor="#fff" stopOpacity=".22"/><stop offset=".6" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".32"/></radialGradient><linearGradient id={`k-${id}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff" stopOpacity=".35"/><stop offset="1" stopColor="#000" stopOpacity=".35"/></linearGradient></defs>;
- if(a.tag==='BRAND'){const v=a.vessel,body=`url(#g-${id})`,L=a.label.split('\n'),B=BT[id]||{},tc=B.tc||'#26313a';
-  const drops=<g fill="#fff" opacity=".7"><circle cx="58" cy="52" r="1.6"/><circle cx="60" cy="61" r="1.2"/><circle cx="57" cy="72" r="1.7"/><circle cx="41" cy="66" r="1.2"/><circle cx="44" cy="54" r="1"/></g>;
-  const txt=(cx,y,fs)=><text textAnchor="middle" fontWeight="900" fill={tc} fontSize={fs}>{L.map((t,i)=><tspan x={cx} y={y+i*(fs+1.5)} key={i}>{t}</tspan>)}</text>;
-  let art=null;
-  if(v==='bottle'){const [p,cy,w,cx,[lx,ly,lw,lh]]=BP[B.sh||'std'];
-   art=<><path d={p} fill={body} stroke="#f7e7c7" strokeWidth="2"/><path d={`M${cx-w/2} ${cy}h${w}v9h-${w}z`} fill={a.neck||'#c6a65a'}/><path d={`M${cx-w/2} ${cy+4}h${w}`} stroke="#fff" strokeOpacity=".45"/>
-   {B.lime?<><path d={`M${cx-8} ${cy+1}a8 8 0 0 1 16 0z`} fill="#8ccf3f" stroke="#4d8f22" strokeWidth="1.5"/><path d={`M${cx} ${cy+1}v-7M${cx-4} ${cy+1}l-2-6M${cx+4} ${cy+1}l2-6`} stroke="#d9f08b" strokeWidth="1"/></>:<><path d={`M${cx-w/2-1} ${cy-9}h${w+2}l1 8h-${w+4}z`} fill={B.cap||'#d9b84a'} stroke="#7a6320"/><path d={`M${cx-w/2+2} ${cy-9}v8M${cx-2} ${cy-9}v8M${cx+w/2-2} ${cy-9}v8`} stroke="#000" strokeOpacity=".3"/></>}
-   {B.lb==='rect'&&<rect x={lx} y={ly} width={lw} height={lh} rx="2" fill={B.lc} stroke="#fff" strokeWidth="1.2"/>}{B.lb==='oval'&&<ellipse cx={lx+lw/2} cy={ly+lh/2} rx={lw/2} ry={lh/2} fill={B.lc} stroke="#c8a34a" strokeWidth="1.5"/>}{B.lb==='band'&&<><rect x={lx-1} y={ly} width={lw+2} height={lh} fill={B.lc}/><path d={`M${lx-1} ${ly+3}h${lw+2}`} stroke="#3a7bd5" strokeWidth="2"/></>}{B.lb==='shield'&&<path d={`M${lx} ${ly}h${lw}v${lh*.55}q0 ${lh*.45}-${lw/2} ${lh*.55}q-${lw/2}-${lh*.1}-${lw/2}-${lh*.55}z`} fill={B.lc} stroke="#d7e3d0" strokeWidth="1.2"/>}
-   {B.star&&<text x={cx} y={ly+8} textAnchor="middle" fontSize="8" fill="#c8212e">★</text>}{txt(cx,B.lb==='print'?ly+10:ly+(B.star?16:13),B.lb==='print'?6.4:L.length>1?5.2:L[0].length>7?5:6.4)}{B.bow&&<path d={`M${cx-7} ${ly+lh-8}l7 4-7 4zM${cx+7} ${ly+lh-8}l-7 4 7 4z`} fill="#fff"/>}
-   <path d={`M${lx+2} ${cy+22}v52`} stroke="#fff" strokeOpacity=".5" strokeWidth="2.5" strokeLinecap="round"/>{drops}</>}
-  if(v==='can')art=<><path d="M36 15h28l3 8v62q0 6-6 6H39q-6 0-6-6V23z" fill={body} stroke="#e4edf2" strokeWidth="2"/><ellipse cx="50" cy="15" rx="14" ry="3.6" fill="#dfe8ef" stroke="#b9c5cf"/><path d="M45 15a5 2 0 1 1 10 0" fill="none" stroke="#8a97a2" strokeWidth="1.5"/><path d="M33 40h34v26H33z" fill="#f4f7fa"/><path d="M33 40h34v4H33zM33 62h34v4H33z" fill="#e63a3a"/>{txt(50,53,6)}<path d="M38 28v56" stroke="#fff" strokeOpacity=".55" strokeWidth="2.5" strokeLinecap="round"/>{drops}<circle cx="62" cy="78" r="1.5" fill="#fff" opacity=".7"/><circle cx="40" cy="48" r="1.3" fill="#fff" opacity=".7"/></>;
-  if(id==='hoegaarden')art=<><path d="M29 22h42l-3 60q0 8-8 8H40q-8 0-8-8z" fill={body} stroke="#f2e8d5" strokeWidth="3"/><path d="M32 40h36M31 56h38M31 72h38M44 22l-4 68M56 22l4 68" stroke="#fff" strokeOpacity=".28"/><path d="M27 22q-5-16 9-15 7-6 16-1 13-3 15 9 4 4 0 8z" fill="#fffaf0" stroke="#e0d8c6"/><g fill="#f4a21f" stroke="#e07b00"><circle cx="70" cy="24" r="9"/></g><path d="M70 15v18M61 24h18M64 18l12 12M76 18L64 30" stroke="#fde2a0" strokeWidth="1.2"/><rect x="35" y="46" width="30" height="14" rx="2" fill="#f7f1e1" opacity=".92"/>{txt(50,56,5.2)}<path d="M34 28l3 54" stroke="#fff" strokeOpacity=".5" strokeWidth="2.5" strokeLinecap="round"/><g fill="#fff" opacity=".5"><circle cx="45" cy="70" r="1.3"/><circle cx="58" cy="64" r="1"/></g></>;
-  if(id==='leffe')art=<><path d="M24 22h52l-6 34q-3 16-20 17T30 56z" fill={body} stroke="#f0e2b8" strokeWidth="2.5"/><path d="M24 22h52" stroke="#e0b84a" strokeWidth="4"/><path d="M26 22q10-5 24-2t24 0l-1 5q-11 4-23 0t-23 1z" fill="#fff6dc" stroke="#e8dcc0"/><circle cx="35" cy="22" r="1.6" fill="#fff"/><circle cx="58" cy="21" r="1.4" fill="#fff"/><path d="M46 73h8l-1 14h-6z" fill="#e8dfc9" stroke="#b8ae96"/><ellipse cx="50" cy="90" rx="17" ry="4" fill="#e8dfc9" stroke="#b8ae96"/><path d="M40 40q10 6 20 0v14q-10 5-20 0z" fill="#f7f1e1" opacity=".92"/>{txt(50,50,6)}<path d="M33 32l3 18" stroke="#fff" strokeOpacity=".55" strokeWidth="2.5" strokeLinecap="round"/></>;
-  return <svg viewBox="0 0 100 100" aria-hidden="true" className="avatar-illustration">{defs}<ellipse cx="50" cy="94" rx="28" ry="4" fill="#000" opacity=".3"/>{art}</svg>}
- const T=TR[id]||{},t=a.tag,sw=t==='SWM',cy=t==='CYC',ru=t==='RUN',tr=t==='TRI',sk=a.skin,helmet=a.style==='helmet',vis=a.gear==='visor'||!!T.cap,sun=a.gear==='sunglasses',gog=a.gear==='goggles',bare=!helmet&&!sw&&!vis,hs=T.hs||a.style,ac=T.ac||'#fff',rx=T.fw||23,ry=T.fh||27,ns=T.nose||1,ew=T.eye==='wide'?[4.3,3.1]:T.eye==='narrow'?[3.4,2]:[3.7,2.6];
- const hc=id==='tadej-pogacar'?'#f3d329':id==='mark-cavendish'?'#f0eee8':id==='marianne-vos'?'#e9e5df':'#20252a',num=String((id.length*7)%89+10),TO='M10 100q2-26 22-32l18 6 18-6q20 6 22 32z',CP='M25 37q-2-29 25-30 27 1 25 30z';
- const pat=(y,h)=>T.kt==='hoops'?<path d={`M0 ${y+h*.35}h100M0 ${y+h*.75}h100`} stroke={ac} strokeWidth="4" opacity=".85"/>:T.kt==='stripes'?<path d="M28 0v100M42 0v100M58 0v100M72 0v100" stroke={ac} strokeWidth="4" opacity=".8"/>:T.kt==='vsplit'?<path d="M0 0h50v100H0z" fill={ac} opacity=".7"/>:T.kt==='sash'?<path d={`M0 ${y}L100 ${y+h}v${h*.4}L0 ${y+h*.4}z`} fill={ac} opacity=".8"/>:null;
- const hair=hs==='close'||hs==='buzz'?<path d="M27 34q0-25 23-25t23 25q-10-10-23-9t-23 9z" fill={a.hair} opacity={hs==='buzz'?.7:1}/>:hs==='quiff'?<path d="M26 38q-5-30 24-31 14-3 24 9 4 10 0 22-5-14-14-15-12-3-20 5-8 2-14 10z" fill={a.hair}/>:hs==='sidepart'?<path d="M27 38q-3-30 23-30 26 0 23 30-3-12-12-16-14 5-24 1-6 5-10 15z" fill={a.hair}/>:hs==='curly'?<g fill={a.hair}>{[[30,22],[39,14],[50,11],[61,14],[70,22],[26,32],[74,32]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="8"/>)}</g>:<path d="M27 36q-3-28 23-28 26 0 23 28-9-14-23-14T27 36z" fill={a.hair}/>;
- return <svg viewBox="0 0 100 100" aria-hidden="true" className="avatar-illustration">{defs}<clipPath id={`t-${id}`}><path d={TO}/></clipPath><clipPath id={`c-${id}`}><path d={CP}/></clipPath>
- {sw&&<path d="M0 86q12-7 25 0t25 0 25 0 25 0v14H0z" fill="#fff" opacity=".3"/>}{cy&&<path d="M0 93h100M32 100l11-20M68 100L57 80" stroke="#fff" strokeOpacity=".32" strokeWidth="2"/>}{ru&&<path d="M0 88h100M0 95h100" stroke="#fff" strokeOpacity=".32" strokeWidth="2"/>}{tr&&<><path d="M0 84h34v4H0z" fill="#2f8fd1"/><path d="M34 84h33v4H34z" fill="#f3c63e"/><path d="M67 84h33v4H67z" fill="#e5483f"/></>}
- {hs==='afro'&&<circle cx="50" cy="26" r="28" fill={a.hair}/>}{hs==='long'&&<path d="M23 30q-7 30-3 54h13V40zM77 30q7 30 3 54H67V40z" fill={a.hair}/>}{hs==='ponytail'&&<path d="M68 22q20 8 12 32l-9 14-4-15z" fill={a.hair}/>}{hs==='braids'&&<path d="M29 26q-8 24-3 46M71 26q8 24 3 46" stroke={a.hair} strokeWidth="5.5" fill="none" strokeLinecap="round" strokeDasharray="6 2"/>}
- <path d={TO} fill={sw?sk:a.kit}/>{sw&&<path d="M35 68l6 32H29zM65 68l-6 32h12z" fill={a.kit}/>}{!sw&&<g clipPath={`url(#t-${id})`}>{pat(70,30)}</g>}<path d={TO} fill={`url(#k-${id})`}/>
- {cy&&<><path d="M50 75v25" stroke="#fff" strokeOpacity=".8" strokeWidth="1.6"/><path d="M12 92h76" stroke="#fff" strokeOpacity=".3" strokeWidth="3"/></>}{(ru||tr)&&<><rect x="39" y="80" width="22" height="14" rx="1.5" fill="#fff"/><text x="50" y="91" textAnchor="middle" fontSize="9" fontWeight="900" fill="#1a1a1a">{num}</text></>}
- <path d="M42 56h16v14q-8 6-16 0z" fill={sk}/><path d="M42 65q8 5 16 0v-4H42z" fill="#000" opacity=".16"/><path d="M36 68l14 9 14-9" fill="none" stroke="#fff" strokeOpacity=".65" strokeWidth="2"/>
- <circle cx={50-rx-2.5} cy="42" r={T.ear||4.5} fill={sk}/><circle cx={50+rx+2.5} cy="42" r={T.ear||4.5} fill={sk}/>{T.ex==='earring'&&<circle cx={50-rx-2.5} cy="48" r="1.8" fill="#e8c24a"/>}
- <ellipse cx="50" cy="38" rx={rx} ry={ry} fill={sk}/><ellipse cx="50" cy="38" rx={rx} ry={ry} fill={`url(#f-${id})`}/><circle cx="35" cy="49" r="4" fill="#e0634f" opacity=".2"/><circle cx="65" cy="49" r="4" fill="#e0634f" opacity=".2"/>
- {T.ex==='freckles'&&<g fill="#7a4a32" opacity=".6">{[[36,45],[40,47],[34,47],[60,45],[64,47],[66,46],[48,44],[52,44]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r=".8"/>)}</g>}{T.ex==='stubble'&&<path d="M30 46q4 20 20 20t20-20q-2 16-20 16T30 46z" fill={a.hair} opacity=".4"/>}
- {bare&&hair}{bare&&hs==='bun'&&<circle cx="50" cy="8" r="7.5" fill={a.hair}/>}{T.ex==='headband'&&<path d="M26 26q24-9 48 0v5q-24-9-48 0z" fill={ac}/>}
- <path d={`M${50-rx+1} 32q6-3 11-1M${50+rx-1} 32q-6-3-11-1`} stroke={a.hair} strokeWidth={T.br||2.6} fill="none" strokeLinecap="round"/>
- {!sun&&!gog&&<><ellipse cx="41" cy="39" rx={ew[0]} ry={ew[1]} fill="#fff"/><ellipse cx="59" cy="39" rx={ew[0]} ry={ew[1]} fill="#fff"/><circle cx="41" cy="39" r="2" fill="#2b1d17"/><circle cx="59" cy="39" r="2" fill="#2b1d17"/><circle cx="41.7" cy="38.3" r=".7" fill="#fff"/><circle cx="59.7" cy="38.3" r=".7" fill="#fff"/></>}
- <path d={`M50 39q-2 ${8*ns} 0 ${10*ns} 2 1 4 0`} stroke="#000" strokeOpacity=".3" fill="none" strokeWidth="1.6" strokeLinecap="round"/>
- {T.mo==='neutral'?<path d="M45 55h10" stroke="#6e3329" strokeWidth="2" strokeLinecap="round"/>:T.mo==='smirk'?<path d="M44 55q7 3 13-3" stroke="#6e3329" strokeWidth="2" fill="none" strokeLinecap="round"/>:<path d="M41 53q9 9 18 0z" fill="#fff" stroke="#6e3329" strokeWidth="1.6" strokeLinejoin="round"/>}
- {(a.beard||T.beard)&&<path d="M29 46q4 22 21 22t21-22q-3 18-21 18T29 46z" fill={a.hair} opacity=".85"/>}
- {sw&&<><path d={CP} fill={a.kit}/><g clipPath={`url(#c-${id})`}>{pat(10,25)}</g><path d={CP} fill={`url(#k-${id})`}/><path d="M33 17q8-7 18-6" stroke="#fff" strokeOpacity=".5" strokeWidth="3" fill="none" strokeLinecap="round"/></>}
- {helmet&&<><path d="M23 35q0-29 27-31 27 2 27 31z" fill={hc} stroke="#222" strokeWidth="2"/><path d="M30 17q20-10 40 0" stroke={T.kt==='vsplit'||T.kt==='sash'?ac:'#e53e46'} strokeWidth="4" fill="none" opacity=".85"/><path d="M38 11l4 15M50 7v19M62 11l-4 15" stroke="#000" strokeOpacity=".35" strokeWidth="3" strokeLinecap="round"/><path d="M31 21q6-9 18-10" stroke="#fff" strokeOpacity=".55" strokeWidth="3" fill="none" strokeLinecap="round"/><path d="M28 36l3 13M72 36l-3 13" stroke="#222" strokeWidth="2"/></>}
- {vis&&<><path d="M25 31q0-25 25-25t25 25z" fill={T.capc||a.kit}/><g clipPath={`url(#c-${id})`}>{pat(8,24)}</g><path d="M23 31q27 11 54 0l-2 5q-25 8-50 0z" fill="#000" opacity=".6"/></>}
- {sun&&<><path d="M27 35h46v4q0 9-9 9-7 0-9-7h-8q-2 7-9 7-9 0-9-9z" fill="#16232a"/><path d="M33 38l7-1M57 38l7-1" stroke="#fff" strokeOpacity=".65" strokeWidth="1.6" strokeLinecap="round"/></>}
- {gog&&<><path d="M24 39h52" stroke="#10222d" strokeWidth="3"/><rect x="29" y="33" width="19" height="12" rx="6" fill="#2a7ea0" stroke="#0e1f2a" strokeWidth="2.2"/><rect x="52" y="33" width="19" height="12" rx="6" fill="#2a7ea0" stroke="#0e1f2a" strokeWidth="2.2"/><path d="M33 37l6-1M56 37l6-1" stroke="#fff" strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round"/></>}</svg>}
-function AvatarBadge({id,size='normal'}){const a=avatarFor(id);return <span className={`avatar-badge ${size} ${a.tag==='BRAND'?'brand-avatar':''}`} style={{'--avatar-tone':a.tone}} title={a.name}><AvatarArt avatar={a}/></span>}
-function Athlete({kind,color,label}){return <g className="athlete" aria-label={label}>
- <circle cx="0" cy="-10" r="4.5" fill={color} stroke="#111" strokeWidth="1.5"/>
- {kind==='swim'?<><path d="M-1 -4 Q7 -2 12 2 L17 0 M0 -3 L-9 2 L-15 -1 M-2 1 Q-7 6 -13 6" fill="none" stroke={color} strokeWidth="4" strokeLinecap="round"/><path d="M-17 9 q6 -3 12 0 t12 0 t12 0" fill="none" stroke="#d8f6ff" strokeWidth="1.8"/></>:kind==='bike'?<><circle cx="-11" cy="8" r="8" fill="none" stroke={color} strokeWidth="2.5"/><circle cx="13" cy="8" r="8" fill="none" stroke={color} strokeWidth="2.5"/><path d="M-11 8 L-2 -4 L5 8 L-11 8 L-5 -4 L4 -4 L13 8 M-2 -4 L-5 -9 M4 -4 L9 -5" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/><path d="M-2 -4 L2 -12" stroke={color} strokeWidth="3" strokeLinecap="round"/></>:<><path d="M0 -4 L-3 7 L-12 15 M-3 7 L7 14 M-1 0 L8 -5 M-1 0 L-10 -5" fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round"/><path d="M-12 15 l-5 0 M7 14 l5 1" stroke={color} strokeWidth="3" strokeLinecap="round"/></>}
- </g>}
-function Course({players,round,totalRounds}){
- const maxScore=Math.max(1,...players.map(p=>p.score||0));
- const ranked=[...players].sort((a,b)=>(b.score||0)-(a.score||0));
- const roundProgress=clamp((round-1)/Math.max(totalRounds-1,1),0,1);
- const topScore=Math.max(1,...ranked.map(p=>p.score||0));
- const scoreProgress=p=>clamp(roundProgress*.72+((p.score||0)/topScore)*.28,0,1);
- const laneY=[66,116,166,216,266,316,366,416];
- const stages=[{name:'SWIM',start:0,end:.2,kind:'swim',color:'#164e70'},{name:'BIKE',start:.2,end:.7,kind:'bike',color:'#393b3e'},{name:'RUN',start:.7,end:1,kind:'run',color:'#67382f'}];
- const markers=ranked.map((p,i)=>{const progress=scoreProgress(p),stage=stages.find(s=>progress<=s.end)||stages[2],within=clamp((progress-stage.start)/(stage.end-stage.start),0,1);let x,y;if(stage.kind==='swim'){x=65+within*440;y=laneY[i%laneY.length]}else if(stage.kind==='bike'){x=550+within*510;y=104+Math.sin(within*Math.PI*2)*46+(i%4)*25}else{x=1110+within*420;y=82+Math.sin(within*Math.PI*2)*95+(i%4)*27}return {p,i,progress,stage,x,y,rank:i+1}});
- return <section className="raceboard">
-  <div className="raceboard-head"><div><small>LIVE COURSE TRACKING</small><h2>THE RACE</h2></div><div className="race-live"><i/> LIVE POSITIONS</div></div>
-  <div className="course-scroll"><svg className="course-map" viewBox="0 0 1580 470" role="img" aria-label="Live triathlon course showing swimmers in the water, cyclists on the bike course and runners on the run course">
-   <defs><pattern id="waves" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q12 3 24 12 T48 12" fill="none" stroke="#78cce9" strokeOpacity=".24" strokeWidth="2"/></pattern><pattern id="tracklines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0 H28 V28" fill="none" stroke="#f7c4b2" strokeOpacity=".12" strokeWidth="1"/></pattern></defs>
-   <rect x="0" y="0" width="520" height="470" rx="20" fill="#0d4565"/><rect x="0" y="0" width="520" height="470" rx="20" fill="url(#waves)"/>
-   {Array.from({length:6},(_,i)=><path key={i} d={`M20 ${48+i*70} H500`} stroke="#d4f4ff" strokeOpacity=".22" strokeDasharray="8 9" strokeWidth="2"/>)}
-   <path d="M520 0 H1080 V470 H520 Z" fill="#24432f"/><path d="M520 0 H1080 V470 H520 Z" fill="#3e493d" opacity=".35"/><path d="M548 236 C630 45 790 425 1048 150" fill="none" stroke="#17191b" strokeWidth="118" strokeLinecap="round"/><path d="M548 236 C630 45 790 425 1048 150" fill="none" stroke="#aaa59a" strokeWidth="2" strokeDasharray="15 14"/>
-   <path d="M1080 0 H1580 V470 H1080 Z" fill="#794235"/><path d="M1080 0 H1580 V470 H1080 Z" fill="url(#tracklines)"/><path d="M1110 235 C1190 35 1460 35 1530 235 C1460 435 1190 435 1110 235 Z" fill="none" stroke="#e6a18a" strokeWidth="44"/><path d="M1110 235 C1190 35 1460 35 1530 235 C1460 435 1190 435 1110 235 Z" fill="none" stroke="#f7d4c5" strokeWidth="2" strokeDasharray="13 10"/>
-   <g className="stage-label"><text x="28" y="34">01 / SWIM</text><text x="550" y="34">02 / BIKE</text><text x="1110" y="34">03 / RUN</text></g>
-   <g className="stage-sub"><text x="28" y="54">OPEN WATER · SWIMMING LANES</text><text x="550" y="54">ROAD COURSE · CYCLISTS</text><text x="1110" y="54">RUN COURSE · FINISH LINE</text></g>
-   <path d="M1080 65 V405" stroke="#fff" strokeOpacity=".5" strokeWidth="3" strokeDasharray="7 7"/><path d="M1550 62 V408" stroke="#fff" strokeWidth="5"/><path d="M1550 62 h22 v22 h-22z M1550 84 h22 v22 h-22z" fill="#f7f0e7"/><text x="1510" y="42" className="finish-label">FINISH</text>
-   {markers.map(({p,i,stage,x,y,rank})=><g key={p.id} className="player-marker" transform={`translate(${x} ${y})`}><circle r="20" fill="#111" opacity=".75"/><Athlete kind={stage.kind} color={palette[p.player_order%palette.length]} label={`${p.display_name}, ${stage.name.toLowerCase()}`}/><rect x="-29" y="20" width="58" height="19" rx="8" fill="#111" stroke={palette[p.player_order%palette.length]} strokeWidth="1.5"/><text x="0" y="33" textAnchor="middle" className="marker-name">{rank}. {p.display_name.slice(0,9)}</text></g>)}
-  </svg></div>
-  <div className="race-legend">{ranked.map((p,i)=>{const pos=scoreProgress(p);const leg=pos<.2?'SWIM':pos<.7?'BIKE':'RUN';return <div className="legend-player" key={p.id}><span style={{background:palette[p.player_order%palette.length]}}/ ><AvatarBadge id={p.avatar_id} size="small"/><b>{i+1}</b>{p.display_name}<small>{leg}</small><strong>{p.score||0} PTS</strong></div>})}</div>
- </section>
+[
+{
+"id": "N001",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which four ingredients are traditionally used in beer?",
+"answer": "Water, malted grain, hops and yeast",
+"points": 1,
+"level": 2
+},
+{
+"id": "N002",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does yeast produce when it ferments sugars?",
+"answer": "Alcohol and carbon dioxide",
+"points": 1,
+"level": 2
+},
+{
+"id": "N003",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which ingredient contributes much of beer’s bitterness?",
+"answer": "Hops",
+"points": 1,
+"level": 2
+},
+{
+"id": "N004",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is wort?",
+"answer": "The sugary liquid extracted from the mash before fermentation",
+"points": 2,
+"level": 3
+},
+{
+"id": "N005",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is the purpose of malting barley?",
+"answer": "To start germination and develop enzymes that make starches accessible for brewing",
+"points": 3,
+"level": 5
+},
+{
+"id": "N006",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which broad beer family is generally fermented with bottom-fermenting yeast?",
+"answer": "Lager",
+"points": 1,
+"level": 2
+},
+{
+"id": "N007",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which broad beer family is generally associated with top-fermenting yeast?",
+"answer": "Ale",
+"points": 1,
+"level": 2
+},
+{
+"id": "N008",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does ABV stand for?",
+"answer": "Alcohol by volume",
+"points": 1,
+"level": 2
+},
+{
+"id": "N009",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does IBU measure?",
+"answer": "International Bitterness Units; a measure related to beer bitterness",
+"points": 2,
+"level": 3
+},
+{
+"id": "N010",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which country is most closely associated with the origin of pilsner?",
+"answer": "Czechia (the Czech Republic), specifically Plzeň",
+"points": 2,
+"level": 3
+},
+{
+"id": "N011",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Pilsner Urquell was first brewed in which year?",
+"answer": "1842",
+"points": 3,
+"level": 5
+},
+{
+"id": "N012",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which city gives its name to Kölsch?",
+"answer": "Cologne (Köln), Germany",
+"points": 2,
+"level": 3
+},
+{
+"id": "N013",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "A traditional weissbier is brewed with a significant proportion of which grain?",
+"answer": "Wheat",
+"points": 1,
+"level": 2
+},
+{
+"id": "N014",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What flavour is commonly associated with the yeast in a hefeweizen?",
+"answer": "Banana and clove notes",
+"points": 2,
+"level": 3
+},
+{
+"id": "N015",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is the main difference between porter and stout in modern brewing?",
+"answer": "There is no single strict universal dividing line; the styles overlap, with stout historically developing from stronger porter",
+"points": 3,
+"level": 5
+},
+{
+"id": "N016",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which country is strongly associated with the dry stout style Guinness helped popularise?",
+"answer": "Ireland",
+"points": 1,
+"level": 2
+},
+{
+"id": "N017",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What gives many stouts their dark colour and coffee-like or roasted flavours?",
+"answer": "Dark roasted malts or grains",
+"points": 1,
+"level": 2
+},
+{
+"id": "N018",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a session beer designed to be?",
+"answer": "Relatively lower in alcohol and suitable for drinking over a longer session",
+"points": 2,
+"level": 3
+},
+{
+"id": "N019",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “dry-hopped” mean?",
+"answer": "Hops are added after the boil, commonly during or after fermentation, to boost aroma",
+"points": 2,
+"level": 3
+},
+{
+"id": "N020",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which part of the hop plant is used in brewing?",
+"answer": "The female flower cones",
+"points": 3,
+"level": 5
+},
+{
+"id": "N021",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “hazy” or “juicy” IPA usually describe?",
+"answer": "An IPA with a cloudy appearance and often pronounced fruity hop aromas",
+"points": 2,
+"level": 3
+},
+{
+"id": "N022",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does IPA stand for?",
+"answer": "India Pale Ale",
+"points": 1,
+"level": 2
+},
+{
+"id": "N023",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which beer style is traditionally associated with a strong roasted, sometimes coffee-like profile and Irish origins?",
+"answer": "Dry stout",
+"points": 2,
+"level": 3
+},
+{
+"id": "N024",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is a lambic traditionally fermented with?",
+"answer": "A mixed community of wild yeasts and bacteria, through spontaneous fermentation",
+"points": 3,
+"level": 5
+},
+{
+"id": "N025",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which Belgian beer style is often brewed with coriander and orange peel?",
+"answer": "Witbier",
+"points": 2,
+"level": 3
+},
+{
+"id": "N026",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is a gueuze traditionally made by blending?",
+"answer": "Young and older lambic beers",
+"points": 3,
+"level": 5
+},
+{
+"id": "N027",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a saison traditionally associated with?",
+"answer": "Farmhouse brewing in Belgium and seasonal brewing for farm workers",
+"points": 2,
+"level": 3
+},
+{
+"id": "N028",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What does “tripel” usually indicate in Belgian beer naming?",
+"answer": "A strong, pale Belgian ale; it is a style name, not a literal count of ingredients",
+"points": 3,
+"level": 5
+},
+{
+"id": "N029",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “quadrupel” generally suggest compared with a Belgian dubbel?",
+"answer": "A stronger, richer beer style",
+"points": 2,
+"level": 3
+},
+{
+"id": "N030",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the purpose of the mash in brewing?",
+"answer": "Enzymes convert grain starches into fermentable sugars",
+"points": 2,
+"level": 3
+},
+{
+"id": "N031",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "At which stage are hops commonly boiled with wort to extract bitterness?",
+"answer": "The boil",
+"points": 1,
+"level": 2
+},
+{
+"id": "N032",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the name for the sugary liquid run off from the mash?",
+"answer": "Wort",
+"points": 2,
+"level": 3
+},
+{
+"id": "N033",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is lagering?",
+"answer": "Cold conditioning or storage of beer",
+"points": 2,
+"level": 3
+},
+{
+"id": "N034",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is a “craft beer” legally defined as worldwide?",
+"answer": "There is no single universal legal definition; definitions vary by country and organisation",
+"points": 3,
+"level": 5
+},
+{
+"id": "N035",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which country is associated with the Reinheitsgebot beer purity law of 1516?",
+"answer": "Bavaria, in what is now Germany",
+"points": 3,
+"level": 5
+},
+{
+"id": "N036",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the Reinheitsgebot commonly called in English?",
+"answer": "The German Beer Purity Law",
+"points": 2,
+"level": 3
+},
+{
+"id": "N037",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which beer style is traditionally served with a nitrogen-rich gas mix to create a creamy texture?",
+"answer": "Stout, especially Irish dry stout",
+"points": 2,
+"level": 3
+},
+{
+"id": "N038",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the name for the foam sitting on top of a poured beer?",
+"answer": "The head",
+"points": 1,
+"level": 2
+},
+{
+"id": "N039",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What does “cask-conditioned” beer undergo in the cask?",
+"answer": "A secondary fermentation and maturation in the cask before serving",
+"points": 3,
+"level": 5
+},
+{
+"id": "N040",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is real ale, in CAMRA’s traditional definition, served from?",
+"answer": "A cask or bottle after fermentation in which it matures naturally, without added gas to dispense it",
+"points": 3,
+"level": 5
+},
+{
+"id": "N041",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which British organisation campaigns for real ale and pub culture?",
+"answer": "CAMRA (Campaign for Real Ale)",
+"points": 1,
+"level": 2
+},
+{
+"id": "N042",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “on cask” generally mean in a British pub?",
+"answer": "The beer is served from a cask, traditionally by gravity or handpump",
+"points": 2,
+"level": 3
+},
+{
+"id": "N043",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a beer’s “body”?",
+"answer": "How full, light, thin or rich it feels in the mouth",
+"points": 1,
+"level": 2
+},
+{
+"id": "N044",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “mouthfeel” describe?",
+"answer": "The physical sensation and texture of a drink in the mouth",
+"points": 1,
+"level": 2
+},
+{
+"id": "N045",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which flavour is commonly associated with roasted barley in stout?",
+"answer": "Coffee-like or roasted flavours",
+"points": 1,
+"level": 2
+},
+{
+"id": "N046",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a barleywine?",
+"answer": "A strong beer style, usually ale, with a rich malt character",
+"points": 2,
+"level": 3
+},
+{
+"id": "N047",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “session IPA” usually aim to combine?",
+"answer": "IPA-like hop character with a lower alcohol strength",
+"points": 2,
+"level": 3
+},
+{
+"id": "N048",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which beer style is traditionally brewed with smoked malt and associated with Bamberg, Germany?",
+"answer": "Rauchbier",
+"points": 3,
+"level": 5
+},
+{
+"id": "N049",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “bock” refer to?",
+"answer": "A strong lager style originating in Germany",
+"points": 2,
+"level": 3
+},
+{
+"id": "N050",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which beer style is often golden, crisp and strongly associated with Czech brewing?",
+"answer": "Pilsner",
+"points": 1,
+"level": 2
+},
+{
+"id": "N051",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the difference between a pale ale and a dark stout in broad terms?",
+"answer": "They use different malt bills and have markedly different colour and flavour profiles",
+"points": 1,
+"level": 2
+},
+{
+"id": "N052",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which ingredient provides most of the fermentable sugars in a traditional barley beer?",
+"answer": "Malted barley",
+"points": 1,
+"level": 2
+},
+{
+"id": "N053",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the purpose of yeast in brewing?",
+"answer": "It ferments sugars, producing alcohol, carbon dioxide and flavour compounds",
+"points": 1,
+"level": 2
+},
+{
+"id": "N054",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “unfiltered” mean on a beer label?",
+"answer": "The beer has not been passed through a filtration step to remove suspended particles",
+"points": 2,
+"level": 3
+},
+{
+"id": "N055",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “pasteurised” mean for beer?",
+"answer": "It has been heat-treated to reduce microorganisms and improve stability",
+"points": 2,
+"level": 3
+},
+{
+"id": "N056",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a sour beer designed to have?",
+"answer": "A deliberately tart or acidic flavour profile",
+"points": 1,
+"level": 2
+},
+{
+"id": "N057",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which bacteria are often involved in traditional sour beer fermentation?",
+"answer": "Lactic acid bacteria, such as Lactobacillus-related bacteria",
+"points": 3,
+"level": 5
+},
+{
+"id": "N058",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a “flight” in a taproom?",
+"answer": "A small tasting selection of several drinks served together",
+"points": 1,
+"level": 2
+},
+{
+"id": "N059",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “ABV” tell you that “IBU” does not?",
+"answer": "The alcohol concentration, rather than a bitterness measure",
+"points": 2,
+"level": 3
+},
+{
+"id": "N060",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which is generally more bitter: a 70 IBU beer or a 25 IBU beer, all else equal?",
+"answer": "The 70 IBU beer",
+"points": 1,
+"level": 2
+},
+{
+"id": "N061",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which style is usually more malt-forward: a traditional English bitter or a very hop-forward West Coast IPA?",
+"answer": "Traditional English bitter",
+"points": 2,
+"level": 3
+},
+{
+"id": "N062",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is cider primarily made by fermenting?",
+"answer": "Apple juice",
+"points": 1,
+"level": 2
+},
+{
+"id": "N063",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is perry made from?",
+"answer": "Pears",
+"points": 1,
+"level": 2
+},
+{
+"id": "N064",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the name for the naturally occurring yeast on fruit skins that can help fermentation begin?",
+"answer": "Wild or indigenous yeast",
+"points": 2,
+"level": 3
+},
+{
+"id": "N065",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is “keeving” in traditional cider-making?",
+"answer": "A process used to reduce nutrients in the juice, helping produce a naturally sweet cider",
+"points": 3,
+"level": 5
+},
+{
+"id": "N066",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which English counties are particularly associated with traditional cider production?",
+"answer": "Somerset, Herefordshire and Worcestershire are well-known examples",
+"points": 2,
+"level": 3
+},
+{
+"id": "N067",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the difference between cider and perry?",
+"answer": "Cider is made from apples; perry is made from pears",
+"points": 1,
+"level": 2
+},
+{
+"id": "N068",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “scrumpy” traditionally refer to?",
+"answer": "A traditional, often rustic West Country cider",
+"points": 2,
+"level": 3
+},
+{
+"id": "N069",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is tannin contributing to cider?",
+"answer": "A drying, astringent mouthfeel and structure",
+"points": 2,
+"level": 3
+},
+{
+"id": "N070",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “still cider” mean?",
+"answer": "Cider without noticeable carbonation",
+"points": 1,
+"level": 2
+},
+{
+"id": "N071",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the main fruit used for traditional cider?",
+"answer": "Apples",
+"points": 1,
+"level": 2
+},
+{
+"id": "N072",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which of these is usually fermented: apple juice or distilled apple spirit?",
+"answer": "Apple juice",
+"points": 1,
+"level": 2
+},
+{
+"id": "N073",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “dry” mean when describing cider?",
+"answer": "It has relatively little residual sugar and tastes less sweet",
+"points": 1,
+"level": 2
+},
+{
+"id": "N074",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “medium” usually indicate on a cider sweetness scale?",
+"answer": "A level of sweetness between dry and sweet; exact thresholds vary by producer",
+"points": 2,
+"level": 3
+},
+{
+"id": "N075",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is a cider apple variety such as Dabinett valued for?",
+"answer": "Its suitability for cider, including its tannin and acidity balance",
+"points": 3,
+"level": 5
+},
+{
+"id": "N076",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the key difference between cider fermentation and beer brewing?",
+"answer": "Cider ferments fruit juice; beer is brewed from malted grains and typically includes hops",
+"points": 2,
+"level": 3
+},
+{
+"id": "N077",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which country is particularly famous for sparkling apple cider from Asturias and the Basque Country?",
+"answer": "Spain",
+"points": 2,
+"level": 3
+},
+{
+"id": "N078",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "What is “ice cider” made by concentrating?",
+"answer": "Apple juice, commonly by freezing and removing some of the water before fermentation",
+"points": 3,
+"level": 5
+},
+{
+"id": "N079",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which fruit is used to make cyser?",
+"answer": "Apples fermented with honey (a cider-mead hybrid)",
+"points": 3,
+"level": 5
+},
+{
+"id": "N080",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a “radler” traditionally?",
+"answer": "A beer mixed with a citrus soft drink or lemonade",
+"points": 2,
+"level": 3
+},
+{
+"id": "N081",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a shandy?",
+"answer": "A beer mixed with a non-alcoholic drink, commonly lemonade or ginger beer",
+"points": 1,
+"level": 2
+},
+{
+"id": "N082",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which beer style is traditionally associated with Oktoberfest in Munich?",
+"answer": "Märzen or the modern Oktoberfestbier style",
+"points": 2,
+"level": 3
+},
+{
+"id": "N083",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the common name for a German wheat beer?",
+"answer": "Weissbier or Weizenbier",
+"points": 1,
+"level": 2
+},
+{
+"id": "N084",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which beer style is often brewed with roasted malt and has a dry finish?",
+"answer": "Dry stout",
+"points": 2,
+"level": 3
+},
+{
+"id": "N085",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “double IPA” generally mean?",
+"answer": "A stronger, more intensely hopped IPA than a standard IPA",
+"points": 1,
+"level": 2
+},
+{
+"id": "N086",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “sessionable” mean in beer descriptions?",
+"answer": "Relatively easy to drink over a longer period, often because of lower strength and balance",
+"points": 1,
+"level": 2
+},
+{
+"id": "N087",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What are the three disciplines in a triathlon, in race order?",
+"answer": "Swim, bike, run",
+"points": 1,
+"level": 2
+},
+{
+"id": "N088",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the standard/Olympic triathlon swim distance?",
+"answer": "1.5 km",
+"points": 1,
+"level": 2
+},
+{
+"id": "N089",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the standard/Olympic triathlon bike distance?",
+"answer": "40 km",
+"points": 1,
+"level": 2
+},
+{
+"id": "N090",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the standard/Olympic triathlon run distance?",
+"answer": "10 km",
+"points": 1,
+"level": 2
+},
+{
+"id": "N091",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What are the usual sprint triathlon distances?",
+"answer": "750 m swim, 20 km bike, 5 km run",
+"points": 2,
+"level": 3
+},
+{
+"id": "N092",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What are the traditional full-distance triathlon distances?",
+"answer": "3.8 km swim, 180 km bike, 42.2 km run",
+"points": 2,
+"level": 3
+},
+{
+"id": "N093",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does T1 mean?",
+"answer": "The transition from swim to bike",
+"points": 1,
+"level": 2
+},
+{
+"id": "N094",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does T2 mean?",
+"answer": "The transition from bike to run",
+"points": 1,
+"level": 2
+},
+{
+"id": "N095",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Does official race time usually include time spent in transition?",
+"answer": "Yes",
+"points": 2,
+"level": 3
+},
+{
+"id": "N096",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does DNF stand for?",
+"answer": "Did Not Finish",
+"points": 1,
+"level": 2
+},
+{
+"id": "N097",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does DNS stand for?",
+"answer": "Did Not Start",
+"points": 1,
+"level": 2
+},
+{
+"id": "N098",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does DSQ or DQ mean in race results?",
+"answer": "Disqualified",
+"points": 1,
+"level": 2
+},
+{
+"id": "N099",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is a negative split in running?\nA) Running backwards at the turn\nB) Running the second half faster than the first\nC) Running the first half faster\nD) Slowing down on purpose",
+"answer": "B) Running the second half faster than the first",
+"points": 2,
+"level": 2
+},
+{
+"id": "N100",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is cadence in cycling?",
+"answer": "Pedal revolutions per minute",
+"points": 1,
+"level": 2
+},
+{
+"id": "N101",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What does FTP stand for in cycling?\nA) Final Transition Point\nB) Fixed Training Plan\nC) Functional Threshold Power\nD) Fast Track Pace",
+"answer": "C) Functional Threshold Power",
+"points": 2,
+"level": 2
+},
+{
+"id": "N102",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a typical use of a power meter on a bike?",
+"answer": "Measuring cycling power output in watts",
+"points": 1,
+"level": 2
+},
+{
+"id": "N103",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does “watts per kilogram” help compare?",
+"answer": "Power output relative to body mass",
+"points": 2,
+"level": 3
+},
+{
+"id": "N104",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is drafting in cycling?",
+"answer": "Riding close behind another rider to reduce aerodynamic drag",
+"points": 1,
+"level": 2
+},
+{
+"id": "N105",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a draft-legal race?",
+"answer": "A race where riders are permitted to draft behind other cyclists, subject to rules",
+"points": 2,
+"level": 3
+},
+{
+"id": "N106",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a non-drafting race?",
+"answer": "A race where athletes must maintain the required separation and cannot ride in another athlete’s slipstream",
+"points": 2,
+"level": 3
+},
+{
+"id": "N107",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a “bonk” in endurance sport?",
+"answer": "A severe drop in energy, commonly linked to depleted carbohydrate stores",
+"points": 1,
+"level": 2
+},
+{
+"id": "N108",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is glycogen?",
+"answer": "The stored form of glucose in muscles and the liver",
+"points": 2,
+"level": 3
+},
+{
+"id": "N109",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does RPE stand for in training?",
+"answer": "Rate of Perceived Exertion",
+"points": 1,
+"level": 2
+},
+{
+"id": "N110",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What does VO₂ max measure?\nA) Total blood volume\nB) Maximum oxygen use during hard exercise\nC) Lung size\nD) Resting heart rate",
+"answer": "B) Maximum oxygen use during hard exercise",
+"points": 2,
+"level": 2
+},
+{
+"id": "N111",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does HRV stand for?",
+"answer": "Heart Rate Variability",
+"points": 1,
+"level": 2
+},
+{
+"id": "N112",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the main purpose of a taper before a race?",
+"answer": "Reduce training load to arrive rested while maintaining fitness",
+"points": 2,
+"level": 3
+},
+{
+"id": "N113",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is brick training?",
+"answer": "Training two disciplines back-to-back, commonly bike followed by run",
+"points": 1,
+"level": 2
+},
+{
+"id": "N114",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Why can the first part of a triathlon run feel unusually difficult?",
+"answer": "The legs are adapting from cycling to running after the bike leg",
+"points": 2,
+"level": 3
+},
+{
+"id": "N115",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is an aero position designed to reduce?",
+"answer": "Aerodynamic drag",
+"points": 1,
+"level": 2
+},
+{
+"id": "N116",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does a time-trial bike helmet generally prioritise?",
+"answer": "Aerodynamic efficiency",
+"points": 1,
+"level": 2
+},
+{
+"id": "N117",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “open-water swim” mean?",
+"answer": "Swimming in a natural or large outdoor body of water rather than a pool",
+"points": 1,
+"level": 2
+},
+{
+"id": "N118",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is sighting during an open-water swim?",
+"answer": "Briefly looking ahead to navigate and stay on course",
+"points": 2,
+"level": 3
+},
+{
+"id": "N119",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a swim “draft” in open water?",
+"answer": "Swimming behind or beside another swimmer to reduce resistance",
+"points": 2,
+"level": 3
+},
+{
+"id": "N120",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a wetsuit’s main performance benefit in cold open water?",
+"answer": "Insulation and buoyancy",
+"points": 1,
+"level": 2
+},
+{
+"id": "N121",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the purpose of a transition area?",
+"answer": "A designated area where athletes change equipment between race disciplines",
+"points": 1,
+"level": 2
+},
+{
+"id": "N122",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is a mount line?\nA) Where you must get off\nB) Where the swim starts\nC) The finish line\nD) Where you may get on your bike",
+"answer": "D) Where you may get on your bike",
+"points": 2,
+"level": 2
+},
+{
+"id": "N123",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a dismount line?",
+"answer": "The marked point before which an athlete must get off the bike",
+"points": 2,
+"level": 3
+},
+{
+"id": "N124",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a cadence of 90 rpm referring to?",
+"answer": "90 pedal revolutions per minute",
+"points": 1,
+"level": 2
+},
+{
+"id": "N125",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What does a cycling gear ratio affect?",
+"answer": "How far the bike travels per pedal revolution, relative to the chosen gears",
+"points": 2,
+"level": 3
+},
+{
+"id": "N126",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the purpose of a triathlon’s aid station?",
+"answer": "To provide supplies such as water or sports nutrition during the race",
+"points": 1,
+"level": 2
+},
+{
+"id": "N128",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "In which year did triathlon make its Olympic debut?",
+"answer": "2000, at the Sydney Olympic Games",
+"points": 2,
+"level": 3
+},
+{
+"id": "N129",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which city hosted triathlon’s Olympic debut?",
+"answer": "Sydney, Australia",
+"points": 1,
+"level": 2
+},
+{
+"id": "N130",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a mixed relay triathlon?",
+"answer": "A team event in which athletes complete short triathlon legs in relay format",
+"points": 2,
+"level": 3
+},
+{
+"id": "N131",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "In a standard triathlon, which discipline comes immediately before the run?",
+"answer": "Cycling",
+"points": 1,
+"level": 2
+},
+{
+"id": "N132",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “course PB” usually mean?",
+"answer": "Personal best on that particular course",
+"points": 1,
+"level": 2
+},
+{
+"id": "N133",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a personal best (PB)?",
+"answer": "An athlete’s fastest or best recorded performance",
+"points": 1,
+"level": 2
+},
+{
+"id": "N134",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “DNF” do to a finisher’s time?",
+"answer": "There is no finishing time because the athlete did not finish",
+"points": 1,
+"level": 2
+},
+{
+"id": "N135",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the purpose of a race number bib?",
+"answer": "To identify the athlete during the event",
+"points": 1,
+"level": 2
+},
+{
+"id": "N136",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a rolling start in an open-water triathlon?",
+"answer": "Athletes enter the water and start in small groups or individually over a period",
+"points": 2,
+"level": 3
+},
+{
+"id": "N137",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “sighting every few strokes” help prevent?",
+"answer": "Swimming off course",
+"points": 1,
+"level": 2
+},
+{
+"id": "N138",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is a common reason triathletes practise transitions?",
+"answer": "To make equipment changes quicker, smoother and less error-prone",
+"points": 1,
+"level": 2
+},
+{
+"id": "N139",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a “long ride” in triathlon training mainly intended to develop?",
+"answer": "Aerobic endurance and durability on the bike",
+"points": 2,
+"level": 3
+},
+{
+"id": "N140",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the purpose of interval training?",
+"answer": "Alternating work and recovery periods to target specific fitness adaptations",
+"points": 2,
+"level": 3
+},
+{
+"id": "N141",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What does “zone 2” generally refer to in endurance training?\nA) Maximum heart rate\nB) Easy-to-moderate aerobic effort\nC) Complete rest\nD) An all-out sprint",
+"answer": "B) Easy-to-moderate aerobic effort",
+"points": 2,
+"level": 2
+},
+{
+"id": "N142",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is lactate threshold broadly associated with?\nA) Maximum heart rate\nB) Intensity where lactate builds faster than it clears\nC) Swim stroke rate\nD) Daily calorie burn",
+"answer": "B) Intensity where lactate builds faster than it clears",
+"points": 2,
+"level": 4
+},
+{
+"id": "N143",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the function of electrolytes in endurance exercise?",
+"answer": "They help regulate fluid balance, nerve signalling and muscle function",
+"points": 2,
+"level": 3
+},
+{
+"id": "N144",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which mineral is especially associated with sweat losses and fluid balance?",
+"answer": "Sodium",
+"points": 1,
+"level": 2
+},
+{
+"id": "N145",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the main purpose of carbohydrate fuelling during long endurance events?",
+"answer": "To provide readily available energy and help maintain blood glucose and glycogen availability",
+"points": 2,
+"level": 3
+},
+{
+"id": "N146",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is a “sag wagon” at an endurance event?\nA) A support vehicle that picks up riders\nB) A bike repair stand\nC) A timing mat\nD) A drink station",
+"answer": "A) A support vehicle that picks up riders",
+"points": 2,
+"level": 2
+},
+{
+"id": "N147",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “cut-off time” mean in a race?",
+"answer": "The deadline by which an athlete must complete a section or the event",
+"points": 1,
+"level": 2
+},
+{
+"id": "N148",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is a triathlon “course marshal” responsible for?",
+"answer": "Helping manage the course, safety and rule compliance",
+"points": 2,
+"level": 3
+},
+{
+"id": "N149",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “aero drag” refer to?",
+"answer": "Air resistance opposing forward movement",
+"points": 1,
+"level": 2
+},
+{
+"id": "N150",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the purpose of a bike fit?",
+"answer": "To adjust the bike to the rider for comfort, efficiency and control",
+"points": 1,
+"level": 2
+},
+{
+"id": "N151",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the main difference between a triathlon and a duathlon?",
+"answer": "A triathlon includes swimming; a duathlon is typically run-bike-run",
+"points": 1,
+"level": 2
+},
+{
+"id": "N152",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is an aquathlon?",
+"answer": "A multisport event combining swimming and running",
+"points": 1,
+"level": 2
+},
+{
+"id": "N153",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is an aquabike event?\nA) Bike plus run, no swim\nB) Swim plus bike, no run\nC) Bike on water\nD) Swim plus run, no bike",
+"answer": "B) Swim plus bike, no run",
+"points": 2,
+"level": 2
+},
+{
+"id": "N154",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the run distance in a standard-distance triathlon?",
+"answer": "10 km",
+"points": 1,
+"level": 2
+},
+{
+"id": "N155",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the bike distance in a sprint triathlon?",
+"answer": "20 km",
+"points": 1,
+"level": 2
+},
+{
+"id": "N156",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the swim distance in a sprint triathlon?",
+"answer": "750 m",
+"points": 1,
+"level": 2
+},
+{
+"id": "N157",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the typical run distance in a full-distance triathlon?",
+"answer": "42.2 km, a marathon",
+"points": 2,
+"level": 3
+},
+{
+"id": "N158",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the typical bike distance in a full-distance triathlon?",
+"answer": "180 km",
+"points": 2,
+"level": 3
+},
+{
+"id": "N159",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the typical swim distance in a full-distance triathlon?",
+"answer": "3.8 km",
+"points": 2,
+"level": 3
+},
+{
+"id": "N160",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the name for the period of reduced training before a target race?",
+"answer": "Taper",
+"points": 1,
+"level": 2
+},
+{
+"id": "N161",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What does “brick” refer to in triathlon training?",
+"answer": "A back-to-back workout involving two disciplines",
+"points": 1,
+"level": 2
+},
+{
+"id": "N162",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "hard",
+"type": "trivia",
+"prompt": "Which planet is the largest in our Solar System?",
+"answer": "Jupiter",
+"points": 3,
+"level": 5
+},
+{
+"id": "N163",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the capital of Portugal?",
+"answer": "Lisbon",
+"points": 1,
+"level": 2
+},
+{
+"id": "N164",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "How many sides does a dodecagon have?",
+"answer": "12",
+"points": 2,
+"level": 3
+},
+{
+"id": "N165",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the chemical symbol for gold?",
+"answer": "Au",
+"points": 1,
+"level": 2
+},
+{
+"id": "N166",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which ocean is the largest?",
+"answer": "The Pacific Ocean",
+"points": 1,
+"level": 2
+},
+{
+"id": "N167",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the smallest prime number?",
+"answer": "2",
+"points": 1,
+"level": 2
+},
+{
+"id": "N168",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which country gifted the Statue of Liberty to the United States?",
+"answer": "France",
+"points": 1,
+"level": 2
+},
+{
+"id": "N169",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the only mammal capable of true sustained flight?",
+"answer": "Bats",
+"points": 2,
+"level": 3
+},
+{
+"id": "N170",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the currency of Japan?",
+"answer": "Yen",
+"points": 1,
+"level": 2
+},
+{
+"id": "N171",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which element has the chemical symbol Fe?",
+"answer": "Iron",
+"points": 1,
+"level": 2
+},
+{
+"id": "N172",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "How many players are on the pitch for one football team at kick-off?",
+"answer": "11",
+"points": 1,
+"level": 2
+},
+{
+"id": "N173",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which artist painted The Starry Night?",
+"answer": "Vincent van Gogh",
+"points": 1,
+"level": 2
+},
+{
+"id": "N174",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the largest internal organ in the human body?",
+"answer": "The liver",
+"points": 2,
+"level": 3
+},
+{
+"id": "N175",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which language has the most native speakers worldwide?",
+"answer": "Mandarin Chinese",
+"points": 2,
+"level": 3
+},
+{
+"id": "N176",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the capital of Canada?",
+"answer": "Ottawa",
+"points": 1,
+"level": 2
+},
+{
+"id": "N177",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "How many rings are on the Olympic flag?",
+"answer": "Five",
+"points": 1,
+"level": 2
+},
+{
+"id": "N178",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which animal is known as the largest living bird?",
+"answer": "The ostrich",
+"points": 1,
+"level": 2
+},
+{
+"id": "N179",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the name of the process by which plants make sugars using light?",
+"answer": "Photosynthesis",
+"points": 1,
+"level": 2
+},
+{
+"id": "N180",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which blood type is known as the universal red-cell donor?",
+"answer": "O negative",
+"points": 2,
+"level": 3
+},
+{
+"id": "N181",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the hardest naturally occurring mineral on the Mohs scale?",
+"answer": "Diamond",
+"points": 1,
+"level": 2
+},
+{
+"id": "N183",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the capital of Iceland?",
+"answer": "Reykjavík",
+"points": 1,
+"level": 2
+},
+{
+"id": "N184",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which instrument has keys, pedals and strings?",
+"answer": "A piano",
+"points": 1,
+"level": 2
+},
+{
+"id": "N185",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "What is the largest desert on Earth?",
+"answer": "Antarctica",
+"points": 2,
+"level": 3
+},
+{
+"id": "N186",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "Which famous ship sank on its maiden voyage in 1912?",
+"answer": "The Titanic",
+"points": 1,
+"level": 2
+},
+{
+"id": "N187",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "How many bones are typically in an adult human body?",
+"answer": "206",
+"points": 2,
+"level": 3
+},
+{
+"id": "N188",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the name of the imaginary line at 0° latitude?",
+"answer": "The Equator",
+"points": 1,
+"level": 2
+},
+{
+"id": "N189",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which gas makes up most of Earth’s atmosphere?",
+"answer": "Nitrogen",
+"points": 2,
+"level": 3
+},
+{
+"id": "N190",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "What is the capital of New Zealand?",
+"answer": "Wellington",
+"points": 1,
+"level": 2
+},
+{
+"id": "N191",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "trivia",
+"prompt": "In chess, which piece moves in an L shape?",
+"answer": "The knight",
+"points": 1,
+"level": 2
+},
+{
+"id": "N192",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which ingredient is primarily responsible for beer’s bitterness?\nA) Yeast\nB) Hops\nC) Barley\nD) Water",
+"answer": "B) Hops",
+"points": 1,
+"level": 1
+},
+{
+"id": "N193",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which drink is made from fermented pear juice?\nA) Perry\nB) Cyser\nC) Shandy\nD) Radler",
+"answer": "A) Perry",
+"points": 1,
+"level": 1
+},
+{
+"id": "N194",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is the sugary liquid before fermentation called?\nA) Mash\nB) Wort\nC) Lees\nD) Must",
+"answer": "B) Wort",
+"points": 2,
+"level": 2
+},
+{
+"id": "N195",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which is a lager style?\nA) Pilsner\nB) Saison\nC) Porter\nD) Hefeweizen",
+"answer": "A) Pilsner",
+"points": 1,
+"level": 1
+},
+{
+"id": "N196",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "A traditional Belgian witbier often includes coriander and…\nA) Coffee\nB) Orange peel\nC) Vanilla\nD) Juniper",
+"answer": "B) Orange peel",
+"points": 2,
+"level": 2
+},
+{
+"id": "N197",
+"category": "BEER & CIDER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "What does IBU relate to?\nA) Alcohol strength\nB) Bitterness\nC) Colour\nD) Carbonation",
+"answer": "B) Bitterness",
+"points": 1,
+"level": 1
+},
+{
+"id": "N198",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which process converts grain starch into fermentable sugars?\nA) Mashing\nB) Dry-hopping\nC) Lagering\nD) Filtering",
+"answer": "A) Mashing",
+"points": 2,
+"level": 2
+},
+{
+"id": "N199",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which is a spontaneously fermented beer family?\nA) Lambic\nB) Pilsner\nC) Helles\nD) Bock",
+"answer": "A) Lambic",
+"points": 3,
+"level": 4
+},
+{
+"id": "N200",
+"category": "BEER & CIDER",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which fruit is used for cyser?\nA) Pear\nB) Apple with honey\nC) Grape\nD) Plum",
+"answer": "B) Apple with honey",
+"points": 3,
+"level": 4
+},
+{
+"id": "N201",
+"category": "BEER & CIDER",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which flavour pair is commonly associated with hefeweizen yeast?\nA) Banana and clove\nB) Pine and grapefruit\nC) Coffee and smoke\nD) Vanilla and coconut",
+"answer": "A) Banana and clove",
+"points": 2,
+"level": 2
+},
+{
+"id": "N202",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "What is the standard triathlon race order?\nA) Bike-swim-run\nB) Swim-bike-run\nC) Run-bike-swim\nD) Swim-run-bike",
+"answer": "B) Swim-bike-run",
+"points": 1,
+"level": 1
+},
+{
+"id": "N203",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "What does T2 refer to?\nA) Swim-to-bike\nB) Bike-to-run\nC) First aid station\nD) Finish chute",
+"answer": "B) Bike-to-run",
+"points": 1,
+"level": 1
+},
+{
+"id": "N204",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which distance is the Olympic triathlon swim?\nA) 750 m\nB) 1 km\nC) 1.5 km\nD) 3.8 km",
+"answer": "C) 1.5 km",
+"points": 1,
+"level": 1
+},
+{
+"id": "N205",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What does FTP stand for?\nA) Fast Training Pace\nB) Functional Threshold Power\nC) Full Triathlon Performance\nD) Final Tempo Point",
+"answer": "B) Functional Threshold Power",
+"points": 2,
+"level": 2
+},
+{
+"id": "N206",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "What does DNF mean?\nA) Did Not Finish\nB) Distance Not Finalised\nC) Drafting Not Fair\nD) Do Not Fuel",
+"answer": "A) Did Not Finish",
+"points": 1,
+"level": 1
+},
+{
+"id": "N207",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "What does sighting help an open-water swimmer do?\nA) Swim faster underwater\nB) Stay on course\nC) Reduce leg cramps\nD) Improve breathing capacity",
+"answer": "B) Stay on course",
+"points": 1,
+"level": 1
+},
+{
+"id": "N208",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which is a brick workout?\nA) Two swims in a day\nB) Bike followed by run\nC) Run followed by strength training only\nD) A rest day",
+"answer": "B) Bike followed by run",
+"points": 1,
+"level": 1
+},
+{
+"id": "N209",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is drafting intended to reduce?\nA) Rolling resistance\nB) Aerodynamic drag\nC) Heart rate variability\nD) Cadence",
+"answer": "B) Aerodynamic drag",
+"points": 2,
+"level": 2
+},
+{
+"id": "N210",
+"category": "TRIATHLON TRIVIA",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "In which year did triathlon debut at the Olympics?\nA) 1988\nB) 1996\nC) 2000\nD) 2004",
+"answer": "C) 2000",
+"points": 2,
+"level": 2
+},
+{
+"id": "N211",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which is the largest ocean?\nA) Atlantic\nB) Indian\nC) Arctic\nD) Pacific",
+"answer": "D) Pacific",
+"points": 1,
+"level": 1
+},
+{
+"id": "N212",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which metal has the chemical symbol Au?\nA) Silver\nB) Gold\nC) Copper\nD) Aluminium",
+"answer": "B) Gold",
+"points": 1,
+"level": 1
+},
+{
+"id": "N213",
+"category": "GENERAL KNOWLEDGE",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Which city is the capital of Australia?\nA) Sydney\nB) Melbourne\nC) Canberra\nD) Perth",
+"answer": "C) Canberra",
+"points": 1,
+"level": 1
+},
+{
+"id": "N214",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to confidently give terrible directions and insist they are right? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N215",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become friends with a stranger in a queue? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N216",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to accidentally book a holiday for the wrong weekend? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N217",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to survive longest on a reality TV show? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N218",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to get banned from a pub for an extremely stupid reason? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N219",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to turn a small purchase into a major research project? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N220",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to have 47 unread messages but reply instantly to a meme? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N221",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become weirdly competitive at a children’s game? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N222",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to get lost while following Google Maps? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N223",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to make a new friend on the way to the toilet? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N224",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to accidentally start a rumour by repeating something they misunderstood? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N225",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to own a completely inexplicable kitchen gadget? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N226",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to be recognised by a taxi driver from a previous chaotic night? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N227",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to turn up overdressed to a casual event? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N228",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to have a secret talent nobody in the group knows about? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N229",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to spend an hour choosing a film and then fall asleep? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N230",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to win an argument using a fact they made up? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N231",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to have a spreadsheet for something that absolutely does not need one? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N232",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become a local legend in a town they visited once? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N233",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to accidentally send a screenshot to the person in the screenshot? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N234",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to say “I know a shortcut” and make the journey twice as long? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N235",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become a minor internet celebrity? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N236",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to leave a party with someone else’s coat? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N237",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to get emotionally invested in a TV show competition? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N238",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to win a pub quiz through one unbelievably niche answer? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N239",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to start a side hustle and abandon it within a fortnight? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N240",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to bring snacks for a journey that lasts 20 minutes? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N241",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to accidentally join the wrong group chat? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N242",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become a surprisingly strict manager? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N243",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to negotiate a discount in a situation where nobody asked? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N244",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to befriend the family pet before the host? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N245",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to forget why they walked into a room, then blame the room? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N246",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to spend more on accessories than the actual thing? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N247",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to have a dramatic airport story? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N248",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to get competitive about who is least competitive? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N249",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become obsessed with a hobby after watching one video? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N250",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to accidentally reveal the ending of a film? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N251",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to make a terrible pun and laugh hardest at it? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N252",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to befriend a bouncer, bartender or receptionist within five minutes? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N253",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to insist they are “five minutes away” while still at home? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N254",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to have the most chaotic camera roll? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N255",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to win an auction for something they do not need? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N256",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to become a politician for the sole purpose of banning something petty? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N257",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to turn a minor inconvenience into a heroic origin story? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N258",
+"category": "MOST / LEAST LIKELY TO",
+"difficulty": "easy",
+"type": "social",
+"prompt": "Vote simultaneously: Who is most likely to order the same thing every time and still study the menu? Write one name; a short reason is optional.",
+"answer": "Group vote; most votes wins the title. The reason is for entertainment, not scoring.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N259",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a convincing fake explanation for why the word “pilsner” sounds like a surname. The host reads all answers; vote for the most believable.",
+"answer": "Most votes wins; funniest bluff gets a bonus point.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N260",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a completely fake triathlon penalty that sounds official. Everyone writes one; vote for the most plausible.",
+"answer": "Most plausible bluff wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N261",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake fact about a famous beer style. Make it sound like something from a documentary.",
+"answer": "Group votes for the most convincing bluff; reveal the real fact if known.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N262",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a new Olympic sport that would be absolutely disastrous to televise. Give it a name and one rule.",
+"answer": "Best written invention wins by group vote.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N263",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake but plausible excuse for arriving late to a race briefing.",
+"answer": "Group votes for the most believable excuse.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N264",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a premium-sounding name for the cheapest possible pub snack.",
+"answer": "Funniest name wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N265",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake product description for a £900 water bottle. Make it sound genuinely desirable.",
+"answer": "Best sales pitch wins by vote.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N266",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Make up a new cycling metric that sounds scientific. Include what it measures.",
+"answer": "Most convincing invention wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N267",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake historical origin story for why runners pin numbers to their tops.",
+"answer": "Most plausible story wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N268",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a beer style named after someone in this group. Describe its flavour in one sentence.",
+"answer": "Group votes for the best description.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N269",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake warning label for a triathlete’s training diary.",
+"answer": "Funniest warning wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N270",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a new rule for pub quizzes that would cause immediate outrage.",
+"answer": "Best rule wins by vote.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N271",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake review of a hotel that is clearly just a transition area with beds.",
+"answer": "Best review wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N272",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Create a fake technical term for the feeling of seeing a hill halfway through a run.",
+"answer": "Best term wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N273",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake headline about a disastrous amateur triathlon. Keep it just believable enough.",
+"answer": "Group votes for the best headline.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N274",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a completely unnecessary feature for a high-end road bike. Explain why it costs £2,000 extra.",
+"answer": "Most convincing nonsense wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N275",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake tasting note for a drink that is obviously just tap water.",
+"answer": "Best tasting note wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N276",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Make up a new word for someone who gives unsolicited training advice.",
+"answer": "Best word and definition wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N277",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a fake statistic about how much time people spend discussing their Garmin data.",
+"answer": "Most believable statistic wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N278",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake reason why a pub has put a bike rack inside the actual bar.",
+"answer": "Best explanation wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N279",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Create a fake name for a luxury recovery treatment involving only a cold spoon.",
+"answer": "Best name wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N280",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a fake beer festival competition category. What are the judges scoring?",
+"answer": "Most plausible category wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N281",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a one-line fake biography for the world’s least successful endurance coach.",
+"answer": "Funniest bio wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N282",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Invent a fake warning that should appear on the back of a race medal.",
+"answer": "Best warning wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N283",
+"category": "BLUFF & BULLSHIT",
+"difficulty": "medium",
+"type": "bluff",
+"prompt": "Write a fake reason why someone has 14 identical pairs of socks.",
+"answer": "Most convincing reason wins.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N284",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You can remove one thing from the world of amateur endurance sport: compulsory gels, matching kit photos, or people discussing FTP. Which goes, and why?",
+"answer": "Write one choice and defend it in one sentence.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N285",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A pub introduces surge pricing: pints cost more when the football is on. What is the most chaotic consequence?",
+"answer": "Best written prediction wins by vote.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N286",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You must choose one: a free bike that is slightly too small, unlimited race entries but no training time, or perfect fitness but terrible luck.",
+"answer": "Write your choice; majority wins.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N287",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "Your group is stranded at an airport for 12 hours. Who becomes the unofficial leader, and who causes the first problem?",
+"answer": "Write two names; group compares answers.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N288",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A new law requires every pub quiz team to have a team mascot. What object does your team choose?",
+"answer": "Write the object; best answer wins.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N289",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You can have a personal assistant for one task only: packing, cooking, admin, or training plans. Which do you outsource?",
+"answer": "Write one option and reason.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N290",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "The group has to open a restaurant together. What is it called, and what is the one dish on the menu?",
+"answer": "Write a name and dish; vote for the best.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N291",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You are offered a lifetime supply of one: bananas, electrolyte tablets, or pub crisps. Which do you choose?",
+"answer": "Write one choice; majority wins.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N292",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A mysterious benefactor pays for everyone’s next holiday, but the group must travel together. Where are you going?",
+"answer": "Write a destination; best consensus wins.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N293",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "Your phone battery is at 1% and you can save only one app: maps, messages, camera or music. Which survives?",
+"answer": "Write one choice.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N294",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A race organiser replaces the finish-line medal with a random household item. What would be the funniest item to receive?",
+"answer": "Write one item; vote for the best.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N295",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You must swap jobs with one person in the group for a week. Who do you pick, and what goes wrong first?",
+"answer": "Write a name and prediction.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N296",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You can delete one minor inconvenience forever: slow walkers, tangled headphones, printer problems or group-chat polls. Which disappears?",
+"answer": "Write one choice.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N297",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "Your group is making a documentary. What is the title, and who gets the least flattering edit?",
+"answer": "Write a title and a name.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N298",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A new pub rule bans one phrase forever. Which phrase would improve everyone’s life if it disappeared?",
+"answer": "Write the phrase; funniest answer wins.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N299",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You can instantly master one skill: perfect parallel parking, speaking a new language, cooking restaurant-quality food or fixing bikes. Which?",
+"answer": "Write one choice.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N300",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You are given a free billboard for one day. What message do you put on it?",
+"answer": "Write the exact message; group votes.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N301",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "The group must choose one person to negotiate with aliens. Who is sent, and what is their opening line?",
+"answer": "Write a name and opening line.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N302",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "You can add one extra day to every weekend, but it must be Monday, Wednesday or Friday. Which day do you choose?",
+"answer": "Write one day.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N303",
+"category": "RACE DAY",
+"difficulty": "easy",
+"type": "scenario",
+"prompt": "A restaurant offers a mystery meal at half price. What ingredient would make you refuse to eat it?",
+"answer": "Write one ingredient.",
+"points": 1,
+"level": 2
+},
+{
+"id": "N304",
+"category": "SECRET MISSIONS",
+"difficulty": "medium",
+"type": "mission",
+"prompt": "SECRET MISSION ROUND. One player has a hidden task. Everyone answers: Write one sentence about your worst race-day or pub mistake.",
+"answer": "The secret mission was: the word “banana”. Vote ✓ only if the answer included it naturally.",
+"points": 2,
+"secret": "Hide this in your answer without it looking forced: the word “banana”",
+"level": 3
+},
+{
+"id": "N305",
+"category": "SECRET MISSIONS",
+"difficulty": "medium",
+"type": "mission",
+"prompt": "SECRET MISSION ROUND. One player has a hidden task. Everyone answers: Describe your ideal post-race meal in one sentence.",
+"answer": "The secret mission was: the word “literally”. Vote ✓ only if the answer included it naturally.",
+"points": 2,
+"secret": "Hide this in your answer without it looking forced: the word “literally”",
+"level": 3
+},
+{
+"id": "N306",
+"category": "SECRET MISSIONS",
+"difficulty": "medium",
+"type": "mission",
+"prompt": "SECRET MISSION ROUND. One player has a hidden task. Everyone answers: Give your best excuse for finishing last, in one sentence.",
+"answer": "The secret mission was: a country starting with B. Vote ✓ only if the answer included it naturally.",
+"points": 2,
+"secret": "Hide this in your answer without it looking forced: a country starting with B",
+"level": 3
+},
+{
+"id": "N307",
+"category": "SECRET MISSIONS",
+"difficulty": "medium",
+"type": "mission",
+"prompt": "SECRET MISSION ROUND. One player has a hidden task. Everyone answers: Write what you would shout at a stranger in a marathon, in one sentence.",
+"answer": "The secret mission was: the number 42. Vote ✓ only if the answer included it naturally.",
+"points": 2,
+"secret": "Hide this in your answer without it looking forced: the number 42",
+"level": 3
+},
+{
+"id": "N308",
+"category": "SECRET MISSIONS",
+"difficulty": "medium",
+"type": "mission",
+"prompt": "SECRET MISSION ROUND. One player has a hidden task. Everyone answers: Pitch a new beer name and flavour in one sentence.",
+"answer": "The secret mission was: a colour. Vote ✓ only if the answer included it naturally.",
+"points": 2,
+"secret": "Hide this in your answer without it looking forced: a colour",
+"level": 3
+},
+{
+"id": "N344",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many total kilometres are covered in a standard/Olympic triathlon?",
+"answer": "51.5 km (1.5 + 40 + 10).",
+"points": 2,
+"level": 3
+},
+{
+"id": "N345",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many litres of blood does the average adult have?",
+"answer": "Roughly 5 litres; accept 4–6 litres.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N346",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many countries are there in the world, using the common UN member + observer-state count?",
+"answer": "195.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N347",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: in what year was the first modern Olympic Games held?",
+"answer": "1896.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N348",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many minutes are in a week?",
+"answer": "10,080.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N349",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many bones are typically in an adult human body?",
+"answer": "206.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N350",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Write down the combined standard triathlon distance in metres. Closest answer wins.",
+"answer": "51,500 metres.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N351",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Everyone writes a guess: what percentage of a beer is typically water? Closest answer wins.",
+"answer": "About 92% (roughly 90–95%).",
+"points": 2,
+"level": 3
+},
+{
+"id": "N352",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many grams of sugar are in a typical 330 ml can of regular cola?",
+"answer": "About 35 g; accept 33–36 g.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N353",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many kilometres is a marathon?",
+"answer": "42.195 km.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N354",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Everyone writes a number: how many seconds are in one day? Closest answer wins.",
+"answer": "86,400.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N355",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many players are on court for one volleyball team?",
+"answer": "Six.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N356",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many events are in a standard decathlon?",
+"answer": "Ten.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N357",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many pints are in a UK gallon?",
+"answer": "Eight imperial pints.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N358",
+"category": "PUB QUIZ PANIC",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: how many teeth does a typical adult have, including wisdom teeth?",
+"answer": "32.",
+"points": 2,
+"level": 3
+},
+{
+"id": "N359",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "FINAL WAGER: Write a number from 0 to 5 before seeing the next trivia question. Correct answer earns that many bonus points; wrong answer loses them.",
+"answer": "Host records wagers before revealing the question.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N360",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "STEAL THE LEAD: Write the name of the player you think will finish first. If they do, take 3 points from second place.",
+"answer": "Host checks final standings.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N361",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE BIG CALL: Everyone writes who they think will finish last. Correct prediction earns 2 points.",
+"answer": "Reveal all predictions at the podium.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N362",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "SUDDEN DEATH: Closest answer to the next numerical question wins 3 points. No points for second place.",
+"answer": "Host applies after reveal.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N363",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "DOUBLE DOWN: Choose one category and write it down. Your next correct answer in that category is worth double.",
+"answer": "Host tracks the category choice.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N364",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "FINAL SPRINT: Everyone writes an answer to the next question at the same time. First correct answer submitted earns 3 points; other correct answers earn 1.",
+"answer": "Host checks answer order.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N365",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE UNDERDOG BET: If you are not in first place, wager up to 2 points on your next answer.",
+"answer": "Correct: gain wager; wrong: lose wager.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N366",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "PODIUM PREDICTION: Write the top three in finishing order. One point for each name in the correct position.",
+"answer": "Score after final standings.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N367",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "ONE LAST BLUFF: Write a fake answer to the final trivia question. If another player believes it, gain 2 points.",
+"answer": "Host reveals correct answer and checks who was fooled.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N368",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "POINTS AUCTION: Everyone secretly writes how many points they are willing to risk for the right to answer first. Highest bid pays the bid and gets first answer.",
+"answer": "Host reveals bids simultaneously; tie goes to lower score.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N369",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE CLEAN SWEEP: If you answer the next two questions correctly, gain 3 bonus points.",
+"answer": "Host tracks both answers.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N370",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "LAST CALL: Everyone writes one answer to a beer or triathlon question chosen by the host. Correct answers are worth 2; closest wrong answer gets 1.",
+"answer": "Host chooses a factual question and reveals the answer.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N371",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE SPOILER: Write who you think has the highest number of correct trivia answers. If right, gain 2 points.",
+"answer": "Host checks the round history if available; otherwise use group judgement.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N372",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "FINAL SABOTAGE: Choose one player and write their name. If they miss the next question, you gain 2 points.",
+"answer": "Host checks the named player’s answer.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N373",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "ALL OR NOTHING: Write “ALL IN” or “SAFE”. All In earns +3 for a correct answer and -2 for a wrong one; Safe earns +1 for a correct answer and 0 otherwise.",
+"answer": "Host applies after reveal.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N374",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE LAST WORD: Everyone writes one word that sums up this game. The group votes for the best word; winner gets 2 points.",
+"answer": "No speaking required; vote by writing the chosen player’s name.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N375",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "PHOTO FINISH: The player in second place can challenge the leader to a closest-answer tie-breaker for 3 points.",
+"answer": "Host asks one numerical question; closest wins.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N376",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "PODIUM THEFT: Write the name of a player above you on the scoreboard. If you beat them on the next question, take 2 points.",
+"answer": "Host applies if your answer scores higher.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N377",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "FINAL TRIVIA: The host chooses a beer, cider or triathlon question. Everyone answers; correct answers earn 2 points.",
+"answer": "Standard simultaneous answer.",
+"points": 3,
+"level": 5
+},
+{
+"id": "N378",
+"category": "LAST ORDERS",
+"difficulty": "hard",
+"type": "scenario",
+"prompt": "THE LAST SIP: Write the exact score you think the winner will finish on. Closest prediction earns 2 points.",
+"answer": "Reveal at the podium.",
+"points": 3,
+"level": 5
+},
+{
+"id": "X001",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of the Federated States of Micronesia?\nA) Dushanbe\nB) Astana\nC) Naypyidaw\nD) Palikir",
+"answer": "D) Palikir",
+"points": 2,
+"level": 4
+},
+{
+"id": "X002",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Palau?\nA) Yamoussoukro\nB) Majuro\nC) Ngerulmud\nD) Lilongwe",
+"answer": "C) Ngerulmud",
+"points": 2,
+"level": 4
+},
+{
+"id": "X003",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of the Marshall Islands?\nA) Ulaanbaatar\nB) Ngerulmud\nC) Majuro\nD) Gitega",
+"answer": "C) Majuro",
+"points": 2,
+"level": 4
+},
+{
+"id": "X004",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Tuvalu?\nA) Paramaribo\nB) Ngerulmud\nC) Thimphu\nD) Funafuti",
+"answer": "D) Funafuti",
+"points": 2,
+"level": 4
+},
+{
+"id": "X005",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Bhutan?\nA) Thimphu\nB) Bandar Seri Begawan\nC) Palikir\nD) Ngerulmud",
+"answer": "A) Thimphu",
+"points": 2,
+"level": 4
+},
+{
+"id": "X006",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Kazakhstan?\nA) Thimphu\nB) Astana\nC) Apia\nD) Funafuti",
+"answer": "B) Astana",
+"points": 2,
+"level": 4
+},
+{
+"id": "X007",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Burkina Faso?\nA) Funafuti\nB) Astana\nC) Naypyidaw\nD) Ouagadougou",
+"answer": "D) Ouagadougou",
+"points": 2,
+"level": 4
+},
+{
+"id": "X008",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Myanmar?\nA) Naypyidaw\nB) Ouagadougou\nC) Ngerulmud\nD) Bandar Seri Begawan",
+"answer": "A) Naypyidaw",
+"points": 2,
+"level": 4
+},
+{
+"id": "X009",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Brunei?\nA) Thimphu\nB) Lilongwe\nC) Bandar Seri Begawan\nD) Yamoussoukro",
+"answer": "C) Bandar Seri Begawan",
+"points": 2,
+"level": 4
+},
+{
+"id": "X010",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Vanuatu?\nA) Port Vila\nB) Apia\nC) Majuro\nD) Bandar Seri Begawan",
+"answer": "A) Port Vila",
+"points": 2,
+"level": 4
+},
+{
+"id": "X011",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Samoa?\nA) Majuro\nB) Port Vila\nC) Apia\nD) Ngerulmud",
+"answer": "C) Apia",
+"points": 2,
+"level": 4
+},
+{
+"id": "X012",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Tajikistan?\nA) Thimphu\nB) Ouagadougou\nC) Paramaribo\nD) Dushanbe",
+"answer": "D) Dushanbe",
+"points": 2,
+"level": 4
+},
+{
+"id": "X013",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Malawi?\nA) Lilongwe\nB) Apia\nC) Dushanbe\nD) Ulaanbaatar",
+"answer": "A) Lilongwe",
+"points": 2,
+"level": 4
+},
+{
+"id": "X014",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Eritrea?\nA) Gitega\nB) Majuro\nC) Yamoussoukro\nD) Asmara",
+"answer": "D) Asmara",
+"points": 2,
+"level": 4
+},
+{
+"id": "X015",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Burundi?\nA) Gitega\nB) Majuro\nC) Dushanbe\nD) Ngerulmud",
+"answer": "A) Gitega",
+"points": 2,
+"level": 4
+},
+{
+"id": "X016",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Côte d’Ivoire?\nA) Gitega\nB) Port Vila\nC) Yamoussoukro\nD) Lilongwe",
+"answer": "C) Yamoussoukro",
+"points": 2,
+"level": 4
+},
+{
+"id": "X017",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Suriname?\nA) Astana\nB) Port Vila\nC) Dushanbe\nD) Paramaribo",
+"answer": "D) Paramaribo",
+"points": 2,
+"level": 4
+},
+{
+"id": "X018",
+"category": "GEOGRAPHY",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "What is the capital of Mongolia?\nA) Ulaanbaatar\nB) Port Vila\nC) Majuro\nD) Ouagadougou",
+"answer": "A) Ulaanbaatar",
+"points": 2,
+"level": 4
+},
+{
+"id": "X019",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which river is the longest in Europe?\nA) Danube\nB) Rhine\nC) Volga\nD) Dnieper",
+"answer": "C) Volga",
+"points": 2,
+"level": 2
+},
+{
+"id": "X020",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which lake is the deepest in the world?\nA) Lake Baikal\nB) Lake Tanganyika\nC) Lake Superior\nD) Lake Victoria",
+"answer": "A) Lake Baikal",
+"points": 2,
+"level": 2
+},
+{
+"id": "X021",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which country has the most time zones when overseas territories count?\nA) France\nB) United States\nC) United Kingdom\nD) Russia",
+"answer": "A) France",
+"points": 2,
+"level": 2
+},
+{
+"id": "X022",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "What is the highest mountain in South America?\nA) Aconcagua\nB) Huascarán\nC) Chimborazo\nD) Cotopaxi",
+"answer": "A) Aconcagua",
+"points": 2,
+"level": 2
+},
+{
+"id": "X023",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which sea has no coastline?",
+"answer": "The Sargasso Sea",
+"points": 2,
+"level": 3
+},
+{
+"id": "X024",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Where is the lowest point of land on Earth?",
+"answer": "The shore of the Dead Sea",
+"points": 2,
+"level": 3
+},
+{
+"id": "X025",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "How many countries share a border with Switzerland?\nA) Six\nB) Four\nC) Five\nD) Three",
+"answer": "C) Five",
+"points": 2,
+"level": 2
+},
+{
+"id": "X026",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which country has more pyramids than Egypt?",
+"answer": "Sudan",
+"points": 2,
+"level": 3
+},
+{
+"id": "X027",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Through how many capital cities does the Danube flow?\nA) Five\nB) Three\nC) Four\nD) Two",
+"answer": "C) Four",
+"points": 2,
+"level": 2
+},
+{
+"id": "X028",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which country touches both the Caspian Sea and the Persian Gulf?\nA) Turkey\nB) Azerbaijan\nC) Iran\nD) Iraq",
+"answer": "C) Iran",
+"points": 2,
+"level": 2
+},
+{
+"id": "X029",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which is the largest country in Africa by area?\nA) Algeria\nB) DR Congo\nC) Libya\nD) Sudan",
+"answer": "A) Algeria",
+"points": 2,
+"level": 2
+},
+{
+"id": "X030",
+"category": "GEOGRAPHY",
+"difficulty": "medium",
+"type": "trivia",
+"prompt": "Which is the smallest ocean?",
+"answer": "The Arctic Ocean",
+"points": 2,
+"level": 3
+},
+{
+"id": "X031",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Who won the 2024 Olympic men’s triathlon in Paris?\nA) Kristian Blummenfelt\nB) Hayden Wilde\nC) Léo Bergère\nD) Alex Yee",
+"answer": "D) Alex Yee",
+"points": 2,
+"level": 5
+},
+{
+"id": "X032",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which nation does Flora Duffy represent?\nA) Bermuda\nB) Barbados\nC) Jamaica\nD) Bahamas",
+"answer": "A) Bermuda",
+"points": 2,
+"level": 5
+},
+{
+"id": "X033",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Who set an Ironman-distance world best of 7:21:12 in Cozumel in 2023?\nA) Patrick Lange\nB) Kristian Blummenfelt\nC) Sam Laidlow\nD) Jan Frodeno",
+"answer": "B) Kristian Blummenfelt",
+"points": 2,
+"level": 5
+},
+{
+"id": "X034",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which German won Olympic gold in 2008, then three Ironman World titles?\nA) Jan Frodeno\nB) Patrick Lange\nC) Sebastian Kienle\nD) Andreas Raelert",
+"answer": "A) Jan Frodeno",
+"points": 2,
+"level": 5
+},
+{
+"id": "X035",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Daniela Ryf won Kona in 2015 to 2018 and 2021. How many titles is that?\nA) Five\nB) Four\nC) Three\nD) Seven",
+"answer": "A) Five",
+"points": 2,
+"level": 5
+},
+{
+"id": "X036",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Who stayed undefeated across all 13 of her Ironman races?\nA) Daniela Ryf\nB) Mirinda Carfrae\nC) Paula Newby-Fraser\nD) Chrissie Wellington",
+"answer": "D) Chrissie Wellington",
+"points": 2,
+"level": 5
+},
+{
+"id": "X037",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Who won the Ironman World Championship in Hawaii a record eight times?\nA) Chrissie Wellington\nB) Natascha Badmann\nC) Erin Baker\nD) Paula Newby-Fraser",
+"answer": "D) Paula Newby-Fraser",
+"points": 2,
+"level": 5
+},
+{
+"id": "X038",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Who won the first men’s Olympic triathlon, Sydney 2000?\nA) Hamish Carter\nB) Simon Whitfield\nC) Bevan Docherty\nD) Stephan Vuckovic",
+"answer": "B) Simon Whitfield",
+"points": 2,
+"level": 5
+},
+{
+"id": "X039",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which American won Olympic triathlon gold at Rio 2016?\nA) Katie Zaferes\nB) Taylor Knibb\nC) Sarah True\nD) Gwen Jorgensen",
+"answer": "D) Gwen Jorgensen",
+"points": 2,
+"level": 5
+},
+{
+"id": "X040",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which American won the women’s Kona title in 2022?\nA) Kat Matthews\nB) Taylor Knibb\nC) Gwen Jorgensen\nD) Chelsea Sodaro",
+"answer": "D) Chelsea Sodaro",
+"points": 2,
+"level": 5
+},
+{
+"id": "X041",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which Spaniard won five ITU world titles and Olympic silver in 2012?\nA) Fernando Alarza\nB) Iván Raña\nC) Mario Mola\nD) Javier Gómez Noya",
+"answer": "D) Javier Gómez Noya",
+"points": 2,
+"level": 5
+},
+{
+"id": "X042",
+"category": "ATHLETES",
+"difficulty": "hard",
+"type": "multiple_choice",
+"prompt": "Which country does Cassandre Beaugrand, Paris 2024 gold medallist, represent?\nA) Great Britain\nB) Switzerland\nC) Germany\nD) France",
+"answer": "D) France",
+"points": 2,
+"level": 5
+},
+{
+"id": "X043",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: AB InBev’s reported 2025 revenue, in billion US dollars?",
+"answer": "59.3 billion USD",
+"points": 3,
+"level": 4
+},
+{
+"id": "X044",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: AB InBev’s total 2025 volume, in millions of hectolitres?",
+"answer": "561.1 million hl",
+"points": 3,
+"level": 4
+},
+{
+"id": "X045",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: How many of those millions of hectolitres were beer in 2025?",
+"answer": "484.2 million hl",
+"points": 3,
+"level": 4
+},
+{
+"id": "X046",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: How many billion-dollar-revenue beer brands does AB InBev own?",
+"answer": "20",
+"points": 3,
+"level": 4
+},
+{
+"id": "X047",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: The total 2025 dividend per share, in euros?",
+"answer": "1.15 euros",
+"points": 3,
+"level": 4
+},
+{
+"id": "X048",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: What percentage of AB InBev’s 2025 revenue came from Beyond Beer?",
+"answer": "3%",
+"points": 3,
+"level": 4
+},
+{
+"id": "X049",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: How many of the world’s 10 most valuable beer brands does AB InBev hold?",
+"answer": "8",
+"points": 3,
+"level": 4
+},
+{
+"id": "X050",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: AB InBev’s 2025 free cash flow, in billion US dollars?",
+"answer": "11.3 billion USD",
+"points": 3,
+"level": 4
+},
+{
+"id": "X051",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "challenge",
+"prompt": "Closest answer wins: Roughly how many billion UK pints are in AB InBev’s 561.1 million hl?",
+"answer": "About 99 billion UK pints",
+"points": 3,
+"level": 4
+},
+{
+"id": "X052",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which two beer brands are rated #1 and #2 most valuable in the world (Kantar BrandZ)?\nA) Corona and Budweiser\nB) Bud Light and Heineken\nC) Stella Artois and Corona\nD) Heineken and Guinness",
+"answer": "A) Corona and Budweiser",
+"points": 2,
+"level": 3
+},
+{
+"id": "X053",
+"category": "AB INBEV NUMBERS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Which AB InBev portfolio grew revenue by 34% in 2025?\nA) No-alcohol beer\nB) Seltzers\nC) Glassware\nD) Draught beer",
+"answer": "A) No-alcohol beer",
+"points": 2,
+"level": 3
+},
+{
+"id": "X054",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Mont Blanc is 4,806 m high. Is Mount Kilimanjaro higher or lower?\nA) Higher\nB) Lower",
+"answer": "A) Higher",
+"points": 2,
+"level": 1
+},
+{
+"id": "X055",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "The Olympic-distance bike leg is 40 km. Is the bike leg of a 70.3 longer or shorter?\nA) Longer\nB) Shorter",
+"answer": "A) Longer",
+"points": 2,
+"level": 1
+},
+{
+"id": "X056",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Lake Superior’s deepest point is about 406 m. Is Lake Baikal deeper or shallower?\nA) Deeper\nB) Shallower",
+"answer": "A) Deeper",
+"points": 2,
+"level": 1
+},
+{
+"id": "X057",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "A US pint is 473 ml. Is a UK pint bigger or smaller?\nA) Smaller\nB) Bigger",
+"answer": "B) Bigger",
+"points": 2,
+"level": 1
+},
+{
+"id": "X058",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "The Rhine is about 1,230 km long. Is the Danube longer or shorter?\nA) Shorter\nB) Longer",
+"answer": "B) Longer",
+"points": 2,
+"level": 1
+},
+{
+"id": "X059",
+"category": "HIGHER OR LOWER",
+"difficulty": "easy",
+"type": "multiple_choice",
+"prompt": "Mount Everest is 8,849 m high. Is K2 higher or lower?\nA) Lower\nB) Higher",
+"answer": "A) Lower",
+"points": 2,
+"level": 1
+},
+{
+"id": "X060",
+"category": "TWO TRUTHS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Two truths and a lie. Which is the LIE?\nA) Triathlon debuted at the Sydney 2000 Olympics\nB) The first Ironman was held in Hawaii\nC) The first modern triathlon was held in London in 1974",
+"answer": "C) The first modern triathlon was held in London in 1974",
+"points": 2,
+"level": 2
+},
+{
+"id": "X061",
+"category": "TWO TRUTHS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Two truths and a lie. Which is the LIE?\nA) Budweiser was introduced in 1876\nB) AB InBev is headquartered in Leuven\nC) Corona was first brewed in Spain",
+"answer": "C) Corona was first brewed in Spain",
+"points": 2,
+"level": 2
+},
+{
+"id": "X062",
+"category": "TWO TRUTHS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Two truths and a lie. Which is the LIE?\nA) Astana is the capital of Kazakhstan\nB) Port Vila is the capital of Vanuatu\nC) Kathmandu is the capital of Bhutan",
+"answer": "C) Kathmandu is the capital of Bhutan",
+"points": 2,
+"level": 2
+},
+{
+"id": "X063",
+"category": "TWO TRUTHS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Two truths and a lie. Which is the LIE?\nA) The Olympic triathlon swim is 1.5 km\nB) The Olympic triathlon bike leg is 40 km\nC) The Olympic triathlon run is 15 km",
+"answer": "C) The Olympic triathlon run is 15 km",
+"points": 2,
+"level": 2
+},
+{
+"id": "X064",
+"category": "TWO TRUTHS",
+"difficulty": "medium",
+"type": "multiple_choice",
+"prompt": "Two truths and a lie. Which is the LIE?\nA) Barley is malted for beer\nB) Lager ferments warmer than ale\nC) Hops add bitterness",
+"answer": "B) Lager ferments warmer than ale",
+"points": 2,
+"level": 2
+},
+{
+"id": "W01",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "HAPPY HOUR: The next card is worth DOUBLE points for everyone.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "double",
+"phase": null,
+"level": 1
+},
+{
+"id": "W02",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "MECHANICAL FAILURE: The current leader loses 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "lead-1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W03",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "TAILWIND: The player in last place gains 2 points.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "last+2",
+"phase": null,
+"level": 1
+},
+{
+"id": "W04",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "BUNCH SPRINT: Everyone within 2 points of the leader gains 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "bunch",
+"phase": null,
+"level": 1
+},
+{
+"id": "W05",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "THE HOUSE WINS: The leader loses 1 point and the last-place player gains 1.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "house",
+"phase": null,
+"level": 1
+},
+{
+"id": "W06",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "AID STATION: Everyone gains 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "all+1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W07",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "LUCKY DIP: One random player gains 2 points.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "rand+2",
+"phase": null,
+"level": 1
+},
+{
+"id": "W08",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "PUNCTURE: One random player loses 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "rand-1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W09",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "SWAP BIKES: The highest and lowest scores swap places.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "swap",
+"phase": null,
+"level": 1
+},
+{
+"id": "W10",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "ROBIN HOOD: The leader loses 2 points and the last-place player gains 2.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "robin",
+"phase": null,
+"level": 1
+},
+{
+"id": "W11",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "TAX BREAK: Everyone on 0 points gains 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "zeros+1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W12",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "PODIUM BONUS: The top 3 players gain 1 point each.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "top3+1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W13",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "SECOND WIND: Everyone below the average score gains 1 point.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "avg+1",
+"phase": null,
+"level": 1
+},
+{
+"id": "W14",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "SPRINT PRIZE: The next card is worth DOUBLE points for everyone.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "double",
+"phase": null,
+"level": 1
+},
+{
+"id": "W15",
+"category": "WILDCARDS & RANDOM EVENTS",
+"difficulty": "easy",
+"type": "wildcard",
+"prompt": "WRONG TURN: One random player loses 2 points.",
+"answer": "Applied automatically.",
+"points": 0,
+"effect": "rand-2",
+"phase": null,
+"level": 1
 }
-function App(){
- const [screen,S]=useState('home'),[name,N]=useState(''),[code,C]=useState(()=>(new URLSearchParams(location.search).get('room')||'').toUpperCase().slice(0,6)),[avatarId,AV]=useState('al-brownlee'),[room,R]=useState(null),[me,M]=useState(null),[players,P]=useState([]),[answers,A]=useState([]),[msg,Q]=useState(''),[answer,T]=useState(''),[difficulty,D]=useState('mixed'),[now,setNow]=useState(Date.now()),[rounds,setRounds]=useState(30),[votes,setVotes]=useState([]),scoring=useRef(0);
- const sorted=useMemo(()=>[...players].sort((a,b)=>a.player_order-b.player_order),[players]),card=room?.current_card,host=!!me?.is_host;const secs=room?.settings?.round_started?Math.max(0,45-Math.floor((now-room.settings.round_started)/1000)):45;const Z=()=>{};
- const reveal=!!(room?.settings?.revealed_round===room?.round_number);
- const mode=!card?null:card.type==='multiple_choice'?'mc':card.type==='social'?'pick':card.type==='bluff'?'best':card.type==='wildcard'?'event':card.type==='mission'?'mission':card.type==='challenge'&&/closest/i.test(card.prompt)?'closest':card.type==='scenario'?'good':'fact';
- const needsVotes=['fact','good','best','mission'].includes(mode),rn=room?.round_number,ans=answers.filter(a=>a.round_number===rn),rv=votes.filter(v=>v.round_number===rn),scored=room?.settings?.scored_round===rn;
- const lv=card?.level>=4?3:card?.level<=2?1:2;const holder=sorted[(room?.current_turn_index||0)%Math.max(sorted.length,1)];
- const need=p=>mode==='mission'?(p.id!==holder?.id&&ans.some(a=>a.player_id===holder?.id)?1:0):mode==='best'?(ans.some(a=>a.player_id!==p.id)?1:0):ans.filter(a=>a.player_id!==p.id).length;
- const allVoted=players.length>0&&players.every(p=>rv.filter(v=>v.voter_id===p.id).length>=need(p));
- const mine=tid=>rv.find(v=>v.voter_id===me?.id&&(mode==='best'||v.target_id===tid));
- async function vote(tid,verdict){const ex=mode==='best'?rv.find(v=>v.voter_id===me.id):mine(tid);const q=ex?db.from('game_votes').update({target_id:tid,verdict}).eq('id',ex.id):db.from('game_votes').insert({room_id:room.id,round_number:rn,voter_id:me.id,target_id:tid,verdict});const {data,error}=await q.select().single();if(error)return Q('Vote failed: '+error.message);setVotes(vs=>[...vs.filter(x=>x.id!==data.id),data])}
- function tally(){const pts={},add=(id,x)=>{pts[id]=(pts[id]||0)+x},cnt={};if(mode==='event'){const sc=sorted.map(p=>({id:p.id,s:p.score||0})),mx=Math.max(0,...sc.map(x=>x.s)),mn=Math.min(...sc.map(x=>x.s)),av=sc.reduce((t,x)=>t+x.s,0)/sc.length,e=card.effect,pick=()=>sc[Math.floor(Math.random()*sc.length)].id,lead=sc.filter(x=>x.s===mx&&mx>0),last=sc.filter(x=>x.s===mn);
-  if(e==='lead-1')lead.forEach(x=>add(x.id,-1));else if(e==='last+2')last.forEach(x=>add(x.id,2));else if(e==='bunch')sc.filter(x=>mx-x.s<=2).forEach(x=>add(x.id,1));else if(e==='house'){lead.forEach(x=>add(x.id,-1));last.forEach(x=>add(x.id,1))}else if(e==='all+1')sc.forEach(x=>add(x.id,1));else if(e==='rand+2')add(pick(),2);else if(e==='rand-1')add(pick(),-1);else if(e==='rand-2')add(pick(),-2);else if(e==='swap'&&mx>mn){add(sc.find(x=>x.s===mx).id,mn-mx);add(sc.find(x=>x.s===mn).id,mx-mn)}else if(e==='robin'){lead.forEach(x=>add(x.id,-2));last.forEach(x=>add(x.id,2))}else if(e==='zeros+1')sc.filter(x=>x.s===0).forEach(x=>add(x.id,1));else if(e==='top3+1')[...sc].sort((p,q)=>q.s-p.s).slice(0,3).forEach(x=>add(x.id,1));else if(e==='avg+1')sc.filter(x=>x.s<av).forEach(x=>add(x.id,1));
-  return pts}
-  
-  if(mode==='mc')ans.forEach(a=>{if(a.answer_text.trim().toUpperCase().charAt(0)===card.answer.charAt(0))add(a.player_id,lv)});
-  else if(mode==='pick'){ans.forEach(a=>{cnt[a.answer_text]=(cnt[a.answer_text]||0)+1});const top=Math.max(0,...Object.values(cnt));sorted.forEach(p=>{if(top&&cnt[p.display_name]===top)add(p.id,1)})}
-  else if(mode==='best'){rv.forEach(v=>{cnt[v.target_id]=(cnt[v.target_id]||0)+1});const top=Math.max(0,...Object.values(cnt));Object.keys(cnt).forEach(id=>{if(cnt[id]===top)add(id,card.points)})}
-  else if(mode==='closest'){const W='zero one two three four five six seven eight nine ten eleven twelve'.split(' '),num=t=>{const w=W.indexOf(String(t).trim().toLowerCase().split(/\W/)[0]);if(w>=0)return w;const m=String(t).replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):NaN},tv=num(card.answer),r=ans.map(a=>({id:a.player_id,d:Math.abs(num(a.answer_text)-tv)})).filter(x=>!isNaN(x.d)).sort((x,y)=>x.d-y.d);r.forEach(x=>{const f=r.findIndex(y=>y.d===x.d);if(f<3)add(x.id,3-f)})}
-  else if(needsVotes)ans.forEach(a=>{if(mode==='mission'&&a.player_id!==holder?.id)return;const y=rv.filter(v=>v.target_id===a.player_id&&v.verdict).length,n=rv.filter(v=>v.target_id===a.player_id&&!v.verdict).length;if(y>n)add(a.player_id,mode==='fact'?lv:mode==='mission'?card.points:1)});
-  return pts}
- async function applyScore(){if(!host||scoring.current===rn)return;scoring.current=rn;const pts=tally();if(mode!=='event'&&(card.phase==='FINAL SPRINT'||room.settings?.double_for===rn))Object.keys(pts).forEach(k=>{pts[k]*=2});await Promise.all(Object.entries(pts).map(([id,x])=>{const p=players.find(q=>q.id===id);return p?db.from('game_players').update({score:Math.max(0,(p.score||0)+x)}).eq('id',id):null}));const {data,error}=await db.from('game_rooms').update({settings:{...(room.settings||{}),scored_round:rn,results:pts,...(card.effect==='double'?{double_for:rn+1}:{})}}).eq('id',room.id).select().single();if(error)return Q(error.message);R(data);await load(room.id)}
-
- async function load(id){if(!db||!id)return;const [p,a,v]=await Promise.all([db.from('game_players').select('*').eq('room_id',id).order('player_order'),db.from('game_answers').select('*').eq('room_id',id),db.from('game_votes').select('*').eq('room_id',id)]);if(!p.error)P(p.data||[]);if(!a.error)A(a.data||[]);if(!v.error)setVotes(v.data||[])}
- async function syncRoom(id){if(!db||!id)return;const {data,error}=await db.from('game_rooms').select('*').eq('id',id).maybeSingle();if(!error&&data){R(data);S(data.status==='playing'?'game':data.status==='finished'?'finished':'lobby')}}
- useEffect(()=>{if(!room?.id||!db)return;let alive=true;const id=room.id;const refresh=()=>{if(alive){syncRoom(id);load(id)}};const ch=db.channel('room-live-'+id).on('postgres_changes',{event:'*',schema:'public',table:'game_rooms',filter:`id=eq.${id}`},e=>{if(e.new&&alive){R(e.new);S(e.new.status==='playing'?'game':e.new.status==='finished'?'finished':'lobby')}}).on('postgres_changes',{event:'*',schema:'public',table:'game_players',filter:`room_id=eq.${id}`},()=>load(id)).on('postgres_changes',{event:'*',schema:'public',table:'game_answers',filter:`room_id=eq.${id}`},()=>load(id)).subscribe();refresh();const poll=setInterval(refresh,1800);return()=>{alive=false;clearInterval(poll);db.removeChannel(ch)}},[room?.id]);
- useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),500);return()=>clearInterval(t)},[]);
- useEffect(()=>{Q('')},[room?.round_number]);
- useEffect(()=>{if(!db)return;let s;try{s=JSON.parse(localStorage.getItem('fppd'))}catch(e){}if(!s)return;(async()=>{const [a,b]=await Promise.all([db.from('game_players').select('*').eq('id',s.p).maybeSingle(),db.from('game_rooms').select('*').eq('id',s.r).maybeSingle()]);if(a.data&&b.data){M(a.data);R(b.data);S(b.data.status==='playing'?'game':b.data.status==='finished'?'finished':'lobby')}else try{localStorage.removeItem('fppd')}catch(e){}})()},[]);
- // The host writes a shared reveal flag once all players have submitted. Every client reads it from the room row.
- useEffect(()=>{if(!host||!room||room.status!=='playing'||!players.length||reveal)return;const roundAnswers=answers.filter(a=>a.round_number===room.round_number);if(roundAnswers.length>=players.length||secs===0||card?.type==='wildcard')revealAnswers()},[answers,players,room?.round_number,room?.status,host,reveal,secs]);
- useEffect(()=>{if(host&&room?.status==='playing'&&reveal&&!scored&&mode!=='manual'&&(!needsVotes||allVoted))applyScore()},[reveal,scored,allVoted,mode,rn,host,votes.length]);
- async function create(){if(!name.trim())return Q('Enter your name.');let r,error;for(let n=0;n<4;n++){({data:r,error}=await db.from('game_rooms').insert({room_code:codegen()}).select().single());if(!error)break}if(error)return Q(error.message);const {data:p,error:e}=await db.from('game_players').insert({room_id:r.id,display_name:name.trim(),avatar_id:avatarId,player_order:0,is_host:true}).select().single();if(e)return Q(e.message);const {data:updated}=await db.from('game_rooms').update({host_player_id:p.id}).eq('id',r.id).select().single();R(updated||{...r,host_player_id:p.id});M(p);remember(r,p);S('lobby')}
- async function join(){if(!name.trim()||!code.trim())return Q('Enter your name and room code.');const {data:r}=await db.from('game_rooms').select('*').eq('room_code',code.toUpperCase()).maybeSingle();if(!r)return Q('Room not found. Check the code.');if(r.status!=='lobby')return Q('That game has already started.');let p,error;for(let n=0;n<4;n++){const {data:ex}=await db.from('game_players').select('player_order').eq('room_id',r.id);if((ex||[]).length>=8)return Q('Room is full (8 players maximum).');const o=ex&&ex.length?Math.max(...ex.map(x=>x.player_order))+1:0;({data:p,error}=await db.from('game_players').insert({room_id:r.id,display_name:name.trim(),avatar_id:avatarId,player_order:o}).select().single());if(!error)break}if(error)return Q(error.message);R(r);M(p);remember(r,p);S('lobby')}
- async function start(){const deck=buildRaceDeck(cards,difficulty,rounds);const settings={...(room.settings||{}),deck:deck.map(c=>c.id),phases:deck.map(c=>c.phase),revealed_round:null,round_started:Date.now()};const {data,error}=await db.from('game_rooms').update({status:'playing',current_card:deck[0],round_number:1,current_turn_index:0,settings}).eq('id',room.id).select().single();if(error)return Q(error.message);R(data);S('game');T('');await load(room.id)}
- async function submit(){if(!answer.trim())return Q('Write an answer first.');const {error}=await db.from('game_answers').upsert({room_id:room.id,round_number:room.round_number,player_id:me.id,answer_text:answer.trim()},{onConflict:'room_id,round_number,player_id'});if(error)return Q(error.message);T('');Q('Answer locked in. Wait for the group reveal.')}
- async function revealAnswers(){if(!room||!host)return;const settings={...(room.settings||{}),revealed_round:room.round_number};const {data,error}=await db.from('game_rooms').update({settings}).eq('id',room.id).select().single();if(error)return Q(error.message);R(data)}
- async function next(){const ids=room.settings?.deck||[],n=room.round_number;if(n>=ids.length){const {data}=await db.from('game_rooms').update({status:'finished'}).eq('id',room.id).select().single();if(data)R(data);S('finished');return}const found=cards.find(x=>x.id===ids[n]);const c={...found,phase:room.settings?.phases?.[n]||'RACE'};const settings={...(room.settings||{}),revealed_round:null,round_started:Date.now()};const {data,error}=await db.from('game_rooms').update({current_card:c,round_number:n+1,current_turn_index:(room.current_turn_index+1)%Math.max(players.length,1),settings}).eq('id',room.id).select().single();if(error)return Q(error.message);R(data);T('');Z(45);await load(room.id)}
- async function score(p,pts){const {error}=await db.from('game_players').update({score:(p.score||0)+pts}).eq('id',p.id);if(error)return Q(error.message);await load(room.id)}
- async function finish(){const {data,error}=await db.from('game_rooms').update({status:'finished'}).eq('id',room.id).select().single();if(error)return Q(error.message);R(data);S('finished')}
- const submitted=answers.filter(a=>a.round_number===room?.round_number);
- if(!db)return <main className="wrap"><header><small>THE ENDURANCE PARTY GAME</small><h1>FUEL, PACE <i>&</i><br/>POOR DECISIONS</h1></header><article><h2>DATABASE CONNECTION NEEDED</h2><p>Add the Supabase Project URL and Publishable key in Vercel → Settings → Environment Variables, then redeploy.</p></article></main>;
- return <main className="wrap"><nav><b>FP<span>&</span>PD</b><small>THE ENDURANCE PARTY GAME</small><label>{cards.length} CARDS</label></nav>{msg&&<aside onClick={()=>Q('')}>{msg} ×</aside>}
- {screen==='home'&&<article className="hero"><small>SWIM. BIKE. RUN. REGRET.</small><h1>FUEL, PACE <i>&</i><br/>POOR DECISIONS</h1><p>A triathlon party game for people who think a rest day is a personality flaw.</p><label>Your name<input value={name} onChange={e=>N(e.target.value)} placeholder="Your name" maxLength="24"/></label><section className="avatar-picker"><div className="avatar-picker-head"><div><small>CHOOSE YOUR RACER</small><h2>Pick your character</h2></div><div className="selected-avatar"><AvatarBadge id={avatarId} size="large"/><b>{avatarFor(avatarId).name}</b></div></div>{['TRIATHLETES','CYCLISTS','SWIMMERS','RUNNERS','AB INBEV BRANDS'].map(group=><div className="avatar-group" key={group}><small>{group}</small><div className="avatar-grid">{AVATARS.filter(a=>a.group===group).map(a=><button type="button" key={a.id} className={`avatar-option ${avatarId===a.id?'selected':''}`} onClick={()=>AV(a.id)}><span className={`avatar-art ${a.tag==='BRAND'?'brand-art':''}`} style={{'--avatar-tone':a.tone}}><AvatarArt avatar={a}/></span><span>{a.name}</span>{avatarId===a.id&&<i>✓</i>}</button>)}</div></div>)}</section><button onClick={create}>CREATE A ROOM ↗</button><div className="join"><input value={code} onChange={e=>C(e.target.value.toUpperCase())} placeholder="ROOM CODE" maxLength="6"/><button className="alt" onClick={join}>JOIN GAME</button></div><small>2–8 PLAYERS · LIVE MULTIPLAYER</small></article>}
- {screen==='lobby'&&room&&<article><small>PRE-RACE CHECK-IN</small><h2>ROOM <i>{room.room_code}</i></h2><button className="alt" onClick={()=>{navigator.clipboard?.writeText(location.origin+'/?room='+room.room_code);Q('Invite link copied.')}}>COPY INVITE LINK</button><p>Share this code with your crew. Everyone’s screen will move into the race together when the host starts.</p><div className="people">{sorted.map((p,i)=><div key={p.id}><AvatarBadge id={p.avatar_id} size="small"/><b>{String(i+1).padStart(2,'0')}</b>{p.display_name}{p.is_host&&<small>HOST</small>}</div>)}</div>{host?<><label>Difficulty<select value={difficulty} onChange={e=>D(e.target.value)}><option value="mixed">Mixed</option><option value="easy">Casual</option><option value="hard">Competitive</option></select></label><label>Number of rounds<select value={rounds} onChange={e=>setRounds(+e.target.value)}>{[5,10,15,20,25,30].map(n=><option key={n} value={n}>{n} rounds</option>)}</select></label><button disabled={players.length<2} onClick={start}>START RACE ↗</button>{players.length<2&&<small>Waiting for at least one other player…</small>}</>:<p>Waiting for the host to start…</p>}</article>}
- {screen==='game'&&room&&<><Course players={sorted} round={room.round_number||1} totalRounds={room.settings?.deck?.length||30}/><article><div className="round"><small>{card?.phase||'RACE'}{card?.phase==='FINAL SPRINT'||room.settings?.double_for===room.round_number?' · ✕2 POINTS':''} · {card?.category} · ROUND {room.round_number} / {room.settings?.deck?.length||30}</small><b>{reveal?'✓':secs+'s'}</b></div><div className="scores">{[...sorted].sort((a,b)=>(b.score||0)-(a.score||0)).map((p,i)=><div key={p.id}><small>#{i+1}</small><AvatarBadge id={p.avatar_id} size="small"/>{p.display_name}<b>{p.score||0} PTS</b></div>)}</div><section className="card"><small>{card?.category} · {card?.type?.toUpperCase()} · DIFFICULTY {'★'.repeat(card?.level||2)+'☆'.repeat(5-(card?.level||2))} · {card?.type==='wildcard'?'LIVE EVENT':card?.points+' POINTS'}</small><h2>{card?.type==='mission'&&holder?.id===me?.id?'🤫 YOUR SECRET MISSION: '+card.secret:card?.prompt}</h2>{!reveal&&mode==='event'&&<p>Event card! Applying…</p>}{!reveal&&mode!=='event'&&<><p>Everyone answers at the same time. Your answer stays hidden until the group reveal.</p>{mode==='pick'?<select value={answer} onChange={e=>T(e.target.value)}><option value="">Choose a player…</option>{sorted.map(p=><option key={p.id}>{p.display_name}</option>)}</select>:<input value={answer} onChange={e=>T(e.target.value)} placeholder="Your answer…" maxLength="500"/>}<button onClick={submit} disabled={submitted.some(a=>a.player_id===me.id)}>LOCK IN ANSWER</button><small>{submitted.length}/{players.length} ANSWERS SUBMITTED</small><div className="people">{sorted.map(p=><div key={p.id}><AvatarBadge id={p.avatar_id} size="small"/><b>{submitted.some(a=>a.player_id===p.id)?'✓':'…'}</b>{p.display_name}<small>{submitted.some(a=>a.player_id===p.id)?'LOCKED IN':'THINKING'}</small></div>)}</div></>}{reveal&&mode==='event'&&<div className="reveal"><p className="official">{card.answer}</p>{scored&&sorted.map(p=>{const x=room.settings.results?.[p.id]||0;return <div className="answer-reveal" key={p.id}><b>{p.display_name}</b> {x>0?'+':''}{x} PTS</div>})}</div>}{reveal&&mode!=='event'&&<div className="reveal"><small>GROUP REVEAL</small>{sorted.map(p=>{const a=submitted.find(x=>x.player_id===p.id);return <div className="answer-reveal" key={p.id}><b><AvatarBadge id={p.avatar_id} size="small"/>{p.display_name}</b><p>{card?.type==='multiple_choice'&&a?(a.answer_text.trim().toUpperCase().charAt(0)===card.answer.charAt(0)?'✅ ':'❌ '):''}{a?.answer_text||'No answer submitted.'}</p>{a&&p.id!==me.id&&(mode==='fact'||mode==='good'||(mode==='mission'&&p.id===holder?.id))&&<div className="vote"><button className={mine(p.id)?.verdict===true?'':'alt'} onClick={()=>vote(p.id,true)}>✓ {mode==='fact'?'CORRECT':'GOOD'}</button><button className={mine(p.id)?.verdict===false?'':'alt'} onClick={()=>vote(p.id,false)}>✗ {mode==='fact'?'WRONG':'NOPE'}</button></div>}{a&&p.id!==me.id&&mode==='best'&&<div className="vote"><button className={mine(p.id)?.target_id===p.id?'':'alt'} onClick={()=>vote(p.id,true)}>{mine(p.id)?.target_id===p.id?'YOUR VOTE ✓':'VOTE FOR THIS'}</button></div>}{scored&&<b>+{room.settings.results?.[p.id]||0} PTS</b>}</div>})}{needsVotes&&!scored&&<small>VOTE ON EVERY ANSWER ABOVE. POINTS APPEAR WHEN EVERYONE HAS VOTED ({rv.length} VOTES IN).</small>}{card?.answer&&<p className="official"><b>REFERENCE / OFFICIAL ANSWER:</b> {card.answer}</p>}</div>}</section>{host?<div className="controls">{!reveal&&<button className="alt" onClick={revealAnswers}>REVEAL ANSWERS NOW</button>}{reveal&&<>{mode==='manual'&&<div className="awards">{sorted.map(p=><div key={p.id}><b><AvatarBadge id={p.avatar_id} size="small"/>{p.display_name}</b>{[1,2,3].map(n=><button key={n} className={n===card?.points?'':'alt'} onClick={()=>score(p,n)}>+{n}</button>)}<button className="alt" onClick={()=>score(p,-1)}>−1</button></div>)}</div>}{mode!=='manual'&&!scored&&<button className="alt" onClick={applyScore}>SCORE NOW (SKIP WAITING)</button>}<button onClick={next}>NEXT CARD ↗</button><button className="alt" onClick={finish}>END GAME</button></>}</div>:<small>{reveal?'Answers revealed. Vote on the answers above; points are added automatically.':'Waiting for the host to reveal the answers. The whole group sees the reveal together.'}</small>}</article></>}
- {screen==='finished'&&<article><small>FINISH LINE</small><h2>RACE COMPLETE.</h2>{[...sorted].sort((a,b)=>(b.score||0)-(a.score||0)).map((p,i)=><div className="finish" key={p.id}><b>#{i+1}</b><AvatarBadge id={p.avatar_id} size="small"/>{p.display_name}<strong>{p.score||0} PTS</strong></div>)}<button onClick={()=>{try{localStorage.removeItem('fppd')}catch(e){}location.reload()}}>BACK TO START</button></article>}
- <footer>FUEL, PACE & POOR DECISIONS · NO OFFICIAL SPONSORS. NO EXCUSES.</footer></main>
-}
-createRoot(document.getElementById('root')).render(<App/>);
+]
